@@ -1,0 +1,36 @@
+{
+ "ok": true,
+ "error": null,
+ "issues": [],
+ "beats": [
+  {
+   "id": "s1b1",
+   "start": 0.0,
+   "end": 2.5,
+   "audio": 2.47,
+   "overrun": 0.0
+  },
+  {
+   "id": "s1b2",
+   "start": 2.5,
+   "end": 8.233,
+   "audio": 5.71,
+   "overrun": 0.0
+  },
+  {
+   "id": "s1b3",
+   "start": 8.233,
+   "end": 14.267,
+   "audio": 6.02,
+   "overrun": 0.0
+  },
+  {
+   "id": "s1b4",
+   "start": 14.267,
+   "end": 19.1,
+   "audio": 4.81,
+   "overrun": 0.0
+  }
+ ],
+ "duration": 19.1
+}

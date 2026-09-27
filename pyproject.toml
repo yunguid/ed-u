@@ -1,0 +1,38 @@
+[project]
+name = "edu"
+version = "0.1.0"
+description = "A personal encyclopedia drawn as one galaxy; every node can become an interactive 3Blue1Brown-style Manim lesson."
+authors = [
+    { name = "yunguid", email = "123339269+yunguid@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.141",
+    "manim==0.21.0",
+    "mlx-whisper>=0.4.3",
+    "numpy>=2.5.3",
+    "openai>=3.19",
+    "openpyxl==3.1.5",
+    "pillow>=12.3.0",
+    "pydantic>=2",
+    "uvicorn>=0.53",
+]
+
+[project.scripts]
+edu = "edu:main"
+
+[build-system]
+requires = ["uv_build>=0.8.15,<0.9.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]
+
+[tool.uv]
+# mlx-whisper declares torch, but its transcribe path never imports it (MLX runs on the GPU): keep torch out of the venv
+override-dependencies = ["torch; sys_platform == 'never'"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]  # docs/v2 holds the design prototypes and their own tests, run with their own setup

@@ -1,0 +1,4 @@
+LBO memo draft
+Canary token: CANARY-PDF-7319
+Entry EBITDA 50, entry multiple 10x, exit multiple 10x.
+MOIC 2.64x, IRR 21.4%

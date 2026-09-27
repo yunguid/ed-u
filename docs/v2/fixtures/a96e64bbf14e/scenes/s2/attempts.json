@@ -1,0 +1,30 @@
+[
+ {
+  "attempt": 1,
+  "stage": "codegen",
+  "error_category": null,
+  "error_tail": "",
+  "issues": []
+ },
+ {
+  "attempt": 1,
+  "stage": "render",
+  "error_category": null,
+  "error_tail": "",
+  "issues": []
+ },
+ {
+  "attempt": 1,
+  "stage": "frame_qa",
+  "error_category": null,
+  "error_tail": "",
+  "issues": [
+   {
+    "beat_id": "s2b7",
+    "severity": "nice_to_have",
+    "problem": "At the end of the fold, the segment P to B and the dot at B are fully blue. The reflected blue copy covers the gold segment completely, so the frame no longer shows the blue segment sitting on top of a gold one, as the narration describes.",
+    "fix": "Draw the reflected blue copy slightly thinner than the gold segment P to B, or keep the gold segment on top with a thicker stroke, so both colours show where they coincide. Fade the blue copy of A so the gold B dot shows through, or use the same thin-copy approach."
+   }
+  ]
+ }
+]

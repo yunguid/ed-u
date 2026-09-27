@@ -1,0 +1,298 @@
+{
+ "i": 6,
+ "request": "Sourdough bread",
+ "summary": {
+  "action": "attach",
+  "topic": "Sourdough bread",
+  "context": "",
+  "anchor": "Cooking > Baking and Pastry > Bread Baking",
+  "new_root": "Cooking > Baking and Pastry > Bread Baking > Sourdough Bread",
+  "n_created": 23,
+  "moves": [],
+  "links": [
+   "Cooking > Baking and Pastry > Bread Baking > Sourdough Bread > Sourdough Starter -related-> Cooking > Baking and Pastry > Leavening Agents  [Compares wild-yeast leavening with commercial yeast and chemical leaveners.]",
+   "Cooking > Baking and Pastry > Bread Baking > Sourdough Bread > Sourdough Starter > Wild Yeast and Lactic Acid Bacteria -related-> Wine > Winemaking > Alcoholic Fermentation  [Same yeast fermentation turning sugar into CO2 and alcohol.]",
+   "Cooking > Baking and Pastry > Bread Baking > Sourdough Bread > Mixing and Bulk Fermentation > Autolyse -builds_on-> Cooking > Food Science > Starch Gelatinization and Gluten  [Autolyse relies on flour hydration and gluten formation.]",
+   "Cooking > Baking and Pastry > Bread Baking > Sourdough Bread > Mixing and Bulk Fermentation > Stretch and Folds and Coil Folds -builds_on-> Cooking > Food Science > Starch Gelatinization and Gluten  [Folding works by aligning and strengthening the gluten network.]",
+   "Cooking > Baking and Pastry > Bread Baking > Sourdough Bread > Sourdough Formulas > Flour for Sourdough -related-> Cooking > Ingredients > Grains, Legumes and Pasta  [Background on the grains that become bread flours.]",
+   "Cooking > Baking and Pastry > Bread Baking > Sourdough Bread > Sourdough Formulas > Baker's Percentages -builds_on-> Cooking > Kitchen Fundamentals > Measuring and Reading Recipes  [Weighing and recipe reading underlie percentage formulas.]",
+   "Cooking > Baking and Pastry > Bread Baking > Sourdough Bread > Baking Sourdough Loaves > Dutch Oven and Steam Baking -related-> Cooking > Food Science > Maillard Reaction and Caramelization  [Crust color and flavor come from Maillard browning.]",
+   "Cooking > Baking and Pastry > Bread Baking > Sourdough Bread > Baking Sourdough Loaves > Dutch Oven and Steam Baking -builds_on-> Cooking > Cooking Methods > Heat Transfer in Cooking  [Steam and cast iron change how heat reaches the loaf.]",
+   "Cooking > Baking and Pastry > Bread Baking > Sourdough Bread > Mixing and Bulk Fermentation > Controlling Sourdough Sourness -related-> Cooking > Flavor and Seasoning > Balancing Acid, Fat and Sweetness  [Acidity in bread as part of overall flavor balance.]"
+  ],
+  "confidence": 0.9,
+  "related": [
+   "Cooking > Baking and Pastry > Leavening Agents",
+   "Cooking > Food Science > Starch Gelatinization and Gluten",
+   "Wine > Winemaking > Alcoholic Fermentation"
+  ],
+  "alternatives": [
+   {
+    "action": "deepen",
+    "anchor_id": "n34",
+    "why_not": "Sourdough is one specific kind of bread, not the same concept as bread baking in general. It should be a new child under Bread Baking, not extra depth on the whole topic."
+   },
+   {
+    "action": "attach",
+    "anchor_id": "n33",
+    "why_not": "The sourdough starter is a leavening agent, but sourdough bread as a whole is a type of bread. Leavening Agents gets a cross-link instead."
+   }
+  ],
+  "rationale": "Sourdough is a kind of bread, made with a wild-yeast starter. A book on it would go on the Bread Baking shelf, so it belongs inside Bread Baking (n34). The library has no sourdough node yet, and Bread Baking has no children, so the topic becomes a new branch under it."
+ },
+ "info": {
+  "locate": {
+   "rounds": 1,
+   "prompt_chars": [
+    11835
+   ],
+   "latency_s": 6.9,
+   "expanded": []
+  },
+  "generate": {
+   "fixups": 0,
+   "prompt_chars": 18272,
+   "first_problems": [],
+   "warnings": [],
+   "latency_s": 28.2,
+   "subtree": {
+    "nodes": [
+     {
+      "key": "sourdough-bread",
+      "parent": "n34",
+      "title": "Sourdough Bread",
+      "summary": "Bread leavened by a wild-yeast starter instead of commercial yeast, from building the starter to baking a finished loaf.",
+      "difficulty": 2
+     },
+     {
+      "key": "sourdough-starter",
+      "parent": "sourdough-bread",
+      "title": "Sourdough Starter",
+      "summary": "The living culture of flour and water that leavens and flavors sourdough bread.",
+      "difficulty": 1
+     },
+     {
+      "key": "starter-microbiology",
+      "parent": "sourdough-starter",
+      "title": "Wild Yeast and Lactic Acid Bacteria",
+      "summary": "How wild yeasts and lactic acid bacteria share a starter, producing gas, acids and flavor.",
+      "difficulty": 2
+     },
+     {
+      "key": "creating-a-starter",
+      "parent": "sourdough-starter",
+      "title": "Creating a Starter from Scratch",
+      "summary": "The day-by-day process of turning flour and water into an active, stable starter.",
+      "difficulty": 1
+     },
+     {
+      "key": "starter-feeding",
+      "parent": "sourdough-starter",
+      "title": "Feeding and Maintaining a Starter",
+      "summary": "Feeding ratios, schedules, refrigeration and reviving a sluggish or neglected starter.",
+      "difficulty": 1
+     },
+     {
+      "key": "levain-build",
+      "parent": "sourdough-starter",
+      "title": "Levain Builds",
+      "summary": "Preparing a dedicated portion of starter, timed to peak activity, for a specific bake.",
+      "difficulty": 2
+     },
+     {
+      "key": "sourdough-formulas",
+      "parent": "sourdough-bread",
+      "title": "Sourdough Formulas",
+      "summary": "How sourdough recipes are written and adjusted through ingredient ratios and flour choice.",
+      "difficulty": 2
+     },
+     {
+      "key": "bakers-percentages",
+      "parent": "sourdough-formulas",
+      "title": "Baker's Percentages",
+      "summary": "Expressing every ingredient as a percentage of total flour weight to scale and compare recipes.",
+      "difficulty": 2
+     },
+     {
+      "key": "sourdough-flour",
+      "parent": "sourdough-formulas",
+      "title": "Flour for Sourdough",
+      "summary": "How bread flour, whole wheat, rye and other grains change fermentation, strength and flavor.",
+      "difficulty": 2
+     },
+     {
+      "key": "dough-hydration",
+      "parent": "sourdough-formulas",
+      "title": "Dough Hydration",
+      "summary": "How the water-to-flour ratio shapes dough handling, open crumb and crust.",
+      "difficulty": 2
+     },
+     {
+      "key": "sourdough-fermentation",
+      "parent": "sourdough-bread",
+      "title": "Mixing and Bulk Fermentation",
+      "summary": "Combining ingredients, developing gluten and managing the first rise of the dough.",
+      "difficulty": 2
+     },
+     {
+      "key": "autolyse",
+      "parent": "sourdough-fermentation",
+      "title": "Autolyse",
+      "summary": "Resting flour and water before adding levain and salt to hydrate flour and begin gluten formation.",
+      "difficulty": 2
+     },
+     {
+      "key": "stretch-and-fold",
+      "parent": "sourdough-fermentation",
+      "title": "Stretch and Folds and Coil Folds",
+      "summary": "Gentle folding techniques that build dough strength during bulk fermentation without kneading.",
+      "difficulty": 2
+     },
+     {
+      "key": "reading-bulk-fermentation",
+      "parent": "sourdough-fermentation",
+      "title": "Reading Bulk Fermentation",
+      "summary": "Judging when bulk is done by volume rise, bubbles, jiggle and dough temperature rather than the clock.",
+      "difficulty": 3
+     },
+     {
+      "key": "sourness-control",
+      "parent": "sourdough-fermentation",
+      "title": "Controlling Sourdough Sourness",
+      "summary": "Using temperature, hydration, starter ratio and timing to make bread milder or more tangy.",
+      "difficulty": 3
+     },
+     {
+      "key": "shaping-proofing",
+      "parent": "sourdough-bread",
+      "title": "Shaping and Proofing",
+      "summary": "Forming the fermented dough into loaves and letting them complete their final rise.",
+      "difficulty": 2
+     },
+     {
+      "key": "preshape-final-shape",
+      "parent": "shaping-proofing",
+      "title": "Preshaping and Final Shaping",
+      "summary": "Building surface tension to form boules and batards that hold their shape in the oven.",
+      "difficulty": 2
+     },
+     {
+      "key": "cold-retarding",
+      "parent": "shaping-proofing",
+      "title": "Cold Retarding",
+      "summary": "Proofing shaped loaves overnight in the refrigerator for flavor, scheduling and easier scoring.",
+      "difficulty": 2
+     },
+     {
+      "key": "judging-proof",
+      "parent": "shaping-proofing",
+      "title": "Judging Proof",
+      "summary": "Recognizing underproofed and overproofed dough with the poke test and other cues.",
+      "difficulty": 3
+     },
+     {
+      "key": "baking-sourdough",
+      "parent": "sourdough-bread",
+      "title": "Baking Sourdough Loaves",
+      "summary": "Scoring, steaming and baking the loaf, then evaluating the result.",
+      "difficulty": 2
+     },
+     {
+      "key": "scoring-bread",
+      "parent": "baking-sourdough",
+      "title": "Scoring and Ear Formation",
+      "summary": "Cutting the loaf's surface with a lame to control oven spring and create an ear.",
+      "difficulty": 2
+     },
+     {
+      "key": "dutch-oven-baking",
+      "parent": "baking-sourdough",
+      "title": "Dutch Oven and Steam Baking",
+      "summary": "Trapping steam in a covered pot or oven for maximum oven spring and a blistered crust.",
+      "difficulty": 2
+     },
+     {
+      "key": "crumb-assessment",
+      "parent": "baking-sourdough",
+      "title": "Reading the Crumb",
+      "summary": "Diagnosing fermentation and shaping problems from a loaf's crumb structure and crust.",
+      "difficulty": 3
+     }
+    ],
+    "links": [
+     {
+      "src": "sourdough-starter",
+      "dst": "n33",
+      "kind": "related",
+      "why": "Compares wild-yeast leavening with commercial yeast and chemical leaveners."
+     },
+     {
+      "src": "starter-microbiology",
+      "dst": "n220",
+      "kind": "related",
+      "why": "Same yeast fermentation turning sugar into CO2 and alcohol."
+     },
+     {
+      "src": "autolyse",
+      "dst": "n39",
+      "kind": "builds_on",
+      "why": "Autolyse relies on flour hydration and gluten formation."
+     },
+     {
+      "src": "stretch-and-fold",
+      "dst": "n39",
+      "kind": "builds_on",
+      "why": "Folding works by aligning and strengthening the gluten network."
+     },
+     {
+      "src": "sourdough-flour",
+      "dst": "n18",
+      "kind": "related",
+      "why": "Background on the grains that become bread flours."
+     },
+     {
+      "src": "bakers-percentages",
+      "dst": "n13",
+      "kind": "builds_on",
+      "why": "Weighing and recipe reading underlie percentage formulas."
+     },
+     {
+      "src": "dutch-oven-baking",
+      "dst": "n37",
+      "kind": "related",
+      "why": "Crust color and flavor come from Maillard browning."
+     },
+     {
+      "src": "dutch-oven-baking",
+      "dst": "n20",
+      "kind": "builds_on",
+      "why": "Steam and cast iron change how heat reaches the loaf."
+     },
+     {
+      "src": "sourness-control",
+      "dst": "n26",
+      "kind": "related",
+      "why": "Acidity in bread as part of overall flavor balance."
+     }
+    ]
+   }
+  }
+ },
+ "wall_s": 35.1,
+ "calls": [
+  {
+   "label": "locate_full",
+   "duration_s": 6.9,
+   "output_tokens": 662,
+   "prompt_tokens": 8512
+  },
+  {
+   "label": "generate",
+   "duration_s": 28.12,
+   "output_tokens": 3263,
+   "prompt_tokens": 11189
+  }
+ ],
+ "library_nodes_before": 319,
+ "library_nodes_after": 342
+}

@@ -1,0 +1,551 @@
+{
+ "title": "What a Leveraged Buyout Is",
+ "hook": "A buyout firm puts $30 million of its own money into a $100 million company, and five years later it walks away with $90 million. How does borrowed money turn $30 million into $90 million, and what could go wrong?",
+ "learning_goals": [
+  "Split a buyout's purchase price into debt and equity, and say who has to repay the debt",
+  "Work out the owner's stake at sale as the sale price minus the remaining debt, and show how debt paydown and growth both add to it",
+  "Explain why borrowing makes the owner's gain or loss a much bigger percentage than the company's change in value",
+  "Describe how a fall in the company's value can wipe out the equity in a leveraged buyout"
+ ],
+ "misconceptions": [
+  "The buyout firm repays the acquisition loan out of its own money.",
+  "The owner's stake rises or falls by the same percentage as the company's value.",
+  "Leverage is a free boost: it magnifies gains but not losses, and the debt itself creates the extra value."
+ ],
+ "color_roles": [
+  {
+   "symbol": "debt",
+   "color": "ORANGE",
+   "meaning": "Borrowed money owed to lenders: the orange block in every stack, arrows from lenders"
+  },
+  {
+   "symbol": "equity",
+   "color": "TEAL",
+   "meaning": "The owner's stake: the buyout firm's money and whatever value is left above the debt"
+  },
+  {
+   "symbol": "company cash",
+   "color": "GOLD",
+   "meaning": "Spare cash the company earns and uses to pay interest and repay the loan"
+  },
+  {
+   "symbol": "gains",
+   "color": "GREEN",
+   "meaning": "Increases in the owner's stake: growth, debt paydown, multiples like 3x"
+  },
+  {
+   "symbol": "losses",
+   "color": "RED",
+   "meaning": "Value lost, wiped-out equity, crossed-out wrong ideas"
+  },
+  {
+   "symbol": "highlight",
+   "color": "YELLOW",
+   "meaning": "Question marks, pointers and highlights only"
+  }
+ ],
+ "shared_setup": "Running example (a simplified deal with round numbers, interest ignored in the comparisons): a buyout firm buys a made-up company called \"Harbor Foods\". Purchase price $100M = debt $70M from lenders + equity $30M from the buyout firm. After the deal Harbor Foods itself owes the $70M. Debt paydown: the company repays $6M per year for 5 years (debt at year ends 0..5: 70, 64, 58, 52, 46, 40), total $30M repaid, debt ends at $40M. Paydown-only midpoint: value still $100M, debt $40M, equity $60M (2x). Growth: value rises to $130M sale price. Equity at sale = 130 - 40 = $90M = 3x the $30M invested. Gains: +$30M from debt paydown, +$30M from growth, total +$60M. All-cash comparison: a buyer paying all $100M in cash has no debt, so its company keeps the $30M of spare cash (+$30M cash) and also gets +$30M growth: the same $60M of gains (ignoring interest), ending at $160M = 1.6x. Bad case: value falls to $80M, no debt repaid (debt still $70M), equity $10M: company lost 20%, firm lost two thirds (67%) of its stake; an all-cash buyer would lose 20%. Below $70M value, equity is worth $0; if the company cannot pay, lenders can take control. Real case: Robert Campeau bought Federated Department Stores in 1988 mostly with debt; Federated filed for bankruptcy in January 1990. Stack drawing scale everywhere: 0.03 units of height per $1M (so $100M = 3.0 units, $130M = 3.9 units), stack base at y = -2.0, stack width 2.0. Box styles: parties (Lenders, Buyout firm, Seller) are GREY_B rounded rectangles with WHITE labels; Harbor Foods is a WHITE rounded rectangle. Titles in the top band (y about 3.0), WHITE.",
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Buying with borrowed money",
+   "goal": "The learner can split a $100 million buyout price into debt and equity and say that the company, not the buyer, owes the debt.",
+   "beats": [
+    {
+     "id": "s1b1",
+     "sentences": [
+      "Here is a simplified deal with round numbers.",
+      "A buyout firm buys a company called Harbor Foods for $100 million.",
+      "It puts in only $30 million of its own money."
+     ],
+     "diagram": "money_flow",
+     "visual": "Title band: 'A simplified buyout' in WHITE. Center: WHITE rounded rectangle labeled 'Harbor Foods' (3.0 wide, 1.4 tall) at (0, 0.3), with '$100M' in WHITE just below it. Left: GREY_B rounded box 'Buyout firm' at (-4.8, 0.3) fades in. A TEAL arrow grows from the firm to Harbor Foods, labeled '$30M' in TEAL above the arrow."
+    },
+    {
+     "id": "s1b2",
+     "sentences": [
+      "Five years later, the firm walks away with $90 million.",
+      "How does borrowed money turn $30 million into $90 million?"
+     ],
+     "diagram": "money_flow",
+     "visual": "A TEAL arrow grows from Harbor Foods to the right, ending at a TEAL label '$90M' at (4.8, 0.3), with small GREY_B text '5 years later' above the arrow. A YELLOW '?' appears above Harbor Foods and pulses once."
+    },
+    {
+     "id": "s1b3",
+     "sentences": [
+      "First, a quick reminder about two kinds of money.",
+      "Debt is borrowed money that must be repaid with interest on a fixed schedule.",
+      "Equity is the owner's stake, and owners get whatever is left."
+     ],
+     "diagram": "stack",
+     "visual": "Everything fades out. Left half: an ORANGE filled square (0.8 side) at (-4.5, 0.8) with WHITE label 'Debt: fixed repayments' to its right; below it a TEAL filled square at (-4.5, -0.8) with WHITE label 'Equity: what is left'. Each appears with its sentence."
+    },
+    {
+     "id": "s1b4",
+     "sentences": [
+      "Here is the $100 million price as a stack.",
+      "The orange block is $70 million of debt from lenders.",
+      "The teal block is $30 million of equity from the buyout firm."
+     ],
+     "diagram": "stack",
+     "visual": "Right of center, a stack at x = 1.5 with base at y = -2.0, width 2.0: an ORANGE rectangle of height 2.1 grows up first, labeled 'Debt $70M' in ORANGE to its right; then a TEAL rectangle of height 0.9 on top, labeled 'Equity $30M' in TEAL to its right. A WHITE brace on the left side of the full stack (height 3.0) labeled 'Price $100M'. The two key squares on the left dim to 40%."
+    },
+    {
+     "id": "s1b5",
+     "sentences": [
+      "Lenders send $70 million and the firm sends $30 million.",
+      "Together they pay the seller the full $100 million."
+     ],
+     "diagram": "money_flow",
+     "visual": "Stack and key fade. Money flow: GREY_B box 'Lenders' at (-4.8, 1.3), GREY_B box 'Buyout firm' at (-4.8, -1.3), GREY_B box 'Seller' at (4.8, 0). A small WHITE dot 'Deal' at (0, 0). ORANGE arrow Lenders to Deal labeled '$70M'; TEAL arrow Buyout firm to Deal labeled '$30M'. Then a WHITE arrow from Deal to Seller labeled '$100M' grows."
+    },
+    {
+     "id": "s1b6",
+     "sentences": [
+      "Now comes the key twist.",
+      "The loan does not sit with the buyout firm.",
+      "After the deal, Harbor Foods itself owes the $70 million."
+     ],
+     "diagram": "money_flow",
+     "visual": "The Seller box and the $100M arrow fade out. The Deal dot transforms into the WHITE 'Harbor Foods' box at (0.5, 0). The ORANGE arrow from Lenders turns into a dashed ORANGE line linking Lenders and Harbor Foods. An ORANGE tag 'Owes $70M' attaches under Harbor Foods, surrounded briefly by a YELLOW highlight rectangle."
+    },
+    {
+     "id": "s1b7",
+     "sentences": [
+      "Buying a company mostly with debt the company must repay has a name.",
+      "It is called a leveraged buyout, or LBO for short."
+     ],
+     "diagram": "money_flow",
+     "visual": "The title band text transforms into 'Leveraged buyout (LBO)' in WHITE, with the word 'Leveraged' briefly underlined in YELLOW. The diagram below stays as is."
+    },
+    {
+     "id": "s1b8",
+     "sentences": [
+      "You might think the buyout firm repays the loan from its own pocket.",
+      "That is not how it works.",
+      "Harbor Foods pays the lenders from its own cash, year after year."
+     ],
+     "diagram": "money_flow",
+     "visual": "A dashed GREY_B arrow grows from 'Buyout firm' up to 'Lenders' labeled 'repays?'. A RED X is drawn over this arrow, then the arrow and X fade. A GOLD arrow grows from Harbor Foods to Lenders, labeled 'cash, every year' in GOLD."
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The company pays down debt",
+   "goal": "The learner can see how each dollar of debt the company repays becomes a dollar of the owner's equity, even with no growth.",
+   "beats": [
+    {
+     "id": "s2b1",
+     "sentences": [
+      "After the deal, Harbor Foods keeps running as before.",
+      "Each year it brings in more cash than it spends."
+     ],
+     "diagram": "flow",
+     "visual": "Title band: 'Paying down debt'. WHITE box 'Harbor Foods' at (-3.5, 0). Small GOLD dots stream into it from the left edge, fewer stream out; a GOLD arrow leaves its right side labeled 'Spare cash' in GOLD."
+    },
+    {
+     "id": "s2b2",
+     "sentences": [
+      "That spare cash first pays interest to the lenders.",
+      "What remains goes to repay the loan itself."
+     ],
+     "diagram": "flow",
+     "visual": "The GOLD arrow splits into two: a thinner GOLD arrow up to a GREY_B box 'Interest' at (3.5, 1.2), then a thicker GOLD arrow down to an ORANGE-outlined box 'Repay loan' at (3.5, -1.2)."
+    },
+    {
+     "id": "s2b3",
+     "sentences": [
+      "Say it repays $6 million every year for five years.",
+      "That is $30 million of debt gone.",
+      "The orange debt shrinks from $70 million to $40 million."
+     ],
+     "diagram": "timeline",
+     "visual": "Flow fades. A WHITE timeline axis at y = -2.0 from x = -5 to x = 5 with 6 ticks for years 0 to 5; only 'Year 0' and 'Year 5' are labeled in GREY_B. Above each tick an ORANGE bar (width 0.8) with heights 70, 64, 58, 52, 46, 40 times 0.03 units appear one by one; as each appears a small GOLD chunk ($6M tall, 0.18 units) lifts off the previous bar's top and fades. Labels '$70M' above the first bar and '$40M' above the last bar, both ORANGE."
+    },
+    {
+     "id": "s2b4",
+     "sentences": [
+      "Now imagine the company is still worth exactly $100 million.",
+      "The stack stays the same height.",
+      "Only the split inside has changed."
+     ],
+     "diagram": "stack",
+     "visual": "Timeline fades. Center stack at x = 0, base y = -2.0, width 2.0, as in the purchase: ORANGE height 2.1 below TEAL height 0.9, total 3.0. WHITE brace on the left labeled 'Still $100M'. Then the boundary line between orange and teal slides down from y = 0.1 to y = -0.8, so orange becomes height 1.2 and teal becomes height 1.8."
+    },
+    {
+     "id": "s2b5",
+     "sentences": [
+      "Debt is now $40 million.",
+      "So the teal equity slice has grown to $60 million."
+     ],
+     "diagram": "stack",
+     "visual": "Labels to the right of the stack: 'Debt $40M' in ORANGE beside the orange block, then 'Equity $60M' in TEAL beside the teal block. A faded GREY_B ghost label 'was $30M' sits just below the TEAL label and fades out."
+    },
+    {
+     "id": "s2b6",
+     "sentences": [
+      "The firm's stake doubled, even though the company did not grow.",
+      "Each dollar of debt repaid became a dollar of equity."
+     ],
+     "diagram": "stack",
+     "visual": "A GREEN label '2x' appears to the right of 'Equity $60M' with a small GREEN upward arrow. The WHITE brace 'Still $100M' flashes once in YELLOW to stress the unchanged total."
+    },
+    {
+     "id": "s2b7",
+     "sentences": [
+      "It is like a rental house whose rent pays off its own mortgage.",
+      "The tenants' money, not yours, makes your share of the house bigger.",
+      "Here, Harbor Foods' customers play the role of the tenants."
+     ],
+     "diagram": "schematic",
+     "visual": "The stack scales to 0.7 and slides to the left half (x = -4). Right half: a WHITE outline house (square body 2.4 wide, 2.0 tall, triangle roof) at (2.5, -0.3). Inside the body, an ORANGE fill at the bottom labeled 'Mortgage' shrinks while a TEAL fill above it labeled 'Your share' grows. A GOLD arrow labeled 'Rent' enters the house from the right side. On the last sentence, the 'Rent' label transforms into 'Customers' cash'."
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Growth lands on a thin slice",
+   "goal": "The learner can compute the owner's $90 million stake as sale price minus debt and explain why the gain is 3 times rather than 30%.",
+   "beats": [
+    {
+     "id": "s3b1",
+     "sentences": [
+      "Now add the second engine, growth.",
+      "Over the five years, Harbor Foods' profits rise.",
+      "A new buyer will now pay $130 million for it."
+     ],
+     "diagram": "stack",
+     "visual": "Title band: 'Adding growth'. Stack at x = -2, base y = -2.0, width 2.0: ORANGE height 1.2 labeled 'Debt $40M' on the right in ORANGE, TEAL height 1.8 above it. A WHITE dashed-outline rectangle of height 0.9 grows on top (top edge at y = 1.9). A WHITE brace on the left of the whole stack (height 3.9) labeled 'Sale price $130M'."
+    },
+    {
+     "id": "s3b2",
+     "sentences": [
+      "The debt is $40 million, and the company sells for $130 million.",
+      "How much of the sale price belongs to the firm?"
+     ],
+     "diagram": "stack",
+     "visual": "The ORANGE block pulses once. A YELLOW '?' appears inside the dashed top region, and a TEAL label 'Firm's stake = ?' appears to the right of the teal and dashed regions. Nothing is filled in yet."
+    },
+    {
+     "id": "s3b3",
+     "sentences": [
+      "The lenders get back their $40 million, and not a dollar more.",
+      "Everything above the debt belongs to the owner."
+     ],
+     "diagram": "stack",
+     "visual": "The YELLOW '?' fades. A small ORANGE tag 'fixed' appears next to 'Debt $40M'. The dashed top region fills TEAL from bottom to top and merges with the teal slice below, so all of the stack above the orange block is TEAL (height 2.7)."
+    },
+    {
+     "id": "s3b4",
+     "sentences": [
+      "$130 million minus $40 million leaves $90 million.",
+      "That is three times the $30 million the firm put in."
+     ],
+     "diagram": "stack",
+     "visual": "The label 'Firm's stake = ?' transforms into 'Equity $90M' in TEAL, with a TEAL brace spanning the teal region (height 2.7). A GREEN label '3x' appears beside it."
+    },
+    {
+     "id": "s3b5",
+     "sentences": [
+      "Here is where the gains came from.",
+      "Paying down debt added $30 million.",
+      "Growth added another $30 million."
+     ],
+     "diagram": "waterfall",
+     "visual": "Stack fades. Waterfall centered, base y = -2.0, scale 0.03 units per $1M: first a TEAL bar 'In $30M' (height 0.9); then a GREEN floating step '+$30M paydown' from 0.9 to 1.8; then a GREEN floating step '+$30M growth' from 1.8 to 2.7; then a TEAL bar 'Out $90M' (height 2.7). Thin GREY_B connector lines join the tops. Four labels total, one under or above each bar."
+    },
+    {
+     "id": "s3b6",
+     "sentences": [
+      "A common guess is that the stake grows 30%, like the company.",
+      "But the debt does not grow when the company grows.",
+      "So all the new value lands on the thin teal slice."
+     ],
+     "diagram": "stack",
+     "visual": "Waterfall fades. Two stacks side by side, base y = -2.0. Left stack at x = -3 'Company': WHITE outline growing from height 3.0 to 3.9, label '+30%' in WHITE above. Right stack at x = 2.5: ORANGE block height 1.2 labeled 'Debt $40M'. First a dashed GREY_B outline bar of height 1.17 on top of it, labeled '$39M?' in GREY_B; a RED X crosses it out and it fades. Then the real TEAL block grows on top to height 2.7, labeled '$90M, +200%' in GREEN."
+    },
+    {
+     "id": "s3b7",
+     "sentences": [
+      "Compare a buyer who paid all $100 million in cash.",
+      "Its company keeps the $30 million of spare cash instead of repaying debt."
+     ],
+     "diagram": "chart",
+     "visual": "Stacks fade. Bar chart in center: y-axis 'Money back, times' from 0 to 3.5 with ticks at 1, 2, 3. Bar 'With debt' TEAL height 3.0 labeled '3.0x' appears. Next to it, the 'All cash' slot shows a TEAL at 50% opacity base bar of height 1.0 (its $100M stake) with a small GOLD chunk labeled '+$30M cash' stacked on top (height 0.3)."
+    },
+    {
+     "id": "s3b8",
+     "sentences": [
+      "Ignoring interest, it gets the same $60 million of gains.",
+      "On a $100 million stake, that is only 1.6 times its money."
+     ],
+     "diagram": "chart",
+     "visual": "A GREEN chunk '+$30M growth' (height 0.3) stacks on the GOLD chunk, then the 'All cash' column merges into a single TEAL 50% opacity bar of height 1.6 labeled '1.6x'. A GREEN bracket label 'same $60M gains' spans above both bars."
+    },
+    {
+     "id": "s3b9",
+     "sentences": [
+      "This magnifying power of borrowed money is called leverage.",
+      "The debt itself created no value.",
+      "It squeezed the same gains onto a much smaller stake."
+     ],
+     "diagram": "chart",
+     "visual": "Title band transforms into 'Leverage', flashed in YELLOW then settling to WHITE. The 'same $60M gains' label stays; a small GREY_B note 'stake: $30M vs $100M' appears under the two bar labels. The 3.0x bar gets a brief YELLOW outline."
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Leverage cuts both ways",
+   "goal": "The learner can show how the same debt turns a 20% fall in company value into a two-thirds loss or a total wipeout for the owner, and can answer the opening puzzle.",
+   "beats": [
+    {
+     "id": "s4b1",
+     "sentences": [
+      "Now run the story the other way.",
+      "Suppose sales slump and Harbor Foods is worth only $80 million."
+     ],
+     "diagram": "stack",
+     "visual": "Title band: 'When things go wrong'. Stack at x = -3, base y = -2.0, as at purchase: ORANGE height 2.1, TEAL height 0.9 (total 3.0). The top 0.6 units (a $20M slice) turns RED and fades away, leaving total height 2.4. WHITE brace on the left labeled 'Value $80M'."
+    },
+    {
+     "id": "s4b2",
+     "sentences": [
+      "Interest still comes due every single year.",
+      "With no spare cash, the debt stays stuck at $70 million."
+     ],
+     "diagram": "stack",
+     "visual": "Right of the stack: a thin GOLD arrow from a small WHITE box 'Harbor Foods' at (2.5, 1.2) to a GREY_B box 'Interest' at (5.0, 1.2). No arrow to repayment; a GREY_B dashed outline 'Repay loan' at (5.0, -0.2) stays empty. Label 'Debt still $70M' in ORANGE beside the orange block."
+    },
+    {
+     "id": "s4b3",
+     "sentences": [
+      "The lenders are paid first.",
+      "Their orange block stays the full $70 million.",
+      "The teal slice shrinks to just $10 million."
+     ],
+     "diagram": "stack",
+     "visual": "The right-side boxes fade. The ORANGE block (height 2.1) flashes once to show it is untouched. The remaining TEAL slice is height 0.3, labeled 'Equity $10M' in TEAL, with a RED label 'was $30M' beside it."
+    },
+    {
+     "id": "s4b4",
+     "sentences": [
+      "The company lost 20% of its value.",
+      "The firm lost two thirds of its stake.",
+      "An all-cash buyer would have lost only 20%."
+     ],
+     "diagram": "chart",
+     "visual": "Stack shrinks to 0.6 scale in the left corner. Right two thirds: bar chart with y-axis 'Loss, %' from 0 to 80. Three RED bars grow in order with the sentences: 'Company' height 20 labeled '20%', 'LBO stake' height 67 labeled '67%', 'All-cash stake' height 20 labeled '20%'."
+    },
+    {
+     "id": "s4b5",
+     "sentences": [
+      "If the value drops below $70 million, the equity is worth nothing.",
+      "If the company cannot pay, lenders can take control of it."
+     ],
+     "diagram": "scale",
+     "visual": "Chart fades. A horizontal scale at y = -0.5 from x = -5.5 ($0) to x = 5.5 ($130M), axis label 'Company value' in WHITE. ORANGE segment from $0 to $70M labeled 'Debt $70M'; TEAL segment from $70M to the pointer. A YELLOW triangle pointer starts at $80M and slides left to $60M; the TEAL segment shrinks to nothing as it passes $70M, and a RED label 'Equity $0' appears. The pointer then stops. Only on the second sentence, as a separate step not tied to the pointer's position, a GREY_B box appears above the orange segment reading 'If it cannot pay: lenders take control'."
+    },
+    {
+     "id": "s4b6",
+     "sentences": [
+      "This is not just a thought experiment.",
+      "In 1988, Robert Campeau bought Federated Department Stores, mostly with debt.",
+      "In January 1990, Federated filed for bankruptcy."
+     ],
+     "diagram": "timeline",
+     "visual": "Scale fades. A WHITE timeline across the center from x = -5 to x = 5. An ORANGE mark at x = -3 labeled '1988' with 'Federated bought, mostly debt' below it; a RED mark at x = 3 labeled 'Jan 1990' with 'Bankruptcy filing' below it. A GREY_B arrow runs between the marks."
+    },
+    {
+     "id": "s4b7",
+     "sentences": [
+      "So leverage is not a free boost.",
+      "The same debt that triples a gain can wipe out a stake."
+     ],
+     "diagram": "stack",
+     "visual": "Timeline fades. Two small stacks side by side, scale 0.8, sharing the base line y = -2.0. Left at x = -3: ORANGE 40 below TEAL 90 with GREEN '3x'. Right at x = 3: ORANGE 70 below TEAL 10 with RED '-67%'. A WHITE label 'same kind of debt' sits between them at the top of the diagram area."
+    },
+    {
+     "id": "s4b8",
+     "sentences": [
+      "Now back to our opening puzzle.",
+      "Harbor Foods paid down its own debt, and it grew.",
+      "Both gains landed on the firm's small $30 million slice."
+     ],
+     "diagram": "flow",
+     "visual": "Stacks fade. Flow of four stages left to right across the center: 'Buy mostly with debt' then 'Company repays $30M' then 'Company grows $30M' then 'Firm gets $90M'. The arrow into 'Company repays $30M' is GOLD, the arrow into 'Company grows $30M' is GREEN, the final stage box is TEAL-outlined."
+    },
+    {
+     "id": "s4b9",
+     "sentences": [
+      "That is how $30 million became $90 million.",
+      "The same debt could just as easily shrink it toward zero."
+     ],
+     "diagram": "flow",
+     "visual": "The final stage 'Firm gets $90M' gets a GREEN '3x' tag. Below the flow, a dimmed GREY_B alternate branch appears from 'Buy mostly with debt' to a RED-outlined box 'Value falls: $10M left'."
+    },
+    {
+     "id": "s4b10",
+     "sentences": [
+      "Next, see how buyout firms try to create that growth after the deal."
+     ],
+     "diagram": "flow",
+     "visual": "The alternate branch fades. The 'Company grows $30M' stage is highlighted with a YELLOW outline. Caption band at the bottom: 'Next: Creating value after the buyout' in WHITE."
+    }
+   ]
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "c1",
+   "kind": "check",
+   "after_beat": "s1b8",
+   "question": "A buyout firm buys a restaurant chain for 200 million dollars, using 140 million of borrowed money and 60 million of its own. Who repays the 140 million?",
+   "options": [
+    {
+     "text": "The chain, from cash its restaurants earn",
+     "correct": true,
+     "feedback": "Right. In a leveraged buyout the debt is placed on the company that was bought, and its own cash pays interest and repays the loan."
+    },
+    {
+     "text": "The buyout firm, from its own fund's cash",
+     "correct": false,
+     "feedback": "Tempting, since the firm arranged the deal. But after the deal the chain itself owes the debt, and its cash repays it."
+    },
+    {
+     "text": "The buyout firm, but only if the chain's cash runs short",
+     "correct": false,
+     "feedback": "No. The loan sits with the chain, not the firm. If the chain cannot pay, the lenders go after the chain, and the firm loses its equity rather than covering the debt."
+    }
+   ],
+   "rewatch_scene": "s1"
+  },
+  {
+   "id": "c2",
+   "kind": "check",
+   "after_beat": "s2b7",
+   "question": "A company bought for 50 million dollars has 35 million of debt and 15 million of equity. Over four years its cash repays 15 million of the debt. Its value stays at 50 million. What is the owner's stake worth now?",
+   "options": [
+    {
+     "text": "15 million, since the company's value is unchanged",
+     "correct": false,
+     "feedback": "The total is unchanged, but the split inside it is not. With debt down to 20 million, the owner's slice is 50 minus 20, which is 30 million."
+    },
+    {
+     "text": "30 million, since the debt fell to 20 million",
+     "correct": true,
+     "feedback": "Right. Each dollar of debt repaid becomes a dollar of equity, so 50 minus 20 leaves the owner 30 million, double the start."
+    },
+    {
+     "text": "Under 15 million, since its cash went to lenders",
+     "correct": false,
+     "feedback": "Paying lenders feels like a loss, but it shrinks what the company owes. Less debt means a bigger owner's slice, not a smaller one."
+    }
+   ],
+   "rewatch_scene": "s2"
+  },
+  {
+   "id": "c3",
+   "kind": "prediction",
+   "after_beat": "s3b2",
+   "question": "Suppose a new buyer paid 115 million dollars instead, and the debt is still 40 million. What would the firm's 30 million stake be worth?",
+   "options": [
+    {
+     "text": "About 34.5 million, up 15% like the company",
+     "correct": false,
+     "feedback": "The company grew 15%, but the debt does not grow with it. So all 15 million of new value goes to the owner, not just 15% of the stake."
+    },
+    {
+     "text": "About 52 million, as lenders share the growth",
+     "correct": false,
+     "feedback": "Lenders get back a fixed 40 million and nothing more. They do not share in growth, so all of the value above the debt is the owner's."
+    },
+    {
+     "text": "About 75 million, the price minus the debt",
+     "correct": true,
+     "feedback": "Right. The owner gets everything above the fixed 40 million of debt, so $115 - 40 = 75$ million, two and a half times the 30 million put in."
+    }
+   ],
+   "rewatch_scene": "s3"
+  },
+  {
+   "id": "c4",
+   "kind": "check",
+   "after_beat": "s4b7",
+   "question": "A firm buys a company for 50 million dollars with 40 million of debt and 10 million of equity. The company's value falls 10% to 45 million, and the debt is still 40 million. What happens to the firm's stake?",
+   "options": [
+    {
+     "text": "It falls 10% to 9 million, like the company",
+     "correct": false,
+     "feedback": "The debt stays fixed at 40 million, so the whole 5 million drop hits the owner. The stake falls far more than the company does."
+    },
+    {
+     "text": "It halves to 5 million, as lenders come first",
+     "correct": true,
+     "feedback": "Right. Lenders are owed a fixed 40 million, so 45 minus 40 leaves 5 million. A 10% fall in value becomes a 50% loss for the owner."
+    },
+    {
+     "text": "It holds at 10 million, as lenders absorb losses",
+     "correct": false,
+     "feedback": "It is the other way around. Lenders are paid first, so owners absorb losses until their equity is gone."
+    }
+   ],
+   "rewatch_scene": "s4"
+  }
+ ],
+ "final_question": {
+  "question": "Two buyers each purchase the same company for 60 million dollars. Buyer A pays all 60 million in cash. Buyer B borrows 45 million, which the company must repay, and puts in 15 million of its own. Case 1: over five years the company repays 15 million of B's debt and its value rises to 75 million. Case 2: instead, the value falls to 45 million and no debt is repaid. For Buyer B, work out what the stake is worth in each case and explain why it swings so much more than the company's value. What risk does B take on that A does not?",
+  "reference_answer": "In case 1, the company's debt falls from 45 million to 30 million, so B's stake is 75 million minus 30 million, which is 45 million, three times the 15 million B put in. Lenders only get back their fixed amount, so both the 15 million of debt paydown and the 15 million of growth land entirely on B's small 15 million stake. In case 2, the lenders are paid first out of the 45 million value, which leaves nothing for B, so B's stake is wiped out. Buyer A, with no debt, would still own a company worth 45 million, a 25% loss. B's stake swings much more than the company because the debt stays fixed while the value moves, so gains and losses both land on B's small slice. The extra risk is that the company must keep paying interest and repaying the loan from its own cash, and if it cannot, B can lose everything and lenders can take control.",
+  "criteria": [
+   {
+    "id": "k1",
+    "kind": "required",
+    "description": "The answer states that in case 1 B's stake is worth about 45 million (75 million minus 30 million of remaining debt), roughly three times the 15 million invested.",
+    "weight": 2.0,
+    "critical": true
+   },
+   {
+    "id": "k2",
+    "kind": "required",
+    "description": "The answer explains that because the debt is a fixed amount, changes in the company's value, up or down, land entirely on B's small equity stake, magnifying both gains and losses.",
+    "weight": 2.0,
+    "critical": false
+   },
+   {
+    "id": "k3",
+    "kind": "required",
+    "description": "The answer states that in case 2 B's stake is worth zero (or wiped out) because the 45 million value only covers the 45 million owed to lenders, who are paid first.",
+    "weight": 3.0,
+    "critical": true
+   },
+   {
+    "id": "k4",
+    "kind": "misconception",
+    "description": "The answer claims that B's stake rises or falls by the same percentage as the company's value (for example, up 25% in case 1).",
+    "weight": 2.0,
+    "critical": false
+   },
+   {
+    "id": "k5",
+    "kind": "misconception",
+    "description": "The answer claims that Buyer B repays the loan from its own money rather than from the company's cash.",
+    "weight": 1.0,
+    "critical": false
+   },
+   {
+    "id": "k6",
+    "kind": "misconception",
+    "description": "The answer claims that lenders absorb losses before B, for example that B's stake keeps some value in case 2.",
+    "weight": 1.0,
+    "critical": false
+   }
+  ]
+ },
+ "sources": [
+  "https://en.wikipedia.org/wiki/Leveraged_buyout",
+  "https://corporatefinanceinstitute.com/resources/valuation/leveraged-buyout-lbo/",
+  "https://www.aeaweb.org/articles?id=10.1257/jep.23.1.121",
+  "https://www.upi.com/Archives/1990/01/15/Campeau-sends-Federated-and-Allied-into-bankruptcy/8566632379600"
+ ]
+}

@@ -1,0 +1,326 @@
+[
+ {
+  "qid": "q1",
+  "voice": "Samantha",
+  "text": "Wait, why is the blue edge the perpendicular bisector of the green one? Where does that come from?",
+  "seconds": 5.51,
+  "clean": "q1_Samantha_clean.wav",
+  "noisy": "q1_Samantha_noisy.webm",
+  "aac": "q1_Samantha_aac.mp4"
+ },
+ {
+  "qid": "q1",
+  "voice": "Daniel",
+  "text": "Wait, why is the blue edge the perpendicular bisector of the green one? Where does that come from?",
+  "seconds": 5.84,
+  "clean": "q1_Daniel_clean.wav",
+  "noisy": "q1_Daniel_noisy.webm",
+  "aac": "q1_Daniel_aac.mp4"
+ },
+ {
+  "qid": "q1",
+  "voice": "Karen",
+  "text": "Wait, why is the blue edge the perpendicular bisector of the green one? Where does that come from?",
+  "seconds": 5.62,
+  "clean": "q1_Karen_clean.wav",
+  "noisy": "q1_Karen_noisy.webm",
+  "aac": "q1_Karen_aac.mp4"
+ },
+ {
+  "qid": "q1",
+  "voice": "Rishi",
+  "text": "Wait, why is the blue edge the perpendicular bisector of the green one? Where does that come from?",
+  "seconds": 5.89,
+  "clean": "q1_Rishi_clean.wav",
+  "noisy": "q1_Rishi_noisy.webm",
+  "aac": "q1_Rishi_aac.mp4"
+ },
+ {
+  "qid": "q2",
+  "voice": "Samantha",
+  "text": "Hold on. D is outside the triangle, so why does that triangle fail? I thought the rule was about points inside the triangle.",
+  "seconds": 7.52,
+  "clean": "q2_Samantha_clean.wav",
+  "noisy": "q2_Samantha_noisy.webm",
+  "aac": "q2_Samantha_aac.mp4"
+ },
+ {
+  "qid": "q2",
+  "voice": "Daniel",
+  "text": "Hold on. D is outside the triangle, so why does that triangle fail? I thought the rule was about points inside the triangle.",
+  "seconds": 7.97,
+  "clean": "q2_Daniel_clean.wav",
+  "noisy": "q2_Daniel_noisy.webm",
+  "aac": "q2_Daniel_aac.mp4"
+ },
+ {
+  "qid": "q2",
+  "voice": "Karen",
+  "text": "Hold on. D is outside the triangle, so why does that triangle fail? I thought the rule was about points inside the triangle.",
+  "seconds": 7.86,
+  "clean": "q2_Karen_clean.wav",
+  "noisy": "q2_Karen_noisy.webm",
+  "aac": "q2_Karen_aac.mp4"
+ },
+ {
+  "qid": "q2",
+  "voice": "Rishi",
+  "text": "Hold on. D is outside the triangle, so why does that triangle fail? I thought the rule was about points inside the triangle.",
+  "seconds": 8.49,
+  "clean": "q2_Rishi_clean.wav",
+  "noisy": "q2_Rishi_noisy.webm",
+  "aac": "q2_Rishi_aac.mp4"
+ },
+ {
+  "qid": "q3",
+  "voice": "Samantha",
+  "text": "Where do the hundred and forty three degree angles come from? How do I know which angles are opposite the shared edge?",
+  "seconds": 6.16,
+  "clean": "q3_Samantha_clean.wav",
+  "noisy": "q3_Samantha_noisy.webm",
+  "aac": "q3_Samantha_aac.mp4"
+ },
+ {
+  "qid": "q3",
+  "voice": "Daniel",
+  "text": "Where do the hundred and forty three degree angles come from? How do I know which angles are opposite the shared edge?",
+  "seconds": 6.39,
+  "clean": "q3_Daniel_clean.wav",
+  "noisy": "q3_Daniel_noisy.webm",
+  "aac": "q3_Daniel_aac.mp4"
+ },
+ {
+  "qid": "q3",
+  "voice": "Karen",
+  "text": "Where do the hundred and forty three degree angles come from? How do I know which angles are opposite the shared edge?",
+  "seconds": 6.18,
+  "clean": "q3_Karen_clean.wav",
+  "noisy": "q3_Karen_noisy.webm",
+  "aac": "q3_Karen_aac.mp4"
+ },
+ {
+  "qid": "q3",
+  "voice": "Rishi",
+  "text": "Where do the hundred and forty three degree angles come from? How do I know which angles are opposite the shared edge?",
+  "seconds": 6.71,
+  "clean": "q3_Rishi_clean.wav",
+  "noisy": "q3_Rishi_noisy.webm",
+  "aac": "q3_Rishi_aac.mp4"
+ },
+ {
+  "qid": "q4",
+  "voice": "Samantha",
+  "text": "Why is the IRR higher than the MOIC here?",
+  "seconds": 2.03,
+  "clean": "q4_Samantha_clean.wav",
+  "noisy": "q4_Samantha_noisy.webm",
+  "aac": "q4_Samantha_aac.mp4"
+ },
+ {
+  "qid": "q4",
+  "voice": "Daniel",
+  "text": "Why is the IRR higher than the MOIC here?",
+  "seconds": 2.16,
+  "clean": "q4_Daniel_clean.wav",
+  "noisy": "q4_Daniel_noisy.webm",
+  "aac": "q4_Daniel_aac.mp4"
+ },
+ {
+  "qid": "q4",
+  "voice": "Karen",
+  "text": "Why is the IRR higher than the MOIC here?",
+  "seconds": 1.95,
+  "clean": "q4_Karen_clean.wav",
+  "noisy": "q4_Karen_noisy.webm",
+  "aac": "q4_Karen_aac.mp4"
+ },
+ {
+  "qid": "q4",
+  "voice": "Rishi",
+  "text": "Why is the IRR higher than the MOIC here?",
+  "seconds": 2.2,
+  "clean": "q4_Rishi_clean.wav",
+  "noisy": "q4_Rishi_noisy.webm",
+  "aac": "q4_Rishi_aac.mp4"
+ },
+ {
+  "qid": "q5",
+  "voice": "Samantha",
+  "text": "So is the Delaunay triangulation just the dual of the Voronoi diagram, or is it something different?",
+  "seconds": 5.75,
+  "clean": "q5_Samantha_clean.wav",
+  "noisy": "q5_Samantha_noisy.webm",
+  "aac": "q5_Samantha_aac.mp4"
+ },
+ {
+  "qid": "q5",
+  "voice": "Daniel",
+  "text": "So is the Delaunay triangulation just the dual of the Voronoi diagram, or is it something different?",
+  "seconds": 5.81,
+  "clean": "q5_Daniel_clean.wav",
+  "noisy": "q5_Daniel_noisy.webm",
+  "aac": "q5_Daniel_aac.mp4"
+ },
+ {
+  "qid": "q5",
+  "voice": "Karen",
+  "text": "So is the Delaunay triangulation just the dual of the Voronoi diagram, or is it something different?",
+  "seconds": 5.88,
+  "clean": "q5_Karen_clean.wav",
+  "noisy": "q5_Karen_noisy.webm",
+  "aac": "q5_Karen_aac.mp4"
+ },
+ {
+  "qid": "q5",
+  "voice": "Rishi",
+  "text": "So is the Delaunay triangulation just the dual of the Voronoi diagram, or is it something different?",
+  "seconds": 5.99,
+  "clean": "q5_Rishi_clean.wav",
+  "noisy": "q5_Rishi_noisy.webm",
+  "aac": "q5_Rishi_aac.mp4"
+ },
+ {
+  "qid": "q6",
+  "voice": "Samantha",
+  "text": "Why does the circumcenter of an obtuse triangle land outside of it?",
+  "seconds": 3.67,
+  "clean": "q6_Samantha_clean.wav",
+  "noisy": "q6_Samantha_noisy.webm",
+  "aac": "q6_Samantha_aac.mp4"
+ },
+ {
+  "qid": "q6",
+  "voice": "Daniel",
+  "text": "Why does the circumcenter of an obtuse triangle land outside of it?",
+  "seconds": 3.85,
+  "clean": "q6_Daniel_clean.wav",
+  "noisy": "q6_Daniel_noisy.webm",
+  "aac": "q6_Daniel_aac.mp4"
+ },
+ {
+  "qid": "q6",
+  "voice": "Karen",
+  "text": "Why does the circumcenter of an obtuse triangle land outside of it?",
+  "seconds": 3.7,
+  "clean": "q6_Karen_clean.wav",
+  "noisy": "q6_Karen_noisy.webm",
+  "aac": "q6_Karen_aac.mp4"
+ },
+ {
+  "qid": "q6",
+  "voice": "Rishi",
+  "text": "Why does the circumcenter of an obtuse triangle land outside of it?",
+  "seconds": 4.35,
+  "clean": "q6_Rishi_clean.wav",
+  "noisy": "q6_Rishi_noisy.webm",
+  "aac": "q6_Rishi_aac.mp4"
+ },
+ {
+  "qid": "q7",
+  "voice": "Samantha",
+  "text": "How does adding more leverage change the EBITDA multiple we can pay in an LBO?",
+  "seconds": 4.98,
+  "clean": "q7_Samantha_clean.wav",
+  "noisy": "q7_Samantha_noisy.webm",
+  "aac": "q7_Samantha_aac.mp4"
+ },
+ {
+  "qid": "q7",
+  "voice": "Daniel",
+  "text": "How does adding more leverage change the EBITDA multiple we can pay in an LBO?",
+  "seconds": 5.11,
+  "clean": "q7_Daniel_clean.wav",
+  "noisy": "q7_Daniel_noisy.webm",
+  "aac": "q7_Daniel_aac.mp4"
+ },
+ {
+  "qid": "q7",
+  "voice": "Karen",
+  "text": "How does adding more leverage change the EBITDA multiple we can pay in an LBO?",
+  "seconds": 5.14,
+  "clean": "q7_Karen_clean.wav",
+  "noisy": "q7_Karen_noisy.webm",
+  "aac": "q7_Karen_aac.mp4"
+ },
+ {
+  "qid": "q7",
+  "voice": "Rishi",
+  "text": "How does adding more leverage change the EBITDA multiple we can pay in an LBO?",
+  "seconds": 5.64,
+  "clean": "q7_Rishi_clean.wav",
+  "noisy": "q7_Rishi_noisy.webm",
+  "aac": "q7_Rishi_aac.mp4"
+ },
+ {
+  "qid": "q8",
+  "voice": "Samantha",
+  "text": "Should I print PETG with a hotter nozzle than PLA on my Bambu printer?",
+  "seconds": 4.27,
+  "clean": "q8_Samantha_clean.wav",
+  "noisy": "q8_Samantha_noisy.webm",
+  "aac": "q8_Samantha_aac.mp4"
+ },
+ {
+  "qid": "q8",
+  "voice": "Daniel",
+  "text": "Should I print PETG with a hotter nozzle than PLA on my Bambu printer?",
+  "seconds": 4.22,
+  "clean": "q8_Daniel_clean.wav",
+  "noisy": "q8_Daniel_noisy.webm",
+  "aac": "q8_Daniel_aac.mp4"
+ },
+ {
+  "qid": "q8",
+  "voice": "Karen",
+  "text": "Should I print PETG with a hotter nozzle than PLA on my Bambu printer?",
+  "seconds": 4.16,
+  "clean": "q8_Karen_clean.wav",
+  "noisy": "q8_Karen_noisy.webm",
+  "aac": "q8_Karen_aac.mp4"
+ },
+ {
+  "qid": "q8",
+  "voice": "Rishi",
+  "text": "Should I print PETG with a hotter nozzle than PLA on my Bambu printer?",
+  "seconds": 4.54,
+  "clean": "q8_Rishi_clean.wav",
+  "noisy": "q8_Rishi_noisy.webm",
+  "aac": "q8_Rishi_aac.mp4"
+ },
+ {
+  "qid": "q9",
+  "voice": "Samantha",
+  "text": "Okay so I'm kind of lost. You said every blue corner matches a green triangle, but then you also said the circle has to be empty, and I don't really see why those are the same thing. Like, if I move one of the seeds a little bit, does the triangle change right away, or does it only change when the seed crosses the circle?",
+  "seconds": 18.28,
+  "clean": "q9_Samantha_clean.wav",
+  "noisy": "q9_Samantha_noisy.webm",
+  "aac": "q9_Samantha_aac.mp4"
+ },
+ {
+  "qid": "q9",
+  "voice": "Daniel",
+  "text": "Okay so I'm kind of lost. You said every blue corner matches a green triangle, but then you also said the circle has to be empty, and I don't really see why those are the same thing. Like, if I move one of the seeds a little bit, does the triangle change right away, or does it only change when the seed crosses the circle?",
+  "seconds": 19.01,
+  "clean": "q9_Daniel_clean.wav",
+  "noisy": "q9_Daniel_noisy.webm",
+  "aac": "q9_Daniel_aac.mp4"
+ },
+ {
+  "qid": "q9",
+  "voice": "Karen",
+  "text": "Okay so I'm kind of lost. You said every blue corner matches a green triangle, but then you also said the circle has to be empty, and I don't really see why those are the same thing. Like, if I move one of the seeds a little bit, does the triangle change right away, or does it only change when the seed crosses the circle?",
+  "seconds": 18.21,
+  "clean": "q9_Karen_clean.wav",
+  "noisy": "q9_Karen_noisy.webm",
+  "aac": "q9_Karen_aac.mp4"
+ },
+ {
+  "qid": "q9",
+  "voice": "Rishi",
+  "text": "Okay so I'm kind of lost. You said every blue corner matches a green triangle, but then you also said the circle has to be empty, and I don't really see why those are the same thing. Like, if I move one of the seeds a little bit, does the triangle change right away, or does it only change when the seed crosses the circle?",
+  "seconds": 20.49,
+  "clean": "q9_Rishi_clean.wav",
+  "noisy": "q9_Rishi_noisy.webm",
+  "aac": "q9_Rishi_aac.mp4"
+ }
+]

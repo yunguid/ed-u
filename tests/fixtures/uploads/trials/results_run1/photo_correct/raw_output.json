@@ -1,0 +1,50 @@
+{
+ "verdicts": [
+  {
+   "id": "compass_construction",
+   "verdict": "met",
+   "source": "f1",
+   "evidence_quote": "An arc centred at A and an arc centred at B, roughly the same radius (about 7.5 cm), cross just above AB at H2 and below AB near H1. A long ruled line labelled \"border\" runs through both crossings from the top-left of the page to the bottom edge, and it passes through M on segment AB.",
+   "rationale": "Two equal-radius arc pairs cross on opposite sides of AB, and the labelled border line runs through both crossings and through M."
+  },
+  {
+   "id": "houses_and_detour_drawn",
+   "verdict": "met",
+   "source": "f1",
+   "evidence_quote": "H2 sits on the border above AB, with segments drawn from H2 to A and from H2 to B, and the border itself forms H2M. H1 is below and right of A. A segment from H1 up to B crosses the border at a dot labelled P.",
+   "rationale": "All the required points, segments and the labelled crossing P are visible and in plausible positions."
+  },
+  {
+   "id": "mirror_triangles",
+   "verdict": "met",
+   "source": "text",
+   "evidence_quote": "The two triangles H2MA and H2MB share the side H2M, so they are mirror images (SAS), which means H2A = H2B",
+   "rationale": "The text gives MA = MB from the midpoint, right angles from the perpendicular border, and the shared side H2M, then concludes H2A = H2B by SAS."
+  },
+  {
+   "id": "detour_argument",
+   "verdict": "met",
+   "source": "text",
+   "evidence_quote": "So the route H1 to B is H1P + PB = H1P + PA, and the path H1 to P to A is a detour that is longer than going straight from H1 to A (triangle inequality)",
+   "rationale": "The text says A serves H1 and justifies it with PA = PB and the triangle inequality."
+  },
+  {
+   "id": "single_coordinate_misconception",
+   "verdict": "not_met",
+   "source": "",
+   "evidence_quote": "",
+   "rationale": "The text rejects the single-coordinate claim instead of relying on it."
+  },
+  {
+   "id": "only_midpoint_misconception",
+   "verdict": "not_met",
+   "source": "",
+   "evidence_quote": "",
+   "rationale": "The text relies on the right angles and says H2 ties even though it is far from the midpoint."
+  }
+ ],
+ "submission_notes": [],
+ "addressed_to_grader": false,
+ "feedback": "Well done. Your construction is clean: the two equal-radius arcs cross on both sides of AB, and your border goes through both crossings and M. All five of your numbers are correct. Your SAS argument names all three facts it needs (MA = MB, the right angles at M and the shared side H2M), and your detour through P is justified properly with PA = PB and the triangle inequality. To go further, notice that your SAS argument never used anything special about H2. What does that tell you about every other point on the border?",
+ "next_step": "Move on to the next assignment."
+}

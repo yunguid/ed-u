@@ -1,0 +1,27 @@
+--- base/scene.md	2026-09-25 16:32:40
++++ scene.md	2026-09-25 16:34:05
+@@ -42,6 +42,9 @@
+   narrator talks is fine. Going over puts a silent gap in the video.
+ - Show each thing as its sentence mentions it: the first animation after `self.sentence(n)` introduces what
+   sentence n talks about. Never show something before its sentence, and never after it is over.
++- The picture a beat talks about stays up until that beat ends. Remove or replace old objects at the start of
++  the next beat, never as the last animation of a beat, even when the brief says something fades "at the end of
++  the beat". No beat ends on an empty stage.
+ - No readable element appears in under 0.5 s; hold a key reveal still for about a second.
+ - The scene starts on an empty black stage. Nothing carries over from the previous scene.
+ - When the user message says the video pauses for a question after a beat, keep the picture the question is
+@@ -72,8 +75,12 @@
+    A shape that would cross the safe area is a layout mistake, not something to crop: scale or move the whole
+    diagram (or choose smaller coordinates) so every circle stays whole. Only straight rays and lines may run to
+    the frame edge.
+-4. **Short text.** At most about 5 words per label and 6 text objects on screen at once. On-screen text names
+-   and quantifies; it never repeats the narration sentence. Prefer a labeled picture to a sentence.
++4. **Short text.** At most about 5 words per label and 6 text objects on screen at once, counting titles, tags
++   and formulas. Spend that budget on the labels the current sentence needs, and keep the ones that name the
++   objects and relations it is talking about (which curve is which, what an arrow means). Cut standing chrome
++   first: a title, or a tag such as "illustrative" or "not to scale", goes after the beat that introduced it,
++   and each object gets one label (`slope 2`, not `2` beside `slope = 2`). On-screen text names and
++   quantifies; it never repeats the narration sentence. Prefer a labeled picture to a sentence.
+ 5. **Fade what is stale.** Before a new focal object appears, fade out, transform, or dim the previous beat's
+    objects unless the narration still uses them. Dim outlines with `set_stroke(opacity=0.3)`: `set_opacity`
+    also sets the fill. Use `self.clear_stage(*keep)` between ideas. Never let new text land on old text.

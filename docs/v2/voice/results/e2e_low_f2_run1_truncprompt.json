@@ -1,0 +1,79 @@
+{
+ "effort": "low",
+ "frames": 2,
+ "stt_warmup_s": 1.74,
+ "rows": [
+  {
+   "qid": "q1",
+   "recording": "q1_Daniel_noisy.webm",
+   "audio_s": 5.84,
+   "t": 124.0,
+   "beat": "s2b8",
+   "transcript": "the blue edge the perpendicular bisector of the green one? Where does that come from?",
+   "decode_s": 0.062,
+   "gate_s": 0.001,
+   "stt_s": 0.121,
+   "frames_s": 0.157,
+   "llm_s": 5.8,
+   "total_s": 6.14,
+   "input_tokens": 2,
+   "cache_read": 0,
+   "cache_write": 7744,
+   "output_tokens": 369,
+   "cost_usd": 0.06934,
+   "answer": {
+    "answer": "It follows from what a Voronoi boundary is. Every point on the blue edge between the cells of $c$ and $P_3$ is exactly as far from $c$ as it is from $P_3$. That's how the edge splits the two cells. The points that are equally far from two seeds form the perpendicular bisector of the segment joining them. So the blue edge has to lie on the grey dashed line, which meets the green edge $c$\u2013$P_3$ at its midpoint at a right angle.",
+    "spoken": "It follows from what a Voronoi boundary is. Every point on the blue edge is exactly as far from seed c as it is from P three, because that's where one cell ends and the other begins. The points equally far from two seeds form the perpendicular bisector of the segment joining them. So the blue edge lies on that dashed line, at a right angle through the green edge's midpoint.",
+    "see_beat": "s2b8"
+   }
+  },
+  {
+   "qid": "q2",
+   "recording": "q2_Rishi_noisy.webm",
+   "audio_s": 8.49,
+   "t": 199.0,
+   "beat": "s3b8",
+   "transcript": "hold on. D is outside the triangle. So why does that triangle fail? I thought the rule was about points inside the triangle.",
+   "decode_s": 0.074,
+   "gate_s": 0.0,
+   "stt_s": 0.172,
+   "frames_s": 0.161,
+   "llm_s": 5.39,
+   "total_s": 5.8,
+   "input_tokens": 2,
+   "cache_read": 1099,
+   "cache_write": 6819,
+   "output_tokens": 350,
+   "cost_usd": 0.0617798,
+   "answer": {
+    "answer": "That's the common mix-up: the rule is about the circle, not the triangle. A Delaunay triangle's circumcircle must have no seed strictly inside it, and D sits inside the big red circle through A, B and C. The reason goes back to the proof: the circle's center would be a Voronoi corner that's equally far from A, B and C. D is closer to that center than they are, so that point can't be their shared corner. Being outside the triangle doesn't help.",
+    "spoken": "That's the common mix-up. The rule is about the circle, not the triangle. No seed may sit inside the circumcircle, and D is inside the big red circle through A, B and C. D is closer to that circle's center than A, B and C are, so the center can't be their shared Voronoi corner. Being outside the triangle doesn't save it.",
+    "see_beat": "s3b4"
+   }
+  },
+  {
+   "qid": "q3",
+   "recording": "q3_Karen_noisy.webm",
+   "audio_s": 6.18,
+   "t": 262.0,
+   "beat": "s4b5",
+   "transcript": "where do the 143-degree angles come from? How do I know which angles are opposite the shared edge?",
+   "decode_s": 0.073,
+   "gate_s": 0.0,
+   "stt_s": 0.138,
+   "frames_s": 0.159,
+   "llm_s": 7.97,
+   "total_s": 8.34,
+   "input_tokens": 2,
+   "cache_read": 1099,
+   "cache_write": 7050,
+   "output_tokens": 744,
+   "cost_usd": 0.0715078,
+   "answer": {
+    "answer": "The shared edge A\u2013C belongs to two triangles, ABC and ADC. Each of them has exactly one corner that isn't on that edge: B in the top triangle and D in the bottom one. The opposite angles are the angles at those two corners. With $A=(-3,1)$, $B=(0,2)$, $C=(3,1)$, B sees A along $(-3,-1)$ and C along $(3,-1)$. Then $\\cos = \\frac{-9+1}{10} = -0.8$, which gives about $143.1^\\circ$. D gives the same angle by symmetry.",
+    "spoken": "The shared edge A C belongs to two triangles, A B C and A D C. Each of them has one corner that isn't on that edge, B on top and D below. The opposite angles are the angles at those two corners. Working out the angle at B from the coordinates gives about one hundred forty-three degrees, and D gives the same by symmetry.",
+    "see_beat": "s4b5"
+   }
+  }
+ ]
+}

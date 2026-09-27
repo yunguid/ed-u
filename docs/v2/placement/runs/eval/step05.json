@@ -1,0 +1,442 @@
+{
+ "i": 5,
+ "request": "Finance",
+ "summary": {
+  "action": "umbrella",
+  "topic": "Finance",
+  "context": "",
+  "anchor": "(top level)",
+  "new_root": "Finance",
+  "n_created": 38,
+  "moves": [
+   "Private Equity -> under Finance"
+  ],
+  "links": [
+   "Finance > Private Equity > Performance Measurement > Internal Rate of Return -builds_on-> Finance > Principles of Finance > Time Value of Money  [IRR is the discount rate that sets NPV to zero.]",
+   "Finance > Corporate Finance > Capital Budgeting and NPV -related-> Finance > Private Equity > Performance Measurement > Internal Rate of Return  [IRR is a key alternative decision rule to NPV.]",
+   "Finance > Corporate Finance > Discounted Cash Flow Valuation -related-> Finance > Private Equity > Valuation and Deal Structuring > Valuing Private Companies  [Private company valuation adapts DCF to illiquid businesses.]",
+   "Finance > Financial Statements and Analysis > Cash Flow Statement -related-> Finance > Private Equity > Valuation and Deal Structuring > Leveraged Buyout Model > LBO Operating Projections > Free Cash Flow Build  [LBO free cash flow is built from cash flow statement items.]",
+   "Finance > Financial Statements and Analysis > Financial Ratio Analysis -related-> Finance > Private Equity > Deal Sourcing and Due Diligence > Financial Due Diligence  [Due diligence applies ratio analysis to target companies.]",
+   "Finance > Corporate Finance > Capital Structure -related-> Finance > Private Equity > Valuation and Deal Structuring > Acquisition Debt Financing  [Buyouts push capital structure theory to high leverage.]",
+   "Finance > Banking and Financial Institutions > Investment Banking -related-> Finance > Private Equity > Exits > IPO Exit  [Investment banks underwrite IPO exits for PE-backed companies.]",
+   "Finance > Personal Finance > Retirement Planning -related-> US Personal Income Tax > Tax-Advantaged Accounts  [Tax-advantaged accounts are the main retirement savings vehicles.]",
+   "Finance > Investments and Capital Markets > Stocks and Equity Markets -related-> US Personal Income Tax > Income and What Is Taxable > Capital Gains and Losses  [Selling stocks at a profit creates taxable capital gains.]",
+   "Finance > Investments and Capital Markets > Mutual Funds and ETFs -related-> Finance > Private Equity > Private Equity Foundations > Private vs Public Markets  [Contrasts public pooled funds with private market funds.]",
+   "Finance > Corporate Finance > Cost of Capital and WACC -builds_on-> Finance > Principles of Finance > Risk and Return  [Required returns come from the risk-return trade-off.]"
+  ],
+  "confidence": 0.75,
+  "related": [
+   "US Personal Income Tax",
+   "US Personal Income Tax > Tax-Advantaged Accounts",
+   "US Personal Income Tax > Income and What Is Taxable > Capital Gains and Losses"
+  ],
+  "alternatives": [
+   {
+    "action": "new_subject",
+    "anchor_id": null,
+    "why_not": "Private Equity is part of Finance, so leaving it as a separate top-level subject would split the field."
+   },
+   {
+    "action": "umbrella",
+    "anchor_id": null,
+    "why_not": "Also moving US Personal Income Tax under Finance would treat a tax-law subject as part of finance. Its overlap with personal finance is better shown with a cross-link."
+   },
+   {
+    "action": "deepen",
+    "anchor_id": "n46",
+    "why_not": "Finance is much wider than Private Equity, and a broad topic should not be placed under a narrow one."
+   }
+  ],
+  "rationale": "Finance is a broad field, and Private Equity is clearly one of its sub-fields (alternative investments and corporate finance). That makes Finance an umbrella over the top-level subject Private Equity. US Personal Income Tax is closer to tax law and public policy than to finance itself, so it stays where it is and gets a cross-link instead."
+ },
+ "info": {
+  "locate": {
+   "rounds": 1,
+   "prompt_chars": [
+    10460
+   ],
+   "latency_s": 7.9,
+   "expanded": []
+  },
+  "generate": {
+   "fixups": 0,
+   "prompt_chars": 16191,
+   "first_problems": [],
+   "warnings": [],
+   "latency_s": 37.6,
+   "subtree": {
+    "nodes": [
+     {
+      "key": "finance",
+      "parent": null,
+      "title": "Finance",
+      "summary": "The study and practice of managing money, investing capital and pricing risk for individuals, companies and markets.",
+      "difficulty": 1
+     },
+     {
+      "key": "finance-principles",
+      "parent": "finance",
+      "title": "Principles of Finance",
+      "summary": "The core ideas behind all finance: money's time value, compounding, and the trade-off between risk and return.",
+      "difficulty": 1
+     },
+     {
+      "key": "time-value-of-money",
+      "parent": "finance-principles",
+      "title": "Time Value of Money",
+      "summary": "Why a dollar today is worth more than a dollar later, and how present and future values are calculated.",
+      "difficulty": 1
+     },
+     {
+      "key": "interest-compounding",
+      "parent": "finance-principles",
+      "title": "Interest Rates and Compounding",
+      "summary": "How simple and compound interest work, and how nominal, effective and real rates differ.",
+      "difficulty": 1
+     },
+     {
+      "key": "risk-and-return",
+      "parent": "finance-principles",
+      "title": "Risk and Return",
+      "summary": "How expected return, volatility and risk premiums relate, and why investors demand more for bearing risk.",
+      "difficulty": 2
+     },
+     {
+      "key": "financial-system-overview",
+      "parent": "finance-principles",
+      "title": "The Financial System",
+      "summary": "How markets, institutions and instruments channel savings from savers to borrowers and businesses.",
+      "difficulty": 1
+     },
+     {
+      "key": "financial-statements",
+      "parent": "finance",
+      "title": "Financial Statements and Analysis",
+      "summary": "Reading and analyzing the accounting reports that describe a company's performance and financial position.",
+      "difficulty": 2
+     },
+     {
+      "key": "income-statement",
+      "parent": "financial-statements",
+      "title": "Income Statement",
+      "summary": "How revenue, expenses and profit over a period are reported, from gross margin to net income.",
+      "difficulty": 1
+     },
+     {
+      "key": "balance-sheet",
+      "parent": "financial-statements",
+      "title": "Balance Sheet",
+      "summary": "How assets, liabilities and shareholders' equity show what a company owns and owes at one point in time.",
+      "difficulty": 1
+     },
+     {
+      "key": "cash-flow-statement",
+      "parent": "financial-statements",
+      "title": "Cash Flow Statement",
+      "summary": "How operating, investing and financing cash flows reconcile profit with the actual cash a business generates.",
+      "difficulty": 2
+     },
+     {
+      "key": "ratio-analysis",
+      "parent": "financial-statements",
+      "title": "Financial Ratio Analysis",
+      "summary": "Using profitability, liquidity, leverage and efficiency ratios to compare and assess companies.",
+      "difficulty": 2
+     },
+     {
+      "key": "corporate-finance",
+      "parent": "finance",
+      "title": "Corporate Finance",
+      "summary": "How companies decide which projects to fund, how to finance them and how to return cash to shareholders.",
+      "difficulty": 2
+     },
+     {
+      "key": "capital-budgeting",
+      "parent": "corporate-finance",
+      "title": "Capital Budgeting and NPV",
+      "summary": "Evaluating investment projects with net present value, payback and related decision rules.",
+      "difficulty": 2
+     },
+     {
+      "key": "cost-of-capital",
+      "parent": "corporate-finance",
+      "title": "Cost of Capital and WACC",
+      "summary": "Estimating the return investors require on a company's debt and equity and blending them into a discount rate.",
+      "difficulty": 3
+     },
+     {
+      "key": "capital-structure",
+      "parent": "corporate-finance",
+      "title": "Capital Structure",
+      "summary": "How the mix of debt and equity affects firm value, from Modigliani-Miller to tax shields and distress costs.",
+      "difficulty": 3
+     },
+     {
+      "key": "payout-policy",
+      "parent": "corporate-finance",
+      "title": "Dividends and Share Buybacks",
+      "summary": "How and why companies return cash to shareholders and what payout choices signal to markets.",
+      "difficulty": 2
+     },
+     {
+      "key": "dcf-valuation",
+      "parent": "corporate-finance",
+      "title": "Discounted Cash Flow Valuation",
+      "summary": "Valuing a business by forecasting free cash flows and discounting them, including terminal value.",
+      "difficulty": 3
+     },
+     {
+      "key": "investments",
+      "parent": "finance",
+      "title": "Investments and Capital Markets",
+      "summary": "The securities traded in public markets and how investors price them and build portfolios.",
+      "difficulty": 2
+     },
+     {
+      "key": "stocks-equity-markets",
+      "parent": "investments",
+      "title": "Stocks and Equity Markets",
+      "summary": "What shares represent, how stock exchanges work and what drives equity prices.",
+      "difficulty": 1
+     },
+     {
+      "key": "bonds-fixed-income",
+      "parent": "investments",
+      "title": "Bonds and Fixed Income",
+      "summary": "How bonds are priced, what yield and duration mean, and how credit ratings reflect default risk.",
+      "difficulty": 2
+     },
+     {
+      "key": "funds-etfs",
+      "parent": "investments",
+      "title": "Mutual Funds and ETFs",
+      "summary": "How pooled public investment vehicles work, including index funds, fees and passive versus active management.",
+      "difficulty": 1
+     },
+     {
+      "key": "portfolio-theory",
+      "parent": "investments",
+      "title": "Portfolio Theory and Diversification",
+      "summary": "How combining assets reduces risk, the efficient frontier and the Capital Asset Pricing Model.",
+      "difficulty": 3
+     },
+     {
+      "key": "market-efficiency",
+      "parent": "investments",
+      "title": "Market Efficiency and Behavioral Finance",
+      "summary": "Whether prices reflect all available information, and the psychological biases that cause anomalies.",
+      "difficulty": 3
+     },
+     {
+      "key": "derivatives-risk",
+      "parent": "finance",
+      "title": "Derivatives and Risk Management",
+      "summary": "Contracts whose value depends on other assets, and how they are used to hedge or speculate on risk.",
+      "difficulty": 3
+     },
+     {
+      "key": "futures-forwards",
+      "parent": "derivatives-risk",
+      "title": "Futures and Forwards",
+      "summary": "Agreements to buy or sell an asset at a set future price, and how they are marked and settled.",
+      "difficulty": 2
+     },
+     {
+      "key": "options",
+      "parent": "derivatives-risk",
+      "title": "Options",
+      "summary": "Calls and puts, payoff diagrams and the basics of option pricing including Black-Scholes.",
+      "difficulty": 3
+     },
+     {
+      "key": "swaps",
+      "parent": "derivatives-risk",
+      "title": "Interest Rate and Currency Swaps",
+      "summary": "Exchanging streams of payments to change interest rate or currency exposure.",
+      "difficulty": 3
+     },
+     {
+      "key": "hedging",
+      "parent": "derivatives-risk",
+      "title": "Hedging Financial Risk",
+      "summary": "Identifying market, credit and liquidity risks and using derivatives and limits to control them.",
+      "difficulty": 3
+     },
+     {
+      "key": "banking-institutions",
+      "parent": "finance",
+      "title": "Banking and Financial Institutions",
+      "summary": "The banks, central banks and regulators that create credit, move money and keep the system stable.",
+      "difficulty": 2
+     },
+     {
+      "key": "commercial-banking",
+      "parent": "banking-institutions",
+      "title": "Commercial Banking",
+      "summary": "How banks take deposits, make loans, earn a net interest margin and create money through lending.",
+      "difficulty": 1
+     },
+     {
+      "key": "central-banks",
+      "parent": "banking-institutions",
+      "title": "Central Banks and Monetary Policy",
+      "summary": "How institutions like the Federal Reserve set interest rates and manage inflation and liquidity.",
+      "difficulty": 2
+     },
+     {
+      "key": "investment-banking",
+      "parent": "banking-institutions",
+      "title": "Investment Banking",
+      "summary": "How banks underwrite securities offerings, advise on mergers and acquisitions and trade for clients.",
+      "difficulty": 2
+     },
+     {
+      "key": "financial-regulation",
+      "parent": "banking-institutions",
+      "title": "Financial Regulation",
+      "summary": "The rules and agencies governing banks and markets, from capital requirements to securities disclosure.",
+      "difficulty": 3
+     },
+     {
+      "key": "personal-finance",
+      "parent": "finance",
+      "title": "Personal Finance",
+      "summary": "Managing an individual's or household's money: budgeting, borrowing, investing and protecting against risk.",
+      "difficulty": 1
+     },
+     {
+      "key": "budgeting-saving",
+      "parent": "personal-finance",
+      "title": "Budgeting and Saving",
+      "summary": "Tracking income and spending, building an emergency fund and setting savings goals.",
+      "difficulty": 1
+     },
+     {
+      "key": "credit-debt",
+      "parent": "personal-finance",
+      "title": "Credit, Loans and Debt",
+      "summary": "How credit scores, credit cards, mortgages and student loans work and how to manage debt.",
+      "difficulty": 1
+     },
+     {
+      "key": "retirement-planning",
+      "parent": "personal-finance",
+      "title": "Retirement Planning",
+      "summary": "Estimating retirement needs, choosing asset allocation and drawing down savings sustainably.",
+      "difficulty": 2
+     },
+     {
+      "key": "insurance",
+      "parent": "personal-finance",
+      "title": "Insurance and Risk Protection",
+      "summary": "How health, life, property and disability insurance transfer financial risk from households.",
+      "difficulty": 1
+     }
+    ],
+    "links": [
+     {
+      "src": "n79",
+      "dst": "time-value-of-money",
+      "kind": "builds_on",
+      "why": "IRR is the discount rate that sets NPV to zero."
+     },
+     {
+      "src": "capital-budgeting",
+      "dst": "n79",
+      "kind": "related",
+      "why": "IRR is a key alternative decision rule to NPV."
+     },
+     {
+      "src": "dcf-valuation",
+      "dst": "n66",
+      "kind": "related",
+      "why": "Private company valuation adapts DCF to illiquid businesses."
+     },
+     {
+      "src": "cash-flow-statement",
+      "dst": "n250",
+      "kind": "related",
+      "why": "LBO free cash flow is built from cash flow statement items."
+     },
+     {
+      "src": "ratio-analysis",
+      "dst": "n64",
+      "kind": "related",
+      "why": "Due diligence applies ratio analysis to target companies."
+     },
+     {
+      "src": "capital-structure",
+      "dst": "n68",
+      "kind": "related",
+      "why": "Buyouts push capital structure theory to high leverage."
+     },
+     {
+      "src": "investment-banking",
+      "dst": "n77",
+      "kind": "related",
+      "why": "Investment banks underwrite IPO exits for PE-backed companies."
+     },
+     {
+      "src": "retirement-planning",
+      "dst": "n130",
+      "kind": "related",
+      "why": "Tax-advantaged accounts are the main retirement savings vehicles."
+     },
+     {
+      "src": "stocks-equity-markets",
+      "dst": "n142",
+      "kind": "related",
+      "why": "Selling stocks at a profit creates taxable capital gains."
+     },
+     {
+      "src": "funds-etfs",
+      "dst": "n54",
+      "kind": "related",
+      "why": "Contrasts public pooled funds with private market funds."
+     },
+     {
+      "src": "cost-of-capital",
+      "dst": "risk-and-return",
+      "kind": "builds_on",
+      "why": "Required returns come from the risk-return trade-off."
+     }
+    ]
+   }
+  }
+ },
+ "wall_s": 45.5,
+ "calls": [
+  {
+   "label": "locate_full",
+   "duration_s": 7.9,
+   "output_tokens": 720,
+   "prompt_tokens": 7955
+  },
+  {
+   "label": "distractors_3",
+   "duration_s": 52.0,
+   "output_tokens": 6568,
+   "prompt_tokens": 1389
+  },
+  {
+   "label": "distractors_4",
+   "duration_s": 50.67,
+   "output_tokens": 6496,
+   "prompt_tokens": 1371
+  },
+  {
+   "label": "distractors_5",
+   "duration_s": 57.31,
+   "output_tokens": 7421,
+   "prompt_tokens": 1383
+  },
+  {
+   "label": "generate",
+   "duration_s": 37.51,
+   "output_tokens": 4430,
+   "prompt_tokens": 10276
+  }
+ ],
+ "library_nodes_before": 281,
+ "library_nodes_after": 319
+}

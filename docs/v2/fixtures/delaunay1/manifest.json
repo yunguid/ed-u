@@ -1,0 +1,94 @@
+{
+ "lesson_id": "delaunay1",
+ "node_id": 3,
+ "title": "Delaunay Triangulation: The Triangles Hidden in Voronoi",
+ "hook": "You can join seven seed points into triangles in many different ways, but exactly one of those ways is hidden inside their Voronoi diagram. Which one is it, and why does a cloth simulator want that one?",
+ "learning_goals": [
+  "State the empty-circumcircle property: no seed lies strictly inside the circumcircle of any Delaunay triangle. Use it to test whether a given triangle is Delaunay.",
+  "Build the Delaunay triangulation from a Voronoi diagram by joining seeds whose cells share an edge. Build the Voronoi diagram back from it by joining the circumcenters of neighboring triangles.",
+  "Use the opposite-angle test to decide whether an edge should be flipped",
+  "Explain why Delaunay triangles avoid thin slivers, since they have the largest possible smallest angle, and why slivers are bad for a cloth simulation mesh"
+ ],
+ "video": "/media/lessons/delaunay1/lesson.mp4",
+ "captions": "/media/lessons/delaunay1/captions.vtt",
+ "duration": 318.867,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Many Ways to Triangulate",
+   "start": 0.0,
+   "end": 58.383
+  },
+  {
+   "id": "s2",
+   "title": "From Voronoi Cells to Triangles",
+   "start": 58.383,
+   "end": 134.333
+  },
+  {
+   "id": "s3",
+   "title": "The Empty Circle Property",
+   "start": 134.333,
+   "end": 227.383
+  },
+  {
+   "id": "s4",
+   "title": "No Slivers, Better Cloth",
+   "start": 227.383,
+   "end": 318.867
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "c1",
+   "kind": "prediction",
+   "time": 77.517,
+   "question": "For the kite with $A=(-3,1)$, $B=(0,2)$, $C=(3,1)$, $D=(0,0)$: of the two diagonal pairs, A and C or B and D, which pair's Voronoi cells share an edge, and so which diagonal does the rule draw?",
+   "options": [
+    "A and C: their cells share an edge",
+    "B and D: their cells share an edge",
+    "Neither pair: all four cells meet at one point"
+   ],
+   "rewatch_scene": "s2"
+  },
+  {
+   "id": "c2",
+   "kind": "check",
+   "time": 134.333,
+   "question": "Seeds $S$ and $Q$ are 5 units apart, and their Voronoi cells share an edge. Seed $R$ is only 2 units from $S$, but the cells of $S$ and $R$ don't touch. Which pairs get a Delaunay edge?",
+   "options": [
+    "Only the pair S and R",
+    "Only the pair S and Q",
+    "Both S and Q, and S and R"
+   ],
+   "rewatch_scene": "s2"
+  },
+  {
+   "id": "c3",
+   "kind": "check",
+   "time": 227.383,
+   "question": "Triangle $PQR$ has circumcenter $O$. Another seed $S$ lies outside triangle $PQR$, but the distance from $S$ to $O$ is less than the distance from $P$ to $O$. Can $PQR$ be a Delaunay triangle?",
+   "options": [
+    "Yes: S lies outside the triangle PQR itself",
+    "No: S is inside the circumcircle of PQR",
+    "Only if its circumcenter O is inside PQR"
+   ],
+   "rewatch_scene": "s3"
+  },
+  {
+   "id": "c4",
+   "kind": "check",
+   "time": 318.867,
+   "question": "Two triangles share an edge. The two angles opposite that shared edge measure $110^\\circ$ and $95^\\circ$. What does the Delaunay angle test say?",
+   "options": [
+    "Keep it: no angle here is below $20^\\circ$",
+    "Keep it: each angle is under $180^\\circ$",
+    "Flip it: the angles sum past $180^\\circ$"
+   ],
+   "rewatch_scene": "s4"
+  }
+ ],
+ "final_question": {
+  "question": "A programmer triangulates some cloth seeds by hand. One thin triangle PQR shares its edge PQ with a neighboring triangle PQS. Seed S lies outside triangle PQR but inside the circle through P, Q and R. Explain why triangle PQR can't appear in the Delaunay triangulation, using the Voronoi diagram in your reasoning. Then say what single change repairs this pair of triangles, and why the repair matters for the cloth simulation."
+ }
+}

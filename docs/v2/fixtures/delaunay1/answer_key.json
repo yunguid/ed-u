@@ -1,0 +1,38 @@
+{
+ "c1": {
+  "kind": "prediction",
+  "correct_choice": 1,
+  "feedback": [
+   "It's natural to guess this, since A and C span the kite's long axis. But the cells of B and D meet in between and keep the cells of A and C apart.",
+   "Right. B and D are close to each other, so their cells meet along a horizontal segment, and the rule draws the short diagonal from B to D.",
+   "All four cells meet at one point only if the four seeds lie on one circle. This kite's seeds don't, so exactly one diagonal pair shares a cell edge."
+  ]
+ },
+ "c2": {
+  "kind": "check",
+  "correct_choice": 1,
+  "feedback": [
+   "This assumes Delaunay joins the closest seeds. R is close, but some other seed's cell sits between the cells of S and R, so they don't share an edge.",
+   "The rule looks only at shared cell edges, not at distance. The cells of S and Q share an edge, so S and Q are joined, and S and R are not.",
+   "S and Q are joined because their cells share an edge. R is close to S, but its cell doesn't share an edge with the cell of S, so there is no edge from S to R."
+  ]
+ },
+ "c3": {
+  "kind": "check",
+  "correct_choice": 1,
+  "feedback": [
+   "This confuses the triangle with its circle. The rule forbids seeds inside the circumcircle, and a seed can be outside the triangle but still inside that circle.",
+   "Being closer to $O$ than $P$ means $S$ lies inside the circumcircle. That breaks the empty-circle property, so $O$ can't be a corner shared by the cells of $P$, $Q$ and $R$.",
+   "Whether the circumcenter lands inside the triangle depends only on its angles, and obtuse triangles have it outside. What decides Delaunay is whether the circle is empty."
+  ]
+ },
+ "c4": {
+  "kind": "check",
+  "correct_choice": 2,
+  "feedback": [
+   "The test doesn't look for a tiny angle directly. It compares the sum of the opposite angles with $180^\\circ$, and the flip it calls for raises the smallest angle of the pair.",
+   "The test applies to the sum of the two opposite angles, not to each angle alone. Here the sum is $205^\\circ$, so the edge fails.",
+   "The two angles add up to $205^\\circ$, which is more than $180^\\circ$, so the edge isn't Delaunay. Flipping to the other diagonal fixes this pair."
+  ]
+ }
+}

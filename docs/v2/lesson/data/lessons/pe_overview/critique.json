@@ -1,0 +1,46 @@
+{
+ "issues": [
+  {
+   "severity": "must_fix",
+   "where": "hook, s1b1",
+   "problem": "The hook and s1b1 say the investors got three times their money, but s1b6 then says the firm keeps a share of the profit. The two claims contradict each other. With a typical 20% carry on the $80M gain, the investors would get about $104M, or 2.6x, not 3x. Only the fund's stake tripled.",
+   "fix": "Hook: \"...The price rose by only half, so how did the fund's money triple?\" s1b1 third item: \"Yet the fund's money tripled.\" In s3b6, add the firm's share to the list of simplifications: \"Real deals also pay interest, fees, and the firm's share of profit.\" Change the on-screen note to \"simplified: no interest, no fees, no firm's share\"."
+  },
+  {
+   "severity": "must_fix",
+   "where": "s1b1, s1b4, s1b6, s3b1, s3b6",
+   "problem": "Several sentence items hold two sentences. Each item is shown as a single one-sentence caption, so these items pack two ideas into one caption. Examples: \"These numbers are simplified. Real deals also pay interest and fees.\" and \"After five years, the firm sells the company. That sale is called the exit.\"",
+   "fix": "Split each into separate items. s1b1: \"Here is a simplified deal.\" / \"A firm buys a bakery chain for $100 million.\" / ... / \"The price rose by half.\" / \"Yet the fund's money tripled.\" s1b4: \"Here is the twist.\" / \"The bakery chain itself must repay that loan.\" s1b6: \"After five years, the firm sells the company.\" / \"That sale is called the exit.\" s3b1: \"The fund's $40 million became $120 million.\" / \"Where did the extra $80 million come from?\" s3b6: \"These numbers are simplified.\" / \"Real deals also pay interest and fees.\" / \"And borrowing adds risk.\" / \"If profits fall, the loan can sink the company.\""
+  },
+  {
+   "severity": "must_fix",
+   "where": "c1",
+   "problem": "The item can be answered without watching the lesson. The stem says \"It has not bought anything yet\", and both distractors are stages that come after a purchase, so only one option fits. No distractor matches a real confusion, such as mixing up pricing a deal with the buyout itself.",
+   "fix": "Stem: \"A private equity firm has spotted a family-owned chain of gyms. It is reading the gyms' accounts and checking what similar chains sold for, to decide how much to offer. Which part of the map is the firm in?\" Options: \"Finding and pricing a deal\" (correct); \"The leveraged buyout\" (feedback: \"The buyout is the purchase itself and how it is paid for, mostly with a loan. The firm is still working out what the gyms are worth.\"); \"Exits and returns\" (keep the current feedback about using sale prices of similar chains to decide what to pay)."
+  },
+  {
+   "severity": "must_fix",
+   "where": "s3b6",
+   "problem": "The visual makes the ORANGE loan block grow inside the $150M sale-price column and uses RED, which is not in color_roles. A loan does not grow when profits fall. The real risk is that the company's value falls below what it owes, which wipes out the fund's stake. So the picture does not show what the sentence says.",
+   "fix": "Visual: \"The TEAL sale-price column shrinks from $150M down toward $50M while the ORANGE loan block stays at $60M; the BLUE 'Fund's share' block is squeezed to nothing and a label 'Stake wiped out' appears.\" Either drop the RED outline or add a color_roles entry: RED = \"risk or loss\"."
+  },
+  {
+   "severity": "must_fix",
+   "where": "color_roles, s1b6, s2b1, s2b7",
+   "problem": "GREEN is defined as \"gain\", but the exit arrows in s1b6 and on the map use it for all the money flowing back to the fund. That money includes the original $40M, so GREEN ends up with two meanings: gain, and returning money.",
+   "fix": "Draw the returning-money arrows (s1b6 chain\u2192fund\u2192investors, and the map's down-arrow in s2b1/s2b7) in BLUE, because it is the investors' stake coming back. Keep GREEN only for the gain bars and gain labels (s2b5, s3b4, s3b5)."
+  },
+  {
+   "severity": "nice_to_have",
+   "where": "s1b6",
+   "problem": "The GREEN exit arrow goes straight from the bakery chain to the fund, so the bank's repayment at the exit is skipped. That repayment is the key mechanism scene 3 relies on.",
+   "fix": "Before the arrow to the fund, add a short ORANGE arrow from 'Bakery chain' to 'Bank' labeled 'repay loan first'."
+  },
+  {
+   "severity": "nice_to_have",
+   "where": "s2b5",
+   "problem": "The bakery icon plus three stacked labels above the 'Creating value' box, which sits at y = 0.6, will probably run into the title band at y \u2248 3.",
+   "fix": "Put the three labels in a column beneath the box, between y \u2248 0 and the base bar at y = -1.6, at font size ~20. Alternatively, make the icon smaller and stack the labels at most up to y = 2.4."
+  }
+ ]
+}

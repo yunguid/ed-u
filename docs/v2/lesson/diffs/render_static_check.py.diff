@@ -1,0 +1,11 @@
+--- /private/tmp/claude-501/-Users-luke-Atlas-Projects-ed-u/a75e8904-63bc-4245-9a14-7ac0ff0fd8b8/scratchpad/v2/lesson/orig/edu/render/static_check.py	2026-09-25 10:24:18
++++ /private/tmp/claude-501/-Users-luke-Atlas-Projects-ed-u/a75e8904-63bc-4245-9a14-7ac0ff0fd8b8/scratchpad/v2/lesson/src/edu/render/static_check.py	2026-09-25 13:20:37
+@@ -16,7 +16,7 @@
+     "FadeInFrom": "FadeIn(m, shift=...)", "FadeInFromDown": "FadeIn(m, shift=UP)", "ParametricSurface": "Surface",
+     "CONFIG": "constructor arguments", "get_graph": "axes.plot",
+ }
+-RESERVED_METHODS = {"setup", "tear_down", "render", "beat", "play", "wait", "add_sound", "clear_stage"}
++RESERVED_METHODS = {"setup", "tear_down", "render", "beat", "sentence", "play", "wait", "add_sound", "clear_stage"}
+ 
+ 
+ def _banned(name: str) -> str | None:

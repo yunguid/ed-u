@@ -1,0 +1,74 @@
+{
+ "ok": true,
+ "error": null,
+ "issues": [
+  {
+   "kind": "off_frame",
+   "beat_id": "s3b4",
+   "objects": [
+    "Line"
+   ],
+   "detail": "t=24.53s: Line spans x[-1.95, 1.95] y[-3.90, 3.90], 0.40 beyond the safe area x[-6.61, 6.61] y[-3.50, 3.50]. Shrink it (fit_width/to_region) or move it inside.",
+   "severity": "nice_to_have"
+  }
+ ],
+ "beats": [
+  {
+   "id": "s3b1",
+   "start": 0.0,
+   "end": 10.567,
+   "audio": 10.561,
+   "overrun": 0.0
+  },
+  {
+   "id": "s3b2",
+   "start": 10.567,
+   "end": 15.4,
+   "audio": 4.822,
+   "overrun": 0.0
+  },
+  {
+   "id": "s3b3",
+   "start": 15.4,
+   "end": 22.25,
+   "audio": 6.843,
+   "overrun": 0.0
+  },
+  {
+   "id": "s3b4",
+   "start": 22.25,
+   "end": 28.767,
+   "audio": 6.512,
+   "overrun": 0.0
+  },
+  {
+   "id": "s3b5",
+   "start": 28.767,
+   "end": 38.583,
+   "audio": 9.803,
+   "overrun": 0.0
+  },
+  {
+   "id": "s3b6",
+   "start": 38.583,
+   "end": 49.567,
+   "audio": 10.978,
+   "overrun": 0.0
+  },
+  {
+   "id": "s3b7",
+   "start": 49.567,
+   "end": 57.833,
+   "audio": 8.258,
+   "overrun": 0.0
+  },
+  {
+   "id": "s3b8",
+   "start": 57.833,
+   "end": 65.983,
+   "audio": 8.145,
+   "overrun": 0.0
+  }
+ ],
+ "duration": 65.983
+}

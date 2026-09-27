@@ -1,0 +1,21 @@
+{
+ "label": "grade_assignment",
+ "lesson_id": null,
+ "effort": "medium",
+ "web": false,
+ "attachments": [
+  "document:text/plain",
+  "document:text/plain"
+ ],
+ "stdin_bytes": 12891,
+ "ts": "2026-09-25T17:34:36+00:00",
+ "ok": true,
+ "error_kind": null,
+ "duration_s": 15.03,
+ "cost_usd": 0.089312,
+ "input_tokens": 2,
+ "cache_read_input_tokens": 0,
+ "cache_creation_input_tokens": 7188,
+ "output_tokens": 1590,
+ "num_turns": 2
+}

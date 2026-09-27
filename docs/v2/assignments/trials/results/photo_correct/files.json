@@ -1,0 +1,19 @@
+[
+ {
+  "kind": "image",
+  "file": "f1.jpg",
+  "media_type": "image/jpeg",
+  "source_format": "JPEG",
+  "source_size": [
+   3024,
+   3934
+  ],
+  "size": [
+   1537,
+   2000
+  ],
+  "seconds": 0.372,
+  "file_id": "f1",
+  "display_name": "IMG_2041.HEIC"
+ }
+]

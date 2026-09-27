@@ -1,0 +1,19 @@
+[
+ {
+  "kind": "image",
+  "file": "f1.png",
+  "media_type": "image/png",
+  "source_format": "PNG",
+  "source_size": [
+   1920,
+   1080
+  ],
+  "size": [
+   1920,
+   1080
+  ],
+  "seconds": 0.232,
+  "file_id": "f1",
+  "display_name": "Screenshot 2026-09-25.png"
+ }
+]

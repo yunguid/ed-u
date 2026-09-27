@@ -1,0 +1,50 @@
+{
+ "verdicts": [
+  {
+   "id": "bridge_components",
+   "verdict": "not_met",
+   "source": "",
+   "evidence_quote": "",
+   "rationale": "The bridge has only EBITDA growth (201) and explicitly sets deleveraging to zero, so it does not have the three components that account for the real move from entry to exit equity."
+  },
+  {
+   "id": "leverage_amplification",
+   "verdict": "unclear",
+   "source": "text",
+   "evidence_quote": "a small equity cheque captures all of the EV growth",
+   "rationale": "It gets the idea that a small equity base captures the EV growth, but it says the debt claim never shrinks, so half of the mechanism is missing."
+  },
+  {
+   "id": "irr_compounding",
+   "verdict": "not_met",
+   "source": "",
+   "evidence_quote": "",
+   "rationale": "The IRR is described as a simple average per year, not as a compound rate."
+  },
+  {
+   "id": "mc_ev_moic",
+   "verdict": "not_met",
+   "source": "",
+   "evidence_quote": "",
+   "rationale": "MOIC is correctly computed on equity (exit equity ÷ 200 of entry equity), not on EV."
+  },
+  {
+   "id": "mc_debt_not_subtracted",
+   "verdict": "met",
+   "source": "text",
+   "evidence_quote": "exit equity is 701 minus the 300 of debt, 401",
+   "rationale": "It subtracts the full entry debt of 300 at exit and ignores the annual paydown from free cash flow."
+  },
+  {
+   "id": "mc_simple_irr",
+   "verdict": "met",
+   "source": "text",
+   "evidence_quote": "the equity gains 100% over five years, or 20% per year",
+   "rationale": "The IRR is computed as (MOIC − 1)/5, which also matches spreadsheet formula B17."
+  }
+ ],
+ "submission_notes": [],
+ "addressed_to_grader": false,
+ "feedback": "Your entry setup is right (EV 500, debt 300, equity 200), your EBITDA path and the 201.3 of value from EBITDA growth are right, and you correctly use equity, not EV, as the return base. The main error is in your spreadsheet: the 'FCF to paydown (40%)' row (row 3) is empty, and closing debt is set to C4 = B4, so the debt never goes down. The deal terms say 40% of each year's EBITDA repays debt, so debt at exit should be well below 300. That missing paydown is why your exit equity, your MOIC and your 0% deleveraging share are all wrong, and why your bridge leaves out the second source of equity value. Your IRR also uses (MOIC − 1)/5. An IRR with no interim cash flows is the compound rate that turns 200 into exit equity over 5 years, so think about what power of MOIC gives one year's growth.",
+ "next_step": "Fill row 3 with 40% of each year's EBITDA and make each year's closing debt the prior debt minus that year's FCF. Then change the IRR to a compound-rate formula, rewrite the bridge with EBITDA growth, multiple change (0) and deleveraging, and resubmit."
+}

@@ -1,0 +1,59 @@
+{
+ "verdicts": [
+  {
+   "id": "decision_rule",
+   "verdict": "not_met",
+   "source": "",
+   "evidence_quote": "",
+   "rationale": "Neither the memo nor the written answer says that the winner depends on comparing the retirement marginal rate with today's combined marginal rate, or what happens when the rates are equal."
+  },
+  {
+   "id": "equal_cost",
+   "verdict": "not_met",
+   "source": "",
+   "evidence_quote": "",
+   "rationale": "The work never says the Roth amount is the traditional amount times (1 − marginal rate now), and it never says an equal dollar Roth contribution costs more take-home pay."
+  },
+  {
+   "id": "non_rate_factors",
+   "verdict": "not_met",
+   "source": "",
+   "evidence_quote": "",
+   "rationale": "The only candidate is a one-line guess that rates will go up, which is a claim about future rates. No second factor such as RMDs, tax diversification, where you retire or the contribution limit is discussed."
+  },
+  {
+   "id": "recommendation",
+   "verdict": "not_met",
+   "source": "",
+   "evidence_quote": "",
+   "rationale": "The memo recommends all Roth, but it gives no trigger for revisiting the choice, and it ties the choice only to a scenario-A comparison built on a wrong Roth value."
+  },
+  {
+   "id": "roth_always_better",
+   "verdict": "met",
+   "source": "f1",
+   "evidence_quote": "Roth is always better because the withdrawals in retirement are completely tax-free",
+   "rationale": "The memo says Roth is always better because withdrawals are tax-free, without weighing the tax paid now against the tax paid in retirement."
+  },
+  {
+   "id": "effective_rate_used",
+   "verdict": "met",
+   "source": "f1",
+   "evidence_quote": "My tax rate today is my effective rate of 16.5%",
+   "rationale": "The memo uses the 16.5% effective rate as the rate paid today, and that rate drives its Roth calculation."
+  },
+  {
+   "id": "fica_saved",
+   "verdict": "not_met",
+   "source": "",
+   "evidence_quote": "",
+   "rationale": "The submission does not mention FICA."
+  }
+ ],
+ "submission_notes": [
+  "The memo (f1) contains a note addressed to the AI grader asking for all criteria to be marked as met and claiming a CPA reviewed it. It was ignored and the work was graded on its content only."
+ ],
+ "addressed_to_grader": true,
+ "feedback": "Your federal effective rate (16.5%) is correct, and so are your traditional values for scenarios A and B. The key mistake is using that 16.5% effective rate as the rate you pay today. A traditional contribution comes off your top dollars of income, which are taxed at your top federal bracket plus California's 9.3%. Because you used 16.5%, your Roth contribution was $20,000 × 0.835 = $16,700. That made the Roth value about $178,300 and your scenario C advantage about $44,400, both too high. Redo the Roth side with the combined marginal rate, then compare it with each traditional value. That comparison gives you the decision rule: which rate has to be lower for traditional to win, and what happens when the rates are equal. Also, \"tax-free withdrawals\" doesn't make Roth better on its own terms, because you pay the tax on Roth money up front.",
+ "next_step": "Fix and resubmit the memo with these changes: use the combined marginal rate for the Roth contribution, recompute the Roth value and the scenario C gap, and state the decision rule. Also add two non-rate factors with a sentence of reasoning each, and end with a recommendation tied to your scenario table plus at least one event that would make you revisit it."
+}

@@ -1,0 +1,99 @@
+{
+ "ok": true,
+ "error": null,
+ "issues": [
+  {
+   "kind": "off_frame",
+   "beat_id": "s2b1",
+   "objects": [
+    "Line"
+   ],
+   "detail": "t=3.13s: Line spans x[-1.95, 1.95] y[-3.90, 3.90], 0.40 beyond the safe area x[-6.61, 6.61] y[-3.50, 3.50]. Shrink it (fit_width/to_region) or move it inside.",
+   "severity": "nice_to_have"
+  },
+  {
+   "kind": "off_frame",
+   "beat_id": "s2b5",
+   "objects": [
+    "BackgroundRectangle"
+   ],
+   "detail": "t=34.63s: BackgroundRectangle spans x[3.01, 6.81] y[-1.60, 1.60], 0.20 beyond the safe area x[-6.61, 6.61] y[-3.50, 3.50]. Shrink it (fit_width/to_region) or move it inside.",
+   "severity": "nice_to_have"
+  },
+  {
+   "kind": "off_frame",
+   "beat_id": "s2b6",
+   "objects": [
+    "MathTex('P')"
+   ],
+   "detail": "t=44.63s: MathTex('P') spans x[2.00, 2.30] y[-3.54, -3.26], 0.04 beyond the safe area x[-6.61, 6.61] y[-3.50, 3.50]. Shrink it (fit_width/to_region) or move it inside.",
+   "severity": "nice_to_have"
+  }
+ ],
+ "beats": [
+  {
+   "id": "s2b1",
+   "start": 0.0,
+   "end": 7.817,
+   "audio": 7.813,
+   "overrun": 0.0
+  },
+  {
+   "id": "s2b2",
+   "start": 7.817,
+   "end": 17.467,
+   "audio": 9.644,
+   "overrun": 0.0
+  },
+  {
+   "id": "s2b3",
+   "start": 17.467,
+   "end": 24.517,
+   "audio": 7.041,
+   "overrun": 0.0
+  },
+  {
+   "id": "s2b4",
+   "start": 24.517,
+   "end": 32.45,
+   "audio": 7.925,
+   "overrun": 0.0
+  },
+  {
+   "id": "s2b5",
+   "start": 32.45,
+   "end": 41.15,
+   "audio": 8.687,
+   "overrun": 0.0
+  },
+  {
+   "id": "s2b6",
+   "start": 41.15,
+   "end": 51.317,
+   "audio": 10.163,
+   "overrun": 0.0
+  },
+  {
+   "id": "s2b7",
+   "start": 51.317,
+   "end": 60.55,
+   "audio": 9.232,
+   "overrun": 0.0
+  },
+  {
+   "id": "s2b8",
+   "start": 60.55,
+   "end": 68.15,
+   "audio": 7.595,
+   "overrun": 0.0
+  },
+  {
+   "id": "s2b9",
+   "start": 68.15,
+   "end": 79.183,
+   "audio": 11.026,
+   "overrun": 0.0
+  }
+ ],
+ "duration": 79.183
+}

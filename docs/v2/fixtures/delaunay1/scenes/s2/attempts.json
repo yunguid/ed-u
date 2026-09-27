@@ -1,0 +1,55 @@
+[
+ {
+  "attempt": 1,
+  "stage": "codegen",
+  "error_category": null,
+  "error_tail": "",
+  "issues": []
+ },
+ {
+  "attempt": 1,
+  "stage": "probe",
+  "error_category": "python",
+  "error_tail": "The dry run raised a python error. End of the output:\nTraceback (most recent call last):\n  File \"probe_runner.py\", line 362, in main\n    scene.render()\n  File \"manim/scene/scene.py\", line 259, in render\n    self.construct()\n  File \"scene.py\", line 128, in construct\n    Dot(np.array([math.cos(a), math.sin(a), 0.0]), radius=0.08, color=YELLOW)\n                  ^^^^\nNameError: name 'math' is not defined. Did you forget to import 'math'",
+  "issues": []
+ },
+ {
+  "attempt": 2,
+  "stage": "probe",
+  "error_category": "layout",
+  "error_tail": "The dry run found these problems; fix every must_fix:\n- [must_fix] s2b8 stale_overlap: t=61.23s: new MathTex('P_3') draws over Polygon left on screen from an earlier beat (text at x[-1.73, -1.34] y[1.93, 2.27]). FadeOut/clear_stage the old object first, dim it with set_opacity(0.3), or place the new one elsewhere.",
+  "issues": [
+   {
+    "kind": "stale_overlap",
+    "beat_id": "s2b8",
+    "objects": [
+     "MathTex('P_3')",
+     "Polygon"
+    ],
+    "detail": "t=61.23s: new MathTex('P_3') draws over Polygon left on screen from an earlier beat (text at x[-1.73, -1.34] y[1.93, 2.27]). FadeOut/clear_stage the old object first, dim it with set_opacity(0.3), or place the new one elsewhere.",
+    "severity": "must_fix"
+   }
+  ]
+ },
+ {
+  "attempt": 3,
+  "stage": "render",
+  "error_category": null,
+  "error_tail": "",
+  "issues": []
+ },
+ {
+  "attempt": 3,
+  "stage": "frame_qa",
+  "error_category": null,
+  "error_tail": "",
+  "issues": [
+   {
+    "beat_id": "s2b6",
+    "severity": "nice_to_have",
+    "problem": "At the end of the beat the kite diagram is shrunk into the left half and the right half is completely empty. The inset with four seeds on a circle and their Voronoi edges meeting at one point has already faded out. The narration is still about whether all four cells can meet at one point, but the final picture has nothing to show it.",
+    "fix": "Keep the inset (square of YELLOW seeds on the GREY_B circle, the two BLUE perpendicular lines and the 'tie: four on a circle' label) until the beat's narration ends, and fade it out at the start of s2b7 together with the kite."
+   }
+  ]
+ }
+]

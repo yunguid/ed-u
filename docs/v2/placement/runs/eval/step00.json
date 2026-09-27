@@ -1,0 +1,412 @@
+{
+ "i": 0,
+ "request": "Wine",
+ "summary": {
+  "action": "new_subject",
+  "topic": "Wine",
+  "context": "",
+  "anchor": "(top level)",
+  "new_root": "Wine",
+  "n_created": 38,
+  "moves": [],
+  "links": [
+   "Wine > Serving, Storing and Pairing Wine > Food and Wine Pairing -builds_on-> Cooking > Flavor and Seasoning > Balancing Acid, Fat and Sweetness  [Pairing relies on balancing acid, fat and sweetness in food.]",
+   "Wine > Wine Tasting > Acidity, Tannin, Alcohol and Body -related-> Cooking > Flavor and Seasoning > Balancing Acid, Fat and Sweetness  [Same taste balance, seen from the glass instead of the plate.]",
+   "Wine > Wine Regions of the World > French Wine Regions -related-> Cooking > World Cuisines > French Cuisine  [French regional wines and dishes grew up together.]",
+   "Wine > Wine Regions of the World > Italian Wine Regions -related-> Cooking > World Cuisines > Italian Cuisine  [Italian regional wines are made to match regional food.]",
+   "Wine > Serving, Storing and Pairing Wine > Cooking with Wine -related-> Cooking > Stocks, Sauces and Soups > Pan Sauces and Reductions  [Deglazing with wine is the heart of many pan sauces.]",
+   "Wine > Serving, Storing and Pairing Wine > Cooking with Wine -related-> Cooking > Cooking Methods > Braising and Stewing  [Wine is a classic braising liquid, as in coq au vin.]",
+   "Wine > Winemaking > Alcoholic Fermentation -related-> Cooking > Baking and Pastry > Leavening Agents  [The same yeast that ferments wine also leavens bread.]",
+   "Wine > Serving, Storing and Pairing Wine > Food and Wine Pairing -related-> Cooking > Flavor and Seasoning > Umami and Aromatics  [Umami-rich foods make wine taste harsher and more bitter.]",
+   "Wine > Wine Tasting > Wine Aromas and Flavors -related-> Wine > Winemaking > Oak and Wine Aging  [Oak and aging create many secondary and tertiary aromas.]",
+   "Wine > Wine Regions of the World > New World Wine Regions -builds_on-> Wine > Viticulture > Climate and Vintage Variation  [Warm New World climates explain their riper, fruitier styles.]"
+  ],
+  "confidence": 0.85,
+  "related": [
+   "Cooking > Flavor and Seasoning > Balancing Acid, Fat and Sweetness",
+   "Cooking > World Cuisines > French Cuisine",
+   "Cooking > World Cuisines > Italian Cuisine",
+   "Cooking > World Cuisines",
+   "Cooking > Stocks, Sauces and Soups > Pan Sauces and Reductions"
+  ],
+  "alternatives": [
+   {
+    "action": "attach",
+    "anchor_id": "n1",
+    "why_not": "Cooking is about preparing food. Wine is a beverage with its own viticulture, winemaking and tasting, so a wine book would not be shelved under cooking."
+   },
+   {
+    "action": "attach",
+    "anchor_id": "n3",
+    "why_not": "Wine is sometimes used as a cooking ingredient, but the topic as a whole is much wider than an ingredient."
+   }
+  ],
+  "rationale": "Wine (grape growing, winemaking, tasting and wine regions) is a beverage field of its own. It is not a part of Cooking, which here covers preparing food, and no existing subject belongs inside it. It becomes a new subject, with cross-links to the Cooking nodes that touch on pairing and regional food."
+ },
+ "info": {
+  "locate": {
+   "rounds": 1,
+   "prompt_chars": [
+    7161
+   ],
+   "latency_s": 7.1,
+   "expanded": []
+  },
+  "generate": {
+   "fixups": 0,
+   "prompt_chars": 10430,
+   "first_problems": [],
+   "warnings": [],
+   "latency_s": 37.1,
+   "subtree": {
+    "nodes": [
+     {
+      "key": "wine",
+      "parent": null,
+      "title": "Wine",
+      "summary": "The fermented juice of grapes: how it is grown, made, tasted, served and paired, and where the world's major styles come from.",
+      "difficulty": 1
+     },
+     {
+      "key": "wine-basics",
+      "parent": "wine",
+      "title": "Wine Essentials",
+      "summary": "The core vocabulary and categories a newcomer needs before exploring grapes, regions and tasting.",
+      "difficulty": 1
+     },
+     {
+      "key": "what-is-wine",
+      "parent": "wine-basics",
+      "title": "What Wine Is Made Of",
+      "summary": "How grape juice becomes wine and what water, alcohol, acids, sugars and phenolics each contribute.",
+      "difficulty": 1
+     },
+     {
+      "key": "wine-styles",
+      "parent": "wine-basics",
+      "title": "Wine Styles and Categories",
+      "summary": "The main families of wine: still red, white and ros\u00e9, sparkling, sweet and fortified.",
+      "difficulty": 1
+     },
+     {
+      "key": "wine-labels",
+      "parent": "wine-basics",
+      "title": "Reading a Wine Label",
+      "summary": "How to decode producer, grape, region, vintage, alcohol and quality terms on Old and New World labels.",
+      "difficulty": 1
+     },
+     {
+      "key": "grape-varieties",
+      "parent": "wine",
+      "title": "Grape Varieties",
+      "summary": "The wine grapes that define most of the world's bottles and the flavors each typically gives.",
+      "difficulty": 1
+     },
+     {
+      "key": "red-grapes",
+      "parent": "grape-varieties",
+      "title": "Red Grape Varieties",
+      "summary": "Major red grapes such as Cabernet Sauvignon, Merlot, Pinot Noir, Syrah, Grenache, Sangiovese, Nebbiolo and Tempranillo.",
+      "difficulty": 2
+     },
+     {
+      "key": "white-grapes",
+      "parent": "grape-varieties",
+      "title": "White Grape Varieties",
+      "summary": "Major white grapes such as Chardonnay, Sauvignon Blanc, Riesling, Chenin Blanc, Pinot Grigio and aromatic varieties.",
+      "difficulty": 2
+     },
+     {
+      "key": "blends-varietals",
+      "parent": "grape-varieties",
+      "title": "Varietal Wines and Blends",
+      "summary": "Why some wines are made from one grape and others blend several, with classic blends like Bordeaux and GSM.",
+      "difficulty": 2
+     },
+     {
+      "key": "viticulture",
+      "parent": "wine",
+      "title": "Viticulture",
+      "summary": "Growing grapes for wine, from site and climate to vineyard work and the harvest decision.",
+      "difficulty": 2
+     },
+     {
+      "key": "terroir",
+      "parent": "viticulture",
+      "title": "Terroir",
+      "summary": "How soil, slope, aspect and local conditions give wines from a particular place their character.",
+      "difficulty": 2
+     },
+     {
+      "key": "climate-vintage",
+      "parent": "viticulture",
+      "title": "Climate and Vintage Variation",
+      "summary": "How cool versus warm climates and year-to-year weather shape ripeness, acidity and style.",
+      "difficulty": 2
+     },
+     {
+      "key": "vineyard-management",
+      "parent": "viticulture",
+      "title": "Vineyard Management",
+      "summary": "Pruning, canopy management, yields, pests and organic or biodynamic farming in the vineyard.",
+      "difficulty": 3
+     },
+     {
+      "key": "harvest-ripeness",
+      "parent": "viticulture",
+      "title": "Harvest and Grape Ripeness",
+      "summary": "Measuring sugar, acid and phenolic ripeness and choosing when and how to pick.",
+      "difficulty": 3
+     },
+     {
+      "key": "winemaking",
+      "parent": "wine",
+      "title": "Winemaking",
+      "summary": "The cellar processes that turn harvested grapes into finished red, white, sparkling and fortified wines.",
+      "difficulty": 2
+     },
+     {
+      "key": "alcoholic-fermentation",
+      "parent": "winemaking",
+      "title": "Alcoholic Fermentation",
+      "summary": "How yeast converts grape sugar into alcohol and aroma, and how winemakers control it.",
+      "difficulty": 2
+     },
+     {
+      "key": "red-winemaking",
+      "parent": "winemaking",
+      "title": "Red Winemaking",
+      "summary": "Crushing, skin maceration, extraction of color and tannin, pressing and malolactic conversion.",
+      "difficulty": 2
+     },
+     {
+      "key": "white-rose-winemaking",
+      "parent": "winemaking",
+      "title": "White and Ros\u00e9 Winemaking",
+      "summary": "Gentle pressing, cool fermentation, lees contact and the short skin contact that makes ros\u00e9.",
+      "difficulty": 2
+     },
+     {
+      "key": "oak-aging",
+      "parent": "winemaking",
+      "title": "Oak and Wine Aging",
+      "summary": "How barrels, stainless steel and bottle aging change a wine's flavor, texture and longevity.",
+      "difficulty": 3
+     },
+     {
+      "key": "sparkling-production",
+      "parent": "winemaking",
+      "title": "Sparkling Wine Production",
+      "summary": "Traditional method, tank method and other ways of trapping bubbles, from Champagne to Prosecco.",
+      "difficulty": 3
+     },
+     {
+      "key": "sweet-fortified",
+      "parent": "winemaking",
+      "title": "Sweet and Fortified Wines",
+      "summary": "Making late-harvest, botrytized and ice wines, and fortified styles such as Port and Sherry.",
+      "difficulty": 3
+     },
+     {
+      "key": "wine-tasting",
+      "parent": "wine",
+      "title": "Wine Tasting",
+      "summary": "Evaluating wine by sight, smell and taste, and describing it with a shared vocabulary.",
+      "difficulty": 1
+     },
+     {
+      "key": "systematic-tasting",
+      "parent": "wine-tasting",
+      "title": "Systematic Tasting Method",
+      "summary": "A step-by-step approach to appearance, nose, palate and conclusions used by sommeliers and wine courses.",
+      "difficulty": 2
+     },
+     {
+      "key": "wine-structure",
+      "parent": "wine-tasting",
+      "title": "Acidity, Tannin, Alcohol and Body",
+      "summary": "The structural components of wine, how to perceive each, and how they balance.",
+      "difficulty": 2
+     },
+     {
+      "key": "wine-aromas",
+      "parent": "wine-tasting",
+      "title": "Wine Aromas and Flavors",
+      "summary": "Primary fruit, secondary winemaking and tertiary aging aromas and where each comes from.",
+      "difficulty": 2
+     },
+     {
+      "key": "wine-faults",
+      "parent": "wine-tasting",
+      "title": "Wine Faults",
+      "summary": "Recognizing cork taint, oxidation, reduction, volatile acidity and Brettanomyces.",
+      "difficulty": 3
+     },
+     {
+      "key": "wine-regions",
+      "parent": "wine",
+      "title": "Wine Regions of the World",
+      "summary": "The major wine-producing countries and regions, their laws and their signature styles.",
+      "difficulty": 2
+     },
+     {
+      "key": "france-wine",
+      "parent": "wine-regions",
+      "title": "French Wine Regions",
+      "summary": "Bordeaux, Burgundy, Champagne, the Rh\u00f4ne, Loire and Alsace, plus France's appellation system.",
+      "difficulty": 2
+     },
+     {
+      "key": "italy-wine",
+      "parent": "wine-regions",
+      "title": "Italian Wine Regions",
+      "summary": "Piedmont, Tuscany, Veneto, southern Italy and the DOC and DOCG classification.",
+      "difficulty": 2
+     },
+     {
+      "key": "iberia-wine",
+      "parent": "wine-regions",
+      "title": "Spanish and Portuguese Wine",
+      "summary": "Rioja, Ribera del Duero, Sherry country, the Douro and Port, and Iberian quality tiers.",
+      "difficulty": 2
+     },
+     {
+      "key": "germany-austria-wine",
+      "parent": "wine-regions",
+      "title": "German and Austrian Wine",
+      "summary": "Riesling and Gr\u00fcner Veltliner country, and the ripeness-based Pr\u00e4dikat labeling system.",
+      "difficulty": 3
+     },
+     {
+      "key": "new-world-wine",
+      "parent": "wine-regions",
+      "title": "New World Wine Regions",
+      "summary": "Wines of the United States, Australia, New Zealand, South America and South Africa.",
+      "difficulty": 2
+     },
+     {
+      "key": "wine-service",
+      "parent": "wine",
+      "title": "Serving, Storing and Pairing Wine",
+      "summary": "Practical skills for enjoying wine: serving it well, keeping it, and matching it with food.",
+      "difficulty": 1
+     },
+     {
+      "key": "serving-wine",
+      "parent": "wine-service",
+      "title": "Serving Temperature and Glassware",
+      "summary": "Ideal serving temperatures by style, choosing glasses, and opening still and sparkling bottles.",
+      "difficulty": 1
+     },
+     {
+      "key": "decanting",
+      "parent": "wine-service",
+      "title": "Decanting and Aeration",
+      "summary": "When and why to decant young or old wines, and how air changes a wine in the glass.",
+      "difficulty": 2
+     },
+     {
+      "key": "cellaring",
+      "parent": "wine-service",
+      "title": "Storing and Cellaring Wine",
+      "summary": "Storage conditions, which wines improve with age, and keeping opened bottles fresh.",
+      "difficulty": 2
+     },
+     {
+      "key": "food-wine-pairing",
+      "parent": "wine-service",
+      "title": "Food and Wine Pairing",
+      "summary": "Principles for matching wine to dishes through acidity, sweetness, tannin, weight and flavor intensity.",
+      "difficulty": 2
+     },
+     {
+      "key": "cooking-with-wine",
+      "parent": "wine-service",
+      "title": "Cooking with Wine",
+      "summary": "Using wine in marinades, braises, deglazing and sauces, and choosing which wine to cook with.",
+      "difficulty": 2
+     }
+    ],
+    "links": [
+     {
+      "src": "food-wine-pairing",
+      "dst": "n26",
+      "kind": "builds_on",
+      "why": "Pairing relies on balancing acid, fat and sweetness in food."
+     },
+     {
+      "src": "wine-structure",
+      "dst": "n26",
+      "kind": "related",
+      "why": "Same taste balance, seen from the glass instead of the plate."
+     },
+     {
+      "src": "france-wine",
+      "dst": "n41",
+      "kind": "related",
+      "why": "French regional wines and dishes grew up together."
+     },
+     {
+      "src": "italy-wine",
+      "dst": "n42",
+      "kind": "related",
+      "why": "Italian regional wines are made to match regional food."
+     },
+     {
+      "src": "cooking-with-wine",
+      "dst": "n31",
+      "kind": "related",
+      "why": "Deglazing with wine is the heart of many pan sauces."
+     },
+     {
+      "src": "cooking-with-wine",
+      "dst": "n23",
+      "kind": "related",
+      "why": "Wine is a classic braising liquid, as in coq au vin."
+     },
+     {
+      "src": "alcoholic-fermentation",
+      "dst": "n33",
+      "kind": "related",
+      "why": "The same yeast that ferments wine also leavens bread."
+     },
+     {
+      "src": "food-wine-pairing",
+      "dst": "n27",
+      "kind": "related",
+      "why": "Umami-rich foods make wine taste harsher and more bitter."
+     },
+     {
+      "src": "wine-aromas",
+      "dst": "oak-aging",
+      "kind": "related",
+      "why": "Oak and aging create many secondary and tertiary aromas."
+     },
+     {
+      "src": "new-world-wine",
+      "dst": "climate-vintage",
+      "kind": "builds_on",
+      "why": "Warm New World climates explain their riper, fruitier styles."
+     }
+    ]
+   }
+  }
+ },
+ "wall_s": 44.2,
+ "calls": [
+  {
+   "label": "locate_full",
+   "duration_s": 7.12,
+   "output_tokens": 662,
+   "prompt_tokens": 6517
+  },
+  {
+   "label": "generate",
+   "duration_s": 37.03,
+   "output_tokens": 4365,
+   "prompt_tokens": 7630
+  }
+ ],
+ "library_nodes_before": 201,
+ "library_nodes_after": 239
+}

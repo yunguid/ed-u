@@ -1,0 +1,93 @@
+[
+ {
+  "name": "lbo",
+  "problems": [],
+  "answers": {
+   "answers": [
+    {
+     "id": "exit_equity",
+     "value": 524.34
+    },
+    {
+     "id": "moic",
+     "value": 2.622
+    },
+    {
+     "id": "irr_pct",
+     "value": 21.26
+    },
+    {
+     "id": "ebitda_growth_value",
+     "value": 201.28
+    },
+    {
+     "id": "delev_share_pct",
+     "value": 37.94
+    }
+   ]
+  },
+  "seconds": 12.18
+ },
+ {
+  "name": "memo",
+  "problems": [],
+  "answers": {
+   "answers": [
+    {
+     "id": "fed_effective",
+     "value": 16.49
+    },
+    {
+     "id": "marginal_now",
+     "value": 33.3
+    },
+    {
+     "id": "roth_value",
+     "value": 142425.6
+    },
+    {
+     "id": "trad_a",
+     "value": 149472.14
+    },
+    {
+     "id": "trad_b",
+     "value": 166554.67
+    },
+    {
+     "id": "roth_adv_c",
+     "value": 8541.27
+    }
+   ]
+  },
+  "seconds": 12.71
+ },
+ {
+  "name": "photo",
+  "problems": [],
+  "answers": {
+   "answers": [
+    {
+     "id": "x_bottom",
+     "value": 12.2
+    },
+    {
+     "id": "slope",
+     "value": -2.5
+    },
+    {
+     "id": "h1a",
+     "value": 8.6
+    },
+    {
+     "id": "h1b",
+     "value": 9.49
+    },
+    {
+     "id": "h2a",
+     "value": 7.62
+    }
+   ]
+  },
+  "seconds": 8.0
+ }
+]

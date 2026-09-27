@@ -1,0 +1,19 @@
+{
+  "node": {
+    "id": 1,
+    "title": "Perpendicular Bisectors",
+    "summary": "The perpendicular bisector of two points is the line of all points equally far from both. It is the basic boundary that separates any two Voronoi cells.",
+    "learning_goals": [
+      "Construct the perpendicular bisector of two points in the plane",
+      "Explain why every point on the bisector is equidistant from both points",
+      "Decide which side of a bisector is closer to which point"
+    ]
+  },
+  "ancestors": [],
+  "dependents": [
+    {
+      "id": 2,
+      "title": "Voronoi Diagrams"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+/data/
+web/node_modules/
+web/dist/
+.DS_Store
+# v2 design inputs: keep code, prompts and JSON in git; large media stays local
+docs/v2/**/*.mp4
+docs/v2/**/*.wav
+docs/v2/**/*.webm
+docs/v2/**/*.m4a
+docs/v2/**/*.aiff
+docs/v2/assignments/fixtures/big_noise.jpg

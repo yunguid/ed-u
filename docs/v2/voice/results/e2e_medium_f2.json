@@ -1,0 +1,79 @@
+{
+ "effort": "medium",
+ "frames": 2,
+ "stt_warmup_s": 1.46,
+ "rows": [
+  {
+   "qid": "q1",
+   "recording": "q1_Daniel_noisy.webm",
+   "audio_s": 5.84,
+   "t": 124.0,
+   "beat": "s2b8",
+   "transcript": "Wait, why is the blue edge the perpendicular bisector of the green one? Where does that come from?",
+   "decode_s": 0.061,
+   "gate_s": 0.0,
+   "stt_s": 0.145,
+   "frames_s": 0.166,
+   "llm_s": 8.01,
+   "total_s": 8.38,
+   "input_tokens": 2,
+   "cache_read": 1099,
+   "cache_write": 6717,
+   "output_tokens": 702,
+   "cost_usd": 0.0680038,
+   "answer": {
+    "answer": "The blue edge comes straight from the definition of a Voronoi cell. Points in the cell of $P_3$ are closer to $P_3$, and points in the cell of $c$ are closer to $c$. So on the blue boundary between the two cells, every point is exactly as far from $P_3$ as from $c$. The points that are equally far from two seeds form the perpendicular bisector of the segment joining them, which here is the green edge $c$\u2013$P_3$. That's why the blue edge lies along the grey dashed line and crosses the green edge at a right angle, through its midpoint.",
+    "spoken": "It comes from what a Voronoi cell is. On the blue boundary between the cells of P three and c, every point is exactly as far from P three as from c. The points that are equally far from two seeds form the perpendicular bisector of the segment between them, and here that segment is the green edge. So the blue edge lies along the dashed line and crosses the green edge at a right angle, through its midpoint.",
+    "see_beat": "s2b8"
+   }
+  },
+  {
+   "qid": "q2",
+   "recording": "q2_Rishi_noisy.webm",
+   "audio_s": 8.49,
+   "t": 199.0,
+   "beat": "s3b8",
+   "transcript": "hold on, d is outside the triangle. So why does that triangle fail? I thought the rule was about points inside the triangle.",
+   "decode_s": 0.077,
+   "gate_s": 0.0,
+   "stt_s": 0.169,
+   "frames_s": 0.165,
+   "llm_s": 9.63,
+   "total_s": 10.04,
+   "input_tokens": 2,
+   "cache_read": 1099,
+   "cache_write": 6921,
+   "output_tokens": 697,
+   "cost_usd": 0.0695358,
+   "answer": {
+    "answer": "The rule is about the circumcircle, not the triangle. The idea that only seeds inside the triangle count is a common mistake. The red circle's center is the point equally far from $A$, $B$ and $C$, and that center sits far below. $D$ is inside the red circle, so it's closer to that center than $A$, $B$ and $C$ are. So that point can't be where the cells of $A$, $B$ and $C$ meet, and triangle $ABC$ isn't Delaunay, even though $D$ is outside the triangle.",
+    "spoken": "The rule is about the circle, not the triangle. The center of the red circle is equally far from A, B and C. D sits inside that circle, so D is closer to that center than they are. That means the center can't be where their three cells meet, so the flat triangle isn't Delaunay, even though D is outside it.",
+    "see_beat": "s3b4"
+   }
+  },
+  {
+   "qid": "q3",
+   "recording": "q3_Karen_noisy.webm",
+   "audio_s": 6.18,
+   "t": 262.0,
+   "beat": "s4b5",
+   "transcript": "Where do the 143 degree angles come from? How do I know which angles are opposite the shared edge?",
+   "decode_s": 0.067,
+   "gate_s": 0.0,
+   "stt_s": 0.153,
+   "frames_s": 0.157,
+   "llm_s": 9.93,
+   "total_s": 10.31,
+   "input_tokens": 2,
+   "cache_read": 1099,
+   "cache_write": 7174,
+   "output_tokens": 891,
+   "cost_usd": 0.0754398,
+   "answer": {
+    "answer": "The shared edge is the diagonal A\u2013C. It splits the kite into two triangles, ABC and ADC. In each triangle, the corner that isn't on the shared edge is \"opposite\" it: B in one triangle and D in the other. The angle at B is the one between edges BA and BC. With $B=(0,2)$, going to A means 3 left and 1 down, so each half of that angle is $\\arctan 3 \\approx 71.6^\\circ$. That makes $143.1^\\circ$ in total, and D is the same by symmetry.",
+    "spoken": "The shared edge is the diagonal from A to C. It splits the kite into two triangles. In each one, the corner that isn't on that edge is the opposite corner, so B and D. At B, the edges to A and to C each lean about seventy-one and a half degrees from vertical. Together that's about one hundred forty-three degrees, and D matches by symmetry.",
+    "see_beat": "s4b5"
+   }
+  }
+ ]
+}

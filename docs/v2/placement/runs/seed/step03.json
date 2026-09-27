@@ -1,0 +1,408 @@
+{
+ "i": 3,
+ "request": "Personal income taxes in the US",
+ "summary": {
+  "action": "new_subject",
+  "topic": "US personal income tax",
+  "context": "",
+  "anchor": "(top level)",
+  "new_root": "US Personal Income Tax",
+  "n_created": 41,
+  "moves": [],
+  "links": [
+   "US Personal Income Tax > Income and What Is Taxable > Capital Gains and Losses -related-> Private Equity > Private Equity Foundations > Management Fees and Carried Interest  [Carried interest is taxed as long-term capital gain.]",
+   "US Personal Income Tax > Other Federal Taxes on Individuals > Self-Employment Tax -builds_on-> US Personal Income Tax > Income and What Is Taxable > Self-Employment and Gig Income  [SE tax is computed from Schedule C net profit.]",
+   "US Personal Income Tax > Filing and Paying Taxes > Estimated Tax Payments -related-> US Personal Income Tax > Income and What Is Taxable > Self-Employment and Gig Income  [Freelancers usually must pay quarterly estimates.]",
+   "US Personal Income Tax > Other Federal Taxes on Individuals > Net Investment Income Tax -builds_on-> US Personal Income Tax > Income and What Is Taxable > Capital Gains and Losses  [Capital gains are a main part of net investment income.]",
+   "US Personal Income Tax > Deductions > Itemized Deductions -related-> US Personal Income Tax > State and Local Income Taxes > State Income Tax Systems  [State income taxes feed the capped SALT deduction.]",
+   "US Personal Income Tax > Tax-Advantaged Accounts > Traditional and Roth IRAs -related-> US Personal Income Tax > Income and What Is Taxable > Retirement Income and Social Security  [IRA withdrawals become taxable retirement income.]",
+   "US Personal Income Tax > Filing and Paying Taxes > Withholding and Form W-4 -related-> US Personal Income Tax > Other Federal Taxes on Individuals > Payroll Taxes (FICA)  [Paychecks withhold income tax and FICA side by side.]"
+  ],
+  "confidence": 0.9,
+  "related": [
+   "Private Equity > Private Equity Foundations > Management Fees and Carried Interest"
+  ],
+  "alternatives": [
+   {
+    "action": "attach",
+    "anchor_id": "n46",
+    "why_not": "Private equity covers investing in private companies. Personal income tax is not part of it, only related through how carried interest and fund income are taxed."
+   },
+   {
+    "action": "umbrella",
+    "anchor_id": null,
+    "why_not": "No existing subject is a sub-field of taxation, so there is nothing to group under an umbrella."
+   }
+  ],
+  "rationale": "US personal income tax belongs to personal finance and taxation. No subject in the library covers that: Cooking, Private Equity and 3D Printing don't contain it, and it doesn't contain any of them. Private Equity is about investing in companies, not personal tax filing, so it only earns a cross-link through carried interest, whose tax treatment is a well-known income-tax question."
+ },
+ "info": {
+  "locate": {
+   "rounds": 1,
+   "prompt_chars": [
+    4339
+   ],
+   "latency_s": 7.5,
+   "expanded": []
+  },
+  "generate": {
+   "fixups": 0,
+   "prompt_chars": 6421,
+   "first_problems": [],
+   "warnings": [],
+   "latency_s": 36.8,
+   "subtree": {
+    "nodes": [
+     {
+      "key": "us-income-tax",
+      "parent": null,
+      "title": "US Personal Income Tax",
+      "summary": "How the United States taxes individuals' income at the federal and state level, from figuring taxable income to filing a return.",
+      "difficulty": 1
+     },
+     {
+      "key": "tax-foundations",
+      "parent": "us-income-tax",
+      "title": "Income Tax Foundations",
+      "summary": "The basic structure of the federal individual income tax and the rules that frame every return.",
+      "difficulty": 1
+     },
+     {
+      "key": "tax-brackets",
+      "parent": "tax-foundations",
+      "title": "Tax Brackets and Marginal Rates",
+      "summary": "How progressive brackets work and why marginal and effective tax rates differ.",
+      "difficulty": 1
+     },
+     {
+      "key": "filing-status",
+      "parent": "tax-foundations",
+      "title": "Filing Status",
+      "summary": "The five filing statuses, from single to qualifying surviving spouse, and how each changes brackets and deductions.",
+      "difficulty": 1
+     },
+     {
+      "key": "dependents",
+      "parent": "tax-foundations",
+      "title": "Dependents and Qualifying Children",
+      "summary": "The tests for claiming a qualifying child or relative and the tax benefits that follow.",
+      "difficulty": 2
+     },
+     {
+      "key": "tax-law-sources",
+      "parent": "tax-foundations",
+      "title": "The IRS and the Tax Code",
+      "summary": "Where tax rules come from: the Internal Revenue Code, Treasury regulations, IRS guidance and yearly inflation adjustments.",
+      "difficulty": 2
+     },
+     {
+      "key": "taxable-income",
+      "parent": "us-income-tax",
+      "title": "Income and What Is Taxable",
+      "summary": "Which kinds of income are taxed, how they are reported and which are excluded.",
+      "difficulty": 2
+     },
+     {
+      "key": "gross-income",
+      "parent": "taxable-income",
+      "title": "Gross Income and Exclusions",
+      "summary": "The broad definition of gross income and common exclusions such as gifts, inheritances and some employer benefits.",
+      "difficulty": 2
+     },
+     {
+      "key": "wage-income",
+      "parent": "taxable-income",
+      "title": "Wages and Form W-2",
+      "summary": "How employee pay, bonuses and fringe benefits are taxed and reported on Form W-2.",
+      "difficulty": 1
+     },
+     {
+      "key": "self-employment-income",
+      "parent": "taxable-income",
+      "title": "Self-Employment and Gig Income",
+      "summary": "Taxing freelance and small-business income on Schedule C, including business expenses and Form 1099 reporting.",
+      "difficulty": 2
+     },
+     {
+      "key": "investment-income",
+      "parent": "taxable-income",
+      "title": "Interest and Dividend Income",
+      "summary": "How interest and ordinary versus qualified dividends are taxed.",
+      "difficulty": 2
+     },
+     {
+      "key": "capital-gains",
+      "parent": "taxable-income",
+      "title": "Capital Gains and Losses",
+      "summary": "Cost basis, short- versus long-term holding periods, preferential rates, loss offsets and the home-sale exclusion.",
+      "difficulty": 2
+     },
+     {
+      "key": "retirement-income",
+      "parent": "taxable-income",
+      "title": "Retirement Income and Social Security",
+      "summary": "How pensions, retirement account withdrawals and Social Security benefits are taxed.",
+      "difficulty": 3
+     },
+     {
+      "key": "deductions",
+      "parent": "us-income-tax",
+      "title": "Deductions",
+      "summary": "The subtractions that turn gross income into taxable income.",
+      "difficulty": 2
+     },
+     {
+      "key": "above-line",
+      "parent": "deductions",
+      "title": "Adjustments to Income",
+      "summary": "Above-the-line deductions such as student loan interest and HSA contributions, and how they set adjusted gross income (AGI).",
+      "difficulty": 2
+     },
+     {
+      "key": "standard-deduction",
+      "parent": "deductions",
+      "title": "Standard Deduction",
+      "summary": "The flat deduction available to most filers and how its amount depends on filing status, age and blindness.",
+      "difficulty": 1
+     },
+     {
+      "key": "itemized-deductions",
+      "parent": "deductions",
+      "title": "Itemized Deductions",
+      "summary": "Mortgage interest, state and local taxes (the SALT cap), charitable gifts and medical expenses, and when itemizing beats the standard deduction.",
+      "difficulty": 2
+     },
+     {
+      "key": "qbi-deduction",
+      "parent": "deductions",
+      "title": "Qualified Business Income Deduction",
+      "summary": "The Section 199A deduction for owners of sole proprietorships and pass-through businesses.",
+      "difficulty": 3
+     },
+     {
+      "key": "tax-credits",
+      "parent": "us-income-tax",
+      "title": "Tax Credits",
+      "summary": "Dollar-for-dollar reductions in tax and how the major individual credits work.",
+      "difficulty": 2
+     },
+     {
+      "key": "refundable-credits",
+      "parent": "tax-credits",
+      "title": "Refundable vs Nonrefundable Credits",
+      "summary": "Why some credits can produce a refund beyond the tax owed and others cannot.",
+      "difficulty": 2
+     },
+     {
+      "key": "child-tax-credit",
+      "parent": "tax-credits",
+      "title": "Child Tax Credit",
+      "summary": "The credit for qualifying children, its income phase-outs and its refundable portion.",
+      "difficulty": 2
+     },
+     {
+      "key": "eitc",
+      "parent": "tax-credits",
+      "title": "Earned Income Tax Credit",
+      "summary": "The refundable credit for low- and moderate-income workers and how it scales with earnings and children.",
+      "difficulty": 2
+     },
+     {
+      "key": "education-credits",
+      "parent": "tax-credits",
+      "title": "Education Tax Credits",
+      "summary": "The American Opportunity and Lifetime Learning credits for college tuition and related costs.",
+      "difficulty": 2
+     },
+     {
+      "key": "tax-advantaged-accounts",
+      "parent": "us-income-tax",
+      "title": "Tax-Advantaged Accounts",
+      "summary": "Accounts that defer or eliminate tax on savings for retirement, health care and education.",
+      "difficulty": 2
+     },
+     {
+      "key": "workplace-plans",
+      "parent": "tax-advantaged-accounts",
+      "title": "401(k) and Workplace Retirement Plans",
+      "summary": "Pre-tax and Roth contributions, employer matches, contribution limits and early-withdrawal penalties.",
+      "difficulty": 2
+     },
+     {
+      "key": "iras",
+      "parent": "tax-advantaged-accounts",
+      "title": "Traditional and Roth IRAs",
+      "summary": "Deductibility and income limits for IRAs, Roth conversions and required minimum distributions.",
+      "difficulty": 2
+     },
+     {
+      "key": "hsa",
+      "parent": "tax-advantaged-accounts",
+      "title": "Health Savings Accounts",
+      "summary": "The triple tax advantage of HSAs paired with high-deductible health plans.",
+      "difficulty": 2
+     },
+     {
+      "key": "529-plans",
+      "parent": "tax-advantaged-accounts",
+      "title": "529 Education Savings Plans",
+      "summary": "Tax-free growth for education expenses and the rules for qualified withdrawals.",
+      "difficulty": 2
+     },
+     {
+      "key": "other-federal-taxes",
+      "parent": "us-income-tax",
+      "title": "Other Federal Taxes on Individuals",
+      "summary": "Taxes that sit alongside or on top of the regular income tax.",
+      "difficulty": 3
+     },
+     {
+      "key": "payroll-taxes",
+      "parent": "other-federal-taxes",
+      "title": "Payroll Taxes (FICA)",
+      "summary": "Social Security and Medicare taxes on wages, the wage base and the Additional Medicare Tax.",
+      "difficulty": 2
+     },
+     {
+      "key": "self-employment-tax",
+      "parent": "other-federal-taxes",
+      "title": "Self-Employment Tax",
+      "summary": "How the self-employed pay both halves of Social Security and Medicare tax on Schedule SE.",
+      "difficulty": 2
+     },
+     {
+      "key": "amt",
+      "parent": "other-federal-taxes",
+      "title": "Alternative Minimum Tax",
+      "summary": "The parallel tax calculation that limits certain deductions and preferences for higher earners.",
+      "difficulty": 3
+     },
+     {
+      "key": "niit",
+      "parent": "other-federal-taxes",
+      "title": "Net Investment Income Tax",
+      "summary": "The 3.8% surtax on investment income above certain income thresholds.",
+      "difficulty": 3
+     },
+     {
+      "key": "filing-compliance",
+      "parent": "us-income-tax",
+      "title": "Filing and Paying Taxes",
+      "summary": "Paying tax during the year, preparing the return and dealing with the IRS afterward.",
+      "difficulty": 2
+     },
+     {
+      "key": "withholding",
+      "parent": "filing-compliance",
+      "title": "Withholding and Form W-4",
+      "summary": "How employers withhold tax from paychecks and how to adjust withholding to avoid a surprise bill.",
+      "difficulty": 1
+     },
+     {
+      "key": "estimated-tax",
+      "parent": "filing-compliance",
+      "title": "Estimated Tax Payments",
+      "summary": "Quarterly payments for untaxed income and the safe-harbor rules that avoid underpayment penalties.",
+      "difficulty": 2
+     },
+     {
+      "key": "form-1040",
+      "parent": "filing-compliance",
+      "title": "Form 1040 and Its Schedules",
+      "summary": "A walkthrough of the individual return, its schedules, and choosing software, Direct File or a paid preparer.",
+      "difficulty": 2
+     },
+     {
+      "key": "irs-notices",
+      "parent": "filing-compliance",
+      "title": "Audits, Amendments and IRS Notices",
+      "summary": "Responding to IRS letters and audits, amending with Form 1040-X, and penalties and interest.",
+      "difficulty": 3
+     },
+     {
+      "key": "state-local-tax",
+      "parent": "us-income-tax",
+      "title": "State and Local Income Taxes",
+      "summary": "How states and cities tax income on top of the federal system.",
+      "difficulty": 2
+     },
+     {
+      "key": "state-systems",
+      "parent": "state-local-tax",
+      "title": "State Income Tax Systems",
+      "summary": "Flat, progressive and no-income-tax states and how state returns start from federal figures.",
+      "difficulty": 2
+     },
+     {
+      "key": "state-residency",
+      "parent": "state-local-tax",
+      "title": "Residency and Multistate Filing",
+      "summary": "Resident, part-year and nonresident returns, remote work and credits for taxes paid to other states.",
+      "difficulty": 3
+     }
+    ],
+    "links": [
+     {
+      "src": "capital-gains",
+      "dst": "n57",
+      "kind": "related",
+      "why": "Carried interest is taxed as long-term capital gain."
+     },
+     {
+      "src": "self-employment-tax",
+      "dst": "self-employment-income",
+      "kind": "builds_on",
+      "why": "SE tax is computed from Schedule C net profit."
+     },
+     {
+      "src": "estimated-tax",
+      "dst": "self-employment-income",
+      "kind": "related",
+      "why": "Freelancers usually must pay quarterly estimates."
+     },
+     {
+      "src": "niit",
+      "dst": "capital-gains",
+      "kind": "builds_on",
+      "why": "Capital gains are a main part of net investment income."
+     },
+     {
+      "src": "itemized-deductions",
+      "dst": "state-systems",
+      "kind": "related",
+      "why": "State income taxes feed the capped SALT deduction."
+     },
+     {
+      "src": "iras",
+      "dst": "retirement-income",
+      "kind": "related",
+      "why": "IRA withdrawals become taxable retirement income."
+     },
+     {
+      "src": "withholding",
+      "dst": "payroll-taxes",
+      "kind": "related",
+      "why": "Paychecks withhold income tax and FICA side by side."
+     }
+    ]
+   }
+  }
+ },
+ "wall_s": 44.3,
+ "calls": [
+  {
+   "label": "locate_full",
+   "duration_s": 7.52,
+   "output_tokens": 666,
+   "prompt_tokens": 5274
+  },
+  {
+   "label": "generate",
+   "duration_s": 36.74,
+   "output_tokens": 4376,
+   "prompt_tokens": 5753
+  }
+ ],
+ "library_nodes_before": 124,
+ "library_nodes_after": 165
+}

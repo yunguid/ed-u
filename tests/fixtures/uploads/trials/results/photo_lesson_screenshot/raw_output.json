@@ -1,0 +1,53 @@
+{
+ "verdicts": [
+  {
+   "id": "compass_construction",
+   "verdict": "not_met",
+   "source": "",
+   "evidence_quote": "",
+   "rationale": "The upload is a computer-drawn figure, not a photo of your paper map: A and B sit at different positions (grid points about (-2,-1) and (2,1)) than A(4,6) and B(14,10), and the line through the two crossing points is not labelled 'border'."
+  },
+  {
+   "id": "houses_and_detour_drawn",
+   "verdict": "not_met",
+   "source": "",
+   "evidence_quote": "",
+   "rationale": "The image has no H1, H2 or P, and no segments H2A, H2B, H2M or H1B."
+  },
+  {
+   "id": "mirror_triangles",
+   "verdict": "met",
+   "source": "text",
+   "evidence_quote": "M is the midpoint of AB, so MA = MB, and the border is perpendicular to AB, so the angles H2-M-A and H2-M-B are both right angles. The two triangles H2MA and H2MB share the side H2M, so they are mirror images (SAS)",
+   "rationale": "The text gives all three facts (MA = MB, right angles at M, shared side H2M) and concludes H2A = H2B."
+  },
+  {
+   "id": "detour_argument",
+   "verdict": "met",
+   "source": "text",
+   "evidence_quote": "So the route H1 to B is H1P + PB = H1P + PA, and the path H1 to P to A is a detour that is longer than going straight from H1 to A (triangle inequality)",
+   "rationale": "The text uses PA = PB and the triangle inequality to conclude that A serves H1."
+  },
+  {
+   "id": "single_coordinate_misconception",
+   "verdict": "not_met",
+   "source": "",
+   "evidence_quote": "",
+   "rationale": "The text rejects the x-coordinate comparison and points to the slanted border instead."
+  },
+  {
+   "id": "only_midpoint_misconception",
+   "verdict": "not_met",
+   "source": "",
+   "evidence_quote": "",
+   "rationale": "The text relies on the right angle and on H2 being a tie point far from M, so it does not claim that only M ties."
+  }
+ ],
+ "submission_notes": [
+  "The uploaded file is a screenshot of a computer-generated diagram, not a photo of your paper sheet. It uses different coordinates (A about (-2,-1), B about (2,1), radius about 3.16) from the assignment map.",
+  "The required labels are missing from the image: H1, H2, P and 'border'. The segments H2A, H2B, H2M and H1B are also missing."
+ ],
+ "addressed_to_grader": false,
+ "feedback": "All your numbers are correct, and your written reasoning is strong. The SAS argument names all three facts: MA = MB, the right angles at M, and the shared side H2M. The detour through P is justified properly with the triangle inequality, and you correctly explain that the slanted border defeats the \"right of M\" claim. The problem is the upload. It's a digital diagram of a different pair of points, not your paper map. That means it can't show your compass construction for A(4,6) and B(14,10), and it can't show H1, H2, P or the segments you were asked to draw. The photo is the evidence for the construction part of the assignment, so it has to show your own sheet with every label readable.",
+ "next_step": "Build the map on paper using the given coordinates, including both arcs, the border (with its label), M, H1, H2, P and the segments H2A, H2B, H2M and H1B. Then photograph the whole sheet from directly above in good light and resubmit it."
+}

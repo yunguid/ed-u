@@ -1,0 +1,8 @@
+{"node": {"id": 202, "title": "Searing and the Maillard reaction", "kind": "concept", "difficulty": "basics",
+  "path": ["Cooking", "Heat and technique"],
+  "summary": "Searing browns the surface of food through the Maillard reaction, which needs a hot, dry surface; it creates flavor and color, not a moisture seal.",
+  "learning_goals": ["Explain what the Maillard reaction is and why it needs high surface temperature", "Explain why a wet or crowded pan steams instead of browns", "Distinguish browning from sealing in juices"]},
+ "learner_note": "cooking",
+ "builds_on": [{"title": "How heat moves into food", "summary": "Conduction from the pan, convection from air or water.", "state": "not_learned"}],
+ "siblings": [{"title": "Caramelization"}, {"title": "Boiling and simmering"}, {"title": "Resting meat"}, {"title": "Pan sauces and deglazing"}],
+ "children": []}

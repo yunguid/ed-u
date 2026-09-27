@@ -1,0 +1,366 @@
+{
+ "i": 8,
+ "request": "Jazz harmony",
+ "summary": {
+  "action": "attach",
+  "topic": "Jazz Harmony",
+  "context": "Learning music theory as applied to the guitar",
+  "anchor": "Music Theory",
+  "new_root": "Music Theory > Jazz Harmony",
+  "n_created": 28,
+  "moves": [],
+  "links": [
+   "Music Theory > Jazz Harmony > Jazz Chord Vocabulary -builds_on-> Music Theory > Chords > Seventh Chords  [Jazz harmony starts from four-note seventh chords.]",
+   "Music Theory > Jazz Harmony > Jazz Chord Vocabulary > Available Tensions and Avoid Notes -builds_on-> Music Theory > Chords > Extended and Altered Chords  [Tensions are the extensions and alterations explained there.]",
+   "Music Theory > Jazz Harmony > The ii\u2013V\u2013I Progression -builds_on-> Music Theory > Keys and Chord Progressions > Diatonic Chords and Roman Numerals  [ii\u2013V\u2013I is read with diatonic Roman numeral analysis.]",
+   "Music Theory > Jazz Harmony > The ii\u2013V\u2013I Progression -related-> Music Theory > Keys and Chord Progressions > Cadences and Modulation  [The ii\u2013V\u2013I is jazz's version of the authentic cadence.]",
+   "Music Theory > Jazz Harmony > Jazz Guitar Voicings -builds_on-> Music Theory > Chords > Inversions and Chord Voicings  [Jazz voicings extend basic inversion and voicing ideas.]",
+   "Music Theory > Jazz Harmony > Improvising Over Jazz Changes -builds_on-> Music Theory > Modes and Improvisation > Chord-Scale Relationships  [Chord-scale matching underlies soloing over changes.]",
+   "Music Theory > Jazz Harmony > Improvising Over Jazz Changes > Guide-Tone Lines -related-> Music Theory > Modes and Improvisation > Arpeggios and Target Notes  [Both target chord tones to make lines follow the harmony.]",
+   "Music Theory > Jazz Harmony > Jazz Standards and Forms > Jazz Blues -related-> Music Theory > Intervals and Scales > Pentatonic and Blues Scales  [Blues scale soloing meets jazz blues changes.]",
+   "Music Theory > Jazz Harmony > Reharmonization > Modal Interchange in Jazz -builds_on-> Music Theory > Modes and Improvisation > Modes of the Major Scale  [Borrowed chords come from the parallel modes.]",
+   "Music Theory > Jazz Harmony > Improvising Over Jazz Changes > Bebop Scales -related-> Music Theory > Rhythm and Meter > Syncopation and Swing  [Bebop lines depend on swung eighth-note phrasing.]",
+   "Music Theory > Jazz Harmony > Jazz Standards and Forms -related-> Music Theory > Keys and Chord Progressions > Common Chord Progressions  [Standards expand on common pop and folk progressions.]",
+   "Music Theory > Jazz Harmony > Reharmonization > Tritone Substitution -builds_on-> Music Theory > Jazz Harmony > The ii\u2013V\u2013I Progression > Secondary and Extended Dominants  [Any secondary dominant can be tritone-substituted.]"
+  ],
+  "confidence": 0.75,
+  "related": [
+   "Music Theory > Chords > Seventh Chords",
+   "Music Theory > Chords > Extended and Altered Chords",
+   "Music Theory > Chords > Inversions and Chord Voicings",
+   "Music Theory > Keys and Chord Progressions > Common Chord Progressions",
+   "Music Theory > Keys and Chord Progressions > Cadences and Modulation",
+   "Music Theory > Modes and Improvisation > Chord-Scale Relationships",
+   "Music Theory > Modes and Improvisation > Modes of the Major Scale",
+   "Music Theory > Rhythm and Meter > Syncopation and Swing"
+  ],
+  "alternatives": [
+   {
+    "action": "attach",
+    "anchor_id": "n171",
+    "why_not": "Jazz harmony covers more than keys and progressions. It also includes chord voicings, extensions and chord-scale theory, so it is too broad to sit under this one area."
+   },
+   {
+    "action": "deepen",
+    "anchor_id": "n191",
+    "why_not": "Extended and altered chords are only one part of jazz harmony. They are not the same concept."
+   },
+   {
+    "action": "attach",
+    "anchor_id": "n170",
+    "why_not": "Jazz harmony is about more than chord construction: it includes functional progressions and substitutions."
+   }
+  ],
+  "rationale": "Jazz harmony is a branch of music theory, so it belongs under Music Theory (n166). It covers chords (extended and altered chords), progressions (ii-V-I, turnarounds, substitutions) and chord-scale thinking. Because it spans several existing areas, it fits best as its own area directly under the subject, not under any one of them. The related existing concepts get cross-links instead."
+ },
+ "info": {
+  "locate": {
+   "rounds": 1,
+   "prompt_chars": [
+    13546
+   ],
+   "latency_s": 8.3,
+   "expanded": []
+  },
+  "generate": {
+   "fixups": 0,
+   "prompt_chars": 22133,
+   "first_problems": [],
+   "warnings": [
+    "near-duplicate: new 'Melodic Minor Modes and the Altered Scale' ~ existing n184 'Minor Scales' (Music Theory > Intervals and Scales > Minor Scales)"
+   ],
+   "latency_s": 37.8,
+   "subtree": {
+    "nodes": [
+     {
+      "key": "jazz-harmony",
+      "parent": "n166",
+      "title": "Jazz Harmony",
+      "summary": "How jazz builds and connects extended chords, reharmonizes tunes and guides improvisation, applied on the guitar fretboard.",
+      "difficulty": 3
+     },
+     {
+      "key": "jazz-chord-vocabulary",
+      "parent": "jazz-harmony",
+      "title": "Jazz Chord Vocabulary",
+      "summary": "The chord qualities, symbols and tensions that jazz tunes use and how to read them on a chart.",
+      "difficulty": 2
+     },
+     {
+      "key": "lead-sheet-chord-symbols",
+      "parent": "jazz-chord-vocabulary",
+      "title": "Lead Sheet Chord Symbols",
+      "summary": "How to read jazz chord symbols such as maj7, m7b5, 7alt and slash chords on lead sheets and in the Real Book.",
+      "difficulty": 2
+     },
+     {
+      "key": "available-tensions-avoid-notes",
+      "parent": "jazz-chord-vocabulary",
+      "title": "Available Tensions and Avoid Notes",
+      "summary": "Which 9ths, 11ths and 13ths sound good on each chord quality and which notes clash with the chord.",
+      "difficulty": 3
+     },
+     {
+      "key": "sixth-and-diminished-chords",
+      "parent": "jazz-chord-vocabulary",
+      "title": "Sixth and Diminished Chords in Jazz",
+      "summary": "How major and minor sixth chords and fully diminished sevenths function as tonic and passing sounds in jazz.",
+      "difficulty": 2
+     },
+     {
+      "key": "ii-v-i",
+      "parent": "jazz-harmony",
+      "title": "The ii\u2013V\u2013I Progression",
+      "summary": "The central cadence of jazz and the dominant-driven chord motion that ties standards together.",
+      "difficulty": 2
+     },
+     {
+      "key": "major-ii-v-i",
+      "parent": "ii-v-i",
+      "title": "Major ii\u2013V\u2013I",
+      "summary": "The minor-seven, dominant-seven, major-seven cadence, its guide tones and how to spot it across keys.",
+      "difficulty": 2
+     },
+     {
+      "key": "minor-ii-v-i",
+      "parent": "ii-v-i",
+      "title": "Minor ii\u2013V\u2013I",
+      "summary": "The half-diminished, altered dominant and minor tonic cadence used in minor-key jazz tunes.",
+      "difficulty": 3
+     },
+     {
+      "key": "secondary-dominants",
+      "parent": "ii-v-i",
+      "title": "Secondary and Extended Dominants",
+      "summary": "Dominant chords that tonicize chords other than I, including chains of dominants moving around the cycle of fifths.",
+      "difficulty": 3
+     },
+     {
+      "key": "jazz-guitar-voicings",
+      "parent": "jazz-harmony",
+      "title": "Jazz Guitar Voicings",
+      "summary": "Practical ways to play jazz chords on six strings, from comping shapes to chord melody.",
+      "difficulty": 2
+     },
+     {
+      "key": "shell-voicings",
+      "parent": "jazz-guitar-voicings",
+      "title": "Shell Voicings",
+      "summary": "Three-note root, third and seventh shapes on the lower strings that outline jazz changes with minimal fingers.",
+      "difficulty": 2
+     },
+     {
+      "key": "drop-2-drop-3-voicings",
+      "parent": "jazz-guitar-voicings",
+      "title": "Drop 2 and Drop 3 Voicings",
+      "summary": "Four-note seventh-chord voicings derived by dropping a voice an octave, arranged across string sets and inversions.",
+      "difficulty": 3
+     },
+     {
+      "key": "rootless-quartal-voicings",
+      "parent": "jazz-guitar-voicings",
+      "title": "Rootless and Quartal Voicings",
+      "summary": "Voicings that omit the root or stack fourths to add tensions and a modern sound when playing with a bassist.",
+      "difficulty": 3
+     },
+     {
+      "key": "chord-melody",
+      "parent": "jazz-guitar-voicings",
+      "title": "Chord Melody Playing",
+      "summary": "Harmonizing a melody on the top string with chord voicings beneath it to play a tune solo.",
+      "difficulty": 4
+     },
+     {
+      "key": "reharmonization",
+      "parent": "jazz-harmony",
+      "title": "Reharmonization",
+      "summary": "Techniques for replacing or adding chords under a melody to create new harmonic color.",
+      "difficulty": 3
+     },
+     {
+      "key": "tritone-substitution",
+      "parent": "reharmonization",
+      "title": "Tritone Substitution",
+      "summary": "Replacing a dominant chord with the dominant a tritone away, which shares its guide tones and creates chromatic bass motion.",
+      "difficulty": 3
+     },
+     {
+      "key": "diminished-passing-chords",
+      "parent": "reharmonization",
+      "title": "Diminished Passing Chords",
+      "summary": "Using diminished seventh chords to connect diatonic chords chromatically, as in ascending and descending bass lines.",
+      "difficulty": 3
+     },
+     {
+      "key": "modal-interchange-jazz",
+      "parent": "reharmonization",
+      "title": "Modal Interchange in Jazz",
+      "summary": "Borrowing chords from parallel minor and other modes, such as iv minor and bVII7, to color major-key tunes.",
+      "difficulty": 3
+     },
+     {
+      "key": "coltrane-changes",
+      "parent": "reharmonization",
+      "title": "Coltrane Changes",
+      "summary": "John Coltrane's major-third key cycle from Giant Steps and its use as a substitution over ii\u2013V\u2013I.",
+      "difficulty": 4
+     },
+     {
+      "key": "jazz-forms",
+      "parent": "jazz-harmony",
+      "title": "Jazz Standards and Forms",
+      "summary": "The recurring song forms and harmonic templates behind most jazz standards.",
+      "difficulty": 2
+     },
+     {
+      "key": "jazz-blues",
+      "parent": "jazz-forms",
+      "title": "Jazz Blues",
+      "summary": "The 12-bar blues enriched with ii\u2013V motions, secondary dominants and substitutions, including the Bird blues.",
+      "difficulty": 2
+     },
+     {
+      "key": "rhythm-changes",
+      "parent": "jazz-forms",
+      "title": "Rhythm Changes",
+      "summary": "The AABA progression derived from I Got Rhythm, with its turnaround A sections and dominant-cycle bridge.",
+      "difficulty": 3
+     },
+     {
+      "key": "aaba-song-form",
+      "parent": "jazz-forms",
+      "title": "32-Bar Song Form",
+      "summary": "The AABA and ABAC forms of Great American Songbook standards and how to analyze their key centers.",
+      "difficulty": 2
+     },
+     {
+      "key": "improvising-over-changes",
+      "parent": "jazz-harmony",
+      "title": "Improvising Over Jazz Changes",
+      "summary": "Scales and melodic strategies that let a guitarist spell out fast-moving jazz harmony in solos.",
+      "difficulty": 3
+     },
+     {
+      "key": "guide-tone-lines",
+      "parent": "improvising-over-changes",
+      "title": "Guide-Tone Lines",
+      "summary": "Connecting the thirds and sevenths of successive chords by step to make lines that outline the changes.",
+      "difficulty": 3
+     },
+     {
+      "key": "bebop-scales",
+      "parent": "improvising-over-changes",
+      "title": "Bebop Scales",
+      "summary": "Eight-note scales with an added chromatic passing tone that keep chord tones on the downbeats of eighth-note lines.",
+      "difficulty": 3
+     },
+     {
+      "key": "melodic-minor-altered-scale",
+      "parent": "improvising-over-changes",
+      "title": "Melodic Minor Modes and the Altered Scale",
+      "summary": "The modes of jazz melodic minor, including Lydian dominant and the altered scale for tense dominant chords.",
+      "difficulty": 4
+     },
+     {
+      "key": "symmetric-scales",
+      "parent": "improvising-over-changes",
+      "title": "Diminished and Whole-Tone Scales",
+      "summary": "Symmetric scales for dominant and diminished chords and their repeating fingerings on the guitar neck.",
+      "difficulty": 4
+     }
+    ],
+    "links": [
+     {
+      "src": "jazz-chord-vocabulary",
+      "dst": "n190",
+      "kind": "builds_on",
+      "why": "Jazz harmony starts from four-note seventh chords."
+     },
+     {
+      "src": "available-tensions-avoid-notes",
+      "dst": "n191",
+      "kind": "builds_on",
+      "why": "Tensions are the extensions and alterations explained there."
+     },
+     {
+      "src": "ii-v-i",
+      "dst": "n194",
+      "kind": "builds_on",
+      "why": "ii\u2013V\u2013I is read with diatonic Roman numeral analysis."
+     },
+     {
+      "src": "ii-v-i",
+      "dst": "n197",
+      "kind": "related",
+      "why": "The ii\u2013V\u2013I is jazz's version of the authentic cadence."
+     },
+     {
+      "src": "jazz-guitar-voicings",
+      "dst": "n192",
+      "kind": "builds_on",
+      "why": "Jazz voicings extend basic inversion and voicing ideas."
+     },
+     {
+      "src": "improvising-over-changes",
+      "dst": "n199",
+      "kind": "builds_on",
+      "why": "Chord-scale matching underlies soloing over changes."
+     },
+     {
+      "src": "guide-tone-lines",
+      "dst": "n200",
+      "kind": "related",
+      "why": "Both target chord tones to make lines follow the harmony."
+     },
+     {
+      "src": "jazz-blues",
+      "dst": "n185",
+      "kind": "related",
+      "why": "Blues scale soloing meets jazz blues changes."
+     },
+     {
+      "src": "modal-interchange-jazz",
+      "dst": "n198",
+      "kind": "builds_on",
+      "why": "Borrowed chords come from the parallel modes."
+     },
+     {
+      "src": "bebop-scales",
+      "dst": "n180",
+      "kind": "related",
+      "why": "Bebop lines depend on swung eighth-note phrasing."
+     },
+     {
+      "src": "jazz-forms",
+      "dst": "n195",
+      "kind": "related",
+      "why": "Standards expand on common pop and folk progressions."
+     },
+     {
+      "src": "tritone-substitution",
+      "dst": "secondary-dominants",
+      "kind": "builds_on",
+      "why": "Any secondary dominant can be tritone-substituted."
+     }
+    ]
+   }
+  }
+ },
+ "wall_s": 46.1,
+ "calls": [
+  {
+   "label": "locate_full",
+   "duration_s": 8.24,
+   "output_tokens": 759,
+   "prompt_tokens": 9230
+  },
+  {
+   "label": "generate",
+   "duration_s": 37.71,
+   "output_tokens": 4256,
+   "prompt_tokens": 12937
+  }
+ ],
+ "library_nodes_before": 362,
+ "library_nodes_after": 390
+}

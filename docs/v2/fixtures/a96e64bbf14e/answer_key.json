@@ -1,0 +1,38 @@
+{
+ "c1": {
+  "kind": "prediction",
+  "correct_choice": 1,
+  "feedback": [
+   "It is tempting because the midpoint is the obvious tie, but the point $(1, -2)$ is $\\sqrt{10}$ from both $A$ and $B$ too.",
+   "Yes. Every tie point lands on one line through the midpoint that meets $AB$ square on, the perpendicular bisector.",
+   "Circles around the midpoint feel symmetric, but a point on such a circle near $A$ is clearly closer to $A$. The ties lie on a straight line instead."
+  ]
+ },
+ "c2": {
+  "kind": "check",
+  "correct_choice": 1,
+  "feedback": [
+   "This is on a line perpendicular to $AB$, but that line passes through $A$, not the midpoint. It is $\\sqrt{5}$ from $A$ and $5$ from $B$.",
+   "Right. It lies on the line through the midpoint $(2, 1)$ perpendicular to $AB$, and it is $\\sqrt{10}$ from both $A$ and $B$.",
+   "This sits straight above the midpoint $(2, 1)$, on a vertical line that is not perpendicular to $AB$. It is $\\sqrt{13}$ from $A$ but only $\\sqrt{5}$ from $B$."
+  ]
+ },
+ "c3": {
+  "kind": "check",
+  "correct_choice": 2,
+  "feedback": [
+   "Swapping the numbers of $(2, 1)$ without flipping a sign gives $(1, 2)$, which is not perpendicular to $(4, 2)$, since $4 + 4$ is not $0$.",
+   "$(2, 1)$ is half of $B - A$, not the average of $A$ and $B$, and the direction was also not properly turned.",
+   "Yes. Averaging gives the midpoint $(3, 2)$, and turning $(4, 2)$ a quarter turn gives $(-2, 4)$, which points the same way as $(-1, 2)$."
+  ]
+ },
+ "c4": {
+  "kind": "check",
+  "correct_choice": 2,
+  "feedback": [
+   "$7$ is the length of the bent path from $H$ through $X$ to $B$, since $XB = XA = 5$. The straight path to $B$ is shorter than that detour.",
+   "That would make $H$ closer to $A$, but $H$ is on $B$'s side. The detour through $X$ is already $7$, and the straight path to $B$ is shorter.",
+   "Right. $HA = 2 + 5 = 7$, and since $XB = XA = 5$, going straight to $B$ beats the detour, so $H$ is closer to $B$."
+  ]
+ }
+}

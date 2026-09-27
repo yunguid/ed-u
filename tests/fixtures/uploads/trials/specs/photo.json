@@ -1,0 +1,248 @@
+{
+ "title": "Draw the Fire-Station Border on Paper and Check It with a Ruler",
+ "level": "project",
+ "task": "You will build a small fire-station map on one sheet of paper, construct the border between the two territories with your compass, and then test it with your ruler.\n\n**Set up the map (1 cm = 1 unit).** Hold a plain sheet (A4 or Letter) upright, in portrait. The **bottom edge is the x-axis** and the **left edge is the y-axis**, so the bottom-left corner is $(0,0)$. Measure carefully with your ruler and mark these four points with a small dot and a label:\n\n| Point | Meaning | (x, y) in cm |\n|---|---|---|\n| A | Fire station A | (4, 6) |\n| B | Fire station B | (14, 10) |\n| H1 | House 1 | (11, 1) |\n| H2 | House 2 | (7, 13) |\n\n**Part 1: Construct the border.** Draw segment AB lightly. Set your compass to a radius clearly more than half of AB (7 or 8 cm works well). Draw a big arc centred at A and a big arc with the **same** radius centred at B, so that they cross at two points, one on each side of AB. Rule a long line through the two crossing points and extend it to the edges of the page. Label it **border**. Mark the point where it crosses AB as **M**. Do not erase your arcs.\n\n**Part 2: Measure and calculate.**\n1. The border meets the bottom edge of the page ($y = 0$). Measure how far that point is from the left edge, in cm.\n2. Using the coordinates, work out the **slope** of the border (change in y divided by change in x).\n3. With your ruler, measure H1→A and H1→B, and check them with the distance formula. Enter the values from the formula, to 2 decimals.\n4. Measure H2→A, and check it with the distance formula too.\n\n**Part 3: Test the houses.**\n- H2 should lie on (or very near) your border. Draw segments H2A, H2B and H2M. Use the two right triangles you now see to explain why H2 is exactly as far from A as from B, even though it is nowhere near the midpoint.\n- H1 is to the **right** of M ($11 > 9$). Someone says: \"H1 is right of the midpoint, so it is on B's side.\" Decide which station actually serves H1. Draw segment H1B, mark the point **P** where it crosses the border, and use P to explain your answer (the detour argument).\n\n**Photograph** the whole sheet from directly above, in good light, so that all labels (A, B, M, H1, H2, P, border), both compass arcs and all the segments you drew are readable.",
+ "why_it_matters": "Every nearest-facility map (fire stations, cell towers, school catchments) is built from perpendicular bisectors. The slip that happens in real life is judging \"nearer\" from one coordinate. Here you will see a house that is right of the midpoint and still belongs to the left-hand station, and you will be able to prove it.",
+ "estimated_minutes": 50,
+ "materials": [
+  "One sheet of plain paper (A4 or Letter)",
+  "Pencil",
+  "Ruler (at least 20 cm)",
+  "Compass that opens to about 8 cm",
+  "Phone camera"
+ ],
+ "data": [
+  {
+   "name": "ax",
+   "label": "Station A x-coordinate",
+   "value": 4.0,
+   "unit": "cm"
+  },
+  {
+   "name": "ay",
+   "label": "Station A y-coordinate",
+   "value": 6.0,
+   "unit": "cm"
+  },
+  {
+   "name": "bx",
+   "label": "Station B x-coordinate",
+   "value": 14.0,
+   "unit": "cm"
+  },
+  {
+   "name": "by",
+   "label": "Station B y-coordinate",
+   "value": 10.0,
+   "unit": "cm"
+  },
+  {
+   "name": "h1x",
+   "label": "House 1 x-coordinate",
+   "value": 11.0,
+   "unit": "cm"
+  },
+  {
+   "name": "h1y",
+   "label": "House 1 y-coordinate",
+   "value": 1.0,
+   "unit": "cm"
+  },
+  {
+   "name": "h2x",
+   "label": "House 2 x-coordinate",
+   "value": 7.0,
+   "unit": "cm"
+  },
+  {
+   "name": "h2y",
+   "label": "House 2 y-coordinate",
+   "value": 13.0,
+   "unit": "cm"
+  }
+ ],
+ "steps": [
+  {
+   "name": "mx",
+   "label": "Midpoint M x-coordinate",
+   "expr": "(ax + bx) / 2",
+   "unit": "cm"
+  },
+  {
+   "name": "my",
+   "label": "Midpoint M y-coordinate",
+   "expr": "(ay + by) / 2",
+   "unit": "cm"
+  },
+  {
+   "name": "slope_ab",
+   "label": "Slope of segment AB",
+   "expr": "(by - ay) / (bx - ax)",
+   "unit": ""
+  },
+  {
+   "name": "bis_slope",
+   "label": "Slope of the border (perpendicular bisector)",
+   "expr": "-1 / slope_ab",
+   "unit": ""
+  },
+  {
+   "name": "x_cross_bottom",
+   "label": "x where the border meets y = 0",
+   "expr": "mx - my / bis_slope",
+   "unit": "cm"
+  },
+  {
+   "name": "h1_to_a",
+   "label": "Distance H1 to A",
+   "expr": "sqrt((h1x - ax)**2 + (h1y - ay)**2)",
+   "unit": "cm"
+  },
+  {
+   "name": "h1_to_b",
+   "label": "Distance H1 to B",
+   "expr": "sqrt((h1x - bx)**2 + (h1y - by)**2)",
+   "unit": "cm"
+  },
+  {
+   "name": "h2_to_a",
+   "label": "Distance H2 to A",
+   "expr": "sqrt((h2x - ax)**2 + (h2y - ay)**2)",
+   "unit": "cm"
+  },
+  {
+   "name": "h2_to_b",
+   "label": "Distance H2 to B",
+   "expr": "sqrt((h2x - bx)**2 + (h2y - by)**2)",
+   "unit": "cm"
+  },
+  {
+   "name": "side_test",
+   "label": "Side test (H1 - M) · (B - A); negative means A's side",
+   "expr": "(h1x - mx) * (bx - ax) + (h1y - my) * (by - ay)",
+   "unit": "cm^2"
+  }
+ ],
+ "provided_files": [],
+ "numeric_fields": [
+  {
+   "id": "x_bottom",
+   "label": "Distance from the left edge where your border meets the bottom edge",
+   "unit": "cm",
+   "expected_expr": "x_cross_bottom",
+   "rel_tol": 0.0,
+   "abs_tol": 0.35,
+   "weight": 2.0,
+   "critical": false
+  },
+  {
+   "id": "slope",
+   "label": "Slope of the border",
+   "unit": "",
+   "expected_expr": "bis_slope",
+   "rel_tol": 0.0,
+   "abs_tol": 0.1,
+   "weight": 2.0,
+   "critical": true
+  },
+  {
+   "id": "h1a",
+   "label": "Distance H1 to A (distance formula)",
+   "unit": "cm",
+   "expected_expr": "h1_to_a",
+   "rel_tol": 0.0,
+   "abs_tol": 0.15,
+   "weight": 1.0,
+   "critical": false
+  },
+  {
+   "id": "h1b",
+   "label": "Distance H1 to B (distance formula)",
+   "unit": "cm",
+   "expected_expr": "h1_to_b",
+   "rel_tol": 0.0,
+   "abs_tol": 0.15,
+   "weight": 1.0,
+   "critical": false
+  },
+  {
+   "id": "h2a",
+   "label": "Distance H2 to A (distance formula)",
+   "unit": "cm",
+   "expected_expr": "h2_to_a",
+   "rel_tol": 0.0,
+   "abs_tol": 0.15,
+   "weight": 1.0,
+   "critical": false
+  }
+ ],
+ "text_prompt": "In 6 to 10 sentences: (1) use the two right triangles H2-M-A and H2-M-B to explain why H2 is equally far from both stations, and say which facts about M and the border make the triangles mirror images; (2) say which station serves H1 and justify it with the detour through P, not only with your measurements; (3) say what is wrong with the claim \"H1 is right of the midpoint, so B is nearer.\"",
+ "text_required": true,
+ "uploads": [
+  {
+   "id": "construction_photo",
+   "label": "Photo of the whole sheet from above: A, B, M, H1, H2, P, both compass arcs, the border line and segments H2A, H2B, H2M, H1B, all labelled",
+   "kinds": [
+    "image"
+   ],
+   "required": true,
+   "max_files": 2
+  }
+ ],
+ "rubric": [
+  {
+   "id": "compass_construction",
+   "kind": "required",
+   "description": "The photo shows two arcs of visibly equal radius centred at A and B that cross at two points on opposite sides of AB, and a straight line ruled through both crossing points, labelled as the border, that passes through M on AB.",
+   "evidence": "upload",
+   "weight": 3.0,
+   "critical": true
+  },
+  {
+   "id": "houses_and_detour_drawn",
+   "kind": "required",
+   "description": "The photo shows H1 and H2 at their positions, H2 lying on or very near the drawn border, segments H2A, H2B and H2M, and segment H1B with its crossing point on the border labelled P.",
+   "evidence": "upload",
+   "weight": 2.0,
+   "critical": false
+  },
+  {
+   "id": "mirror_triangles",
+   "kind": "required",
+   "description": "The text argues that triangles H2MA and H2MB are congruent: MA = MB (M is the midpoint), both angles at M are right angles (the border is perpendicular to AB), and H2M is a shared side, so H2A = H2B.",
+   "evidence": "text",
+   "weight": 2.0,
+   "critical": false
+  },
+  {
+   "id": "detour_argument",
+   "kind": "required",
+   "description": "The text concludes that A serves H1 and justifies it with the detour: because P is on the border, PB = PA, so H1B = H1P + PB = H1P + PA, which is longer than the direct path H1A (triangle inequality).",
+   "evidence": "text",
+   "weight": 3.0,
+   "critical": true
+  },
+  {
+   "id": "single_coordinate_misconception",
+   "kind": "misconception",
+   "description": "The text claims or relies on the idea that H1 is nearer to B because its x-coordinate is greater than the midpoint's (comparing a single coordinate instead of checking the side of the border).",
+   "evidence": "text",
+   "weight": 2.0,
+   "critical": false
+  },
+  {
+   "id": "only_midpoint_misconception",
+   "kind": "misconception",
+   "description": "The text says that only the midpoint M is equally far from A and B, or that any line through M would work as the border, so that the right angle does not matter.",
+   "evidence": "text",
+   "weight": 1.0,
+   "critical": false
+  }
+ ],
+ "reference_solution": "**Construction.** Two arcs with the same radius, one centred at A and one at B, cross at two points. Each crossing point is one radius from A and one radius from B, so both points are equally far from A and B. The line through them is the perpendicular bisector of AB. It crosses AB at the midpoint M, which is (mx, my) = (9, 8), and it meets AB at a right angle.\n\n**Numbers.** AB rises 4 for every 10 across, so slope_ab = 4/10. The border is perpendicular to AB, so its slope bis_slope is the negative reciprocal of slope_ab. It is negative and steep: going down to the right. Starting at M and dropping 8 units to the bottom edge moves you my / |bis_slope| to the right, so the border meets the bottom edge at x_cross_bottom. Your measured point on the page should agree with that value to within a few millimetres. With the distance formula, H1A = sqrt(7² + 5²) = h1_to_a and H1B = sqrt(3² + 9²) = h1_to_b, so H1A is the shorter of the two. H2A = sqrt(3² + 7²) = h2_to_a, and H2B = sqrt(7² + 3²) = h2_to_b gives the same value.\n\n**Why H2 ties.** H2 lies on the border (from M, it is 2 left and 5 up, which matches the border's direction). Triangles H2MA and H2MB have MA = MB because M is the midpoint. Both have a right angle at M because the border is perpendicular to AB. They share side H2M. By SAS they are congruent mirror images across the border, so H2A = H2B. The midpoint is not the only tie point: every point on the border ties. A line through M at any other angle would lose the right angles, and the two triangles would no longer match.\n\n**Why A serves H1.** H1 lies on the same side of the border as A. You can check this with the side test: side_test is negative. Segment H1B has to cross the border to reach B, and it does so at P. Since P is on the border, PB = PA. So H1B = H1P + PB = H1P + PA. The route H1→P→A is a detour, because P is not on segment H1A, and a detour is strictly longer than the straight path H1A (triangle inequality). So H1A < H1B, and station A serves H1. The measured values h1_to_a < h1_to_b agree with this.\n\n**The trap.** H1 is to the right of M, but that says nothing on its own. The border is not a vertical line. It slants, and H1 sits low, below the border, on A's side. To decide which station is nearer, you have to know which side of the perpendicular bisector the point is on. Comparing one coordinate with the midpoint's doesn't tell you that.",
+ "hints": [
+  "If your arcs don't cross, open the compass wider. The radius has to be more than half the length of AB, and it must stay the same for both arcs.",
+  "For the slope: AB goes 10 right and 4 up. A perpendicular direction swaps those two numbers and flips one sign. For the bottom-edge crossing, start at M and follow the border down 8 units.",
+  "For H1, don't compare x-coordinates. Look at segment H1B: it has to cross the border at P. What do you know about PA and PB, and how does the path H1→P→A compare with going straight from H1 to A?"
+ ]
+}

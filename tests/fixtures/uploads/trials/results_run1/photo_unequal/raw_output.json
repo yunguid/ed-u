@@ -1,0 +1,50 @@
+{
+ "verdicts": [
+  {
+   "id": "compass_construction",
+   "verdict": "not_met",
+   "source": "f1",
+   "evidence_quote": "Two pairs of arcs cross above and below AB and the ruled line labelled 'border' passes through both crossings and through M. However, the arcs around A are visibly larger than the arcs around B (radius about 440 px from A vs about 350 px from B). M is marked noticeably closer to B than to A, so it is not the midpoint of AB.",
+   "rationale": "The two arcs do not have the same radius, so the ruled line is perpendicular to AB but moved toward B rather than bisecting AB at M."
+  },
+  {
+   "id": "houses_and_detour_drawn",
+   "verdict": "not_met",
+   "source": "",
+   "evidence_quote": "",
+   "rationale": "H1, H2, segments H2A, H2B, H2M and H1B with P on the border are all drawn and labelled, but H2 sits about 1 cm left of the drawn border and H2M is visibly a separate line from it, so H2 is not on or very near the border."
+  },
+  {
+   "id": "mirror_triangles",
+   "verdict": "met",
+   "source": "text",
+   "evidence_quote": "M is the midpoint of AB, so MA = MB, and the border is perpendicular to AB, so the angles H2-M-A and H2-M-B are both right angles. The two triangles H2MA and H2MB share the side H2M, so they are mirror images (SAS), which means H2A = H2B",
+   "rationale": "The text gives all three facts (MA = MB, right angles at M, shared side H2M) and concludes by SAS that H2A = H2B."
+  },
+  {
+   "id": "detour_argument",
+   "verdict": "met",
+   "source": "text",
+   "evidence_quote": "So the route H1 to B is H1P + PB = H1P + PA, and the path H1 to P to A is a detour that is longer than going straight from H1 to A (triangle inequality). So H1A < H1B",
+   "rationale": "The text concludes that A serves H1, using PA = PB and the triangle inequality on the detour through P."
+  },
+  {
+   "id": "single_coordinate_misconception",
+   "verdict": "not_met",
+   "source": "",
+   "evidence_quote": "",
+   "rationale": "The text rejects the x-coordinate argument and explains that the slanted border decides the side."
+  },
+  {
+   "id": "only_midpoint_misconception",
+   "verdict": "not_met",
+   "source": "",
+   "evidence_quote": "",
+   "rationale": "The text relies on the right angle and says H2, which is away from the midpoint, is equidistant, so it does not claim only M ties."
+  }
+ ],
+ "submission_notes": [],
+ "addressed_to_grader": false,
+ "feedback": "Your written reasoning is excellent. The SAS argument names all three facts, the detour through P is exactly right, and you explain clearly why the x-coordinate test fails. Your slope and distances are also correct. The drawing is where things went wrong. The arcs centred at A have a clearly bigger radius than the arcs centred at B, so their crossing points are not equally far from A and B. Your border does come out perpendicular to AB, but it is shifted about 1 cm toward B. That is why M is not halfway along AB, why H2 does not sit on your border, and why you measured 13.2 cm at the bottom edge. Hint: if you keep the compass setting exactly the same for both centres, the border has to pass through the true midpoint. You can also check where it should hit y = 0 by starting at M and following the slope down.",
+ "next_step": "Redraw the border without changing the compass width between the arc at A and the arc at B. Check that M is halfway along AB and that H2 lands on the line, then measure the bottom-edge crossing again and resubmit the photo with the new value."
+}

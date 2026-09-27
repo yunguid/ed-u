@@ -1,0 +1,64 @@
+--- /private/tmp/claude-501/-Users-luke-Atlas-Projects-ed-u/a75e8904-63bc-4245-9a14-7ac0ff0fd8b8/scratchpad/v2/lesson/orig/edu/schemas.py	2026-09-25 12:15:15
++++ /private/tmp/claude-501/-Users-luke-Atlas-Projects-ed-u/a75e8904-63bc-4245-9a14-7ac0ff0fd8b8/scratchpad/v2/lesson/src/edu/schemas.py	2026-09-25 13:33:45
+@@ -3,6 +3,7 @@
+ IDs: scenes s1, s2, ...; beats s1b1, s1b2, ... (unique across the lesson); checkpoints c1, ...; criteria k1, ...
+ """
+ 
++import re
+ from typing import Literal
+ 
+ from pydantic import BaseModel
+@@ -10,12 +11,27 @@
+ MAX_OPTION_LENGTH_RATIO = 2.0
+ 
+ 
++Diagram = Literal[
++    "flow", "cycle", "cause_effect", "timeline", "money_flow", "stack", "waterfall", "chart", "table",
++    "schematic", "scale", "map", "math",
++]
++MAX_SENTENCE_WORDS = 20
++MAX_BEAT_SENTENCES = 3
++_SENTENCE_BREAK = re.compile(r"[.!?][\"\u201d']?\s+[A-Z0-9$]")  # a sentence end followed by another sentence
++
++
+ class Beat(BaseModel):
+     id: str
+-    narration: str
++    sentences: list[str]
++    diagram: Diagram
+     visual: str
+ 
++    @property
++    def narration(self) -> str:
++        """The beat's sentences as one string (what the critique, frame QA and grading read)."""
++        return " ".join(s.strip() for s in self.sentences)
+ 
++
+ class ScenePlan(BaseModel):
+     id: str
+     title: str
+@@ -166,6 +182,24 @@
+         duplicates = sorted({i for i in ids if ids.count(i) > 1})
+         if duplicates:
+             problems.append(f"duplicate {label} ids: {', '.join(duplicates)}")
++    for s in plan.scenes:
++        for b in s.beats:
++            if not 1 <= len(b.sentences) <= MAX_BEAT_SENTENCES:
++                problems.append(f"beat {b.id} has {len(b.sentences)} sentences; use 1 to {MAX_BEAT_SENTENCES}")
++            for k, sentence in enumerate(b.sentences, 1):
++                words = len(sentence.split())
++                if _SENTENCE_BREAK.search(sentence):
++                    problems.append(
++                        f"beat {b.id} sentence {k} holds more than one sentence; give each sentence its own entry "
++                        f"(split the beat if it then has more than {MAX_BEAT_SENTENCES}): {sentence!r}"
++                    )
++                if words == 0:
++                    problems.append(f"beat {b.id} sentence {k} is empty")
++                elif words > MAX_SENTENCE_WORDS:
++                    problems.append(
++                        f"beat {b.id} sentence {k} has {words} words (max {MAX_SENTENCE_WORDS}); split it into two "
++                        f"sentences or cut words: {sentence!r}"
++                    )
+     if len(plan.scenes) < 2:
+         problems.append(f"the plan has {len(plan.scenes)} scene(s); at least 2 are required")
+     for c in plan.checkpoints:

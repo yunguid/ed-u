@@ -1,0 +1,71 @@
+{
+ "ok": true,
+ "error": null,
+ "issues": [],
+ "beats": [
+  {
+   "id": "s2b1",
+   "start": 0.0,
+   "end": 9.017,
+   "audio": 9.003,
+   "overrun": 0.0
+  },
+  {
+   "id": "s2b2",
+   "start": 9.017,
+   "end": 19.133,
+   "audio": 10.102,
+   "overrun": 0.0
+  },
+  {
+   "id": "s2b3",
+   "start": 19.133,
+   "end": 26.633,
+   "audio": 7.499,
+   "overrun": 0.0
+  },
+  {
+   "id": "s2b4",
+   "start": 26.633,
+   "end": 33.9,
+   "audio": 7.26,
+   "overrun": 0.0
+  },
+  {
+   "id": "s2b5",
+   "start": 33.9,
+   "end": 45.267,
+   "audio": 11.356,
+   "overrun": 0.0
+  },
+  {
+   "id": "s2b6",
+   "start": 45.267,
+   "end": 52.133,
+   "audio": 6.851,
+   "overrun": 0.0
+  },
+  {
+   "id": "s2b7",
+   "start": 52.133,
+   "end": 58.95,
+   "audio": 6.802,
+   "overrun": 0.0
+  },
+  {
+   "id": "s2b8",
+   "start": 58.95,
+   "end": 68.067,
+   "audio": 9.107,
+   "overrun": 0.0
+  },
+  {
+   "id": "s2b9",
+   "start": 68.067,
+   "end": 75.95,
+   "audio": 7.867,
+   "overrun": 0.0
+  }
+ ],
+ "duration": 75.95
+}

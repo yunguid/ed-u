@@ -1,0 +1,14 @@
+Decision memo: Roth vs traditional 401(k) contributions To: me (age 30, single, California, salary about $150,000). Date: September 2026
+.
+1. My numbers Federal taxable income is $150,000 - $16,100 = $133,900, which puts my last doll ars in the 24% federal bracket.
+Federal tax is $24,734, so my federal effective rate is 16.5%. That average rate is not the one that matters here.
+The rate a traditional contribution saves is my marginal rate: 24% federal + 9.3 % California = 33.3% combined.
+A $20,000 traditional contribution lowers taxable income to $113,900, still insi de the 24% bracket, so every dollar of it saves 33.3%.
+Equal after-tax cost comparison (35 years at 7%, growth factor 10.68): Roth: $20,000 x (1 - 0.333) = $13,340 invested -> $142,426 tax-free at 65. Traditional, scenario A (retire in CA, 22% + 8% = 30%): $213,532 x 0.70 = $149
+,472. Traditional, scenario B (no-tax state, 22%): $213,532 x 0.78 = $166,555. Traditional, scenario C (rates rise, 28% + 9.3% = 37.3%): $133,884, so Roth wi ns by about $8,541.
+2. Decision rule
+Traditional beats Roth exactly when my marginal rate on withdrawals in retiremen t is lower than my combined marginal rate today; if the two rates are equal the outcomes are identical, because both are the contribution times the same growth times one minus the same rate.
+3. Non-rate factors
+Tax diversification: holding both pre-tax and Roth money lets me pick which buck et to draw from each year in retirement and manage my bracket. Tax-law risk: today's rates are historically low and could rise, which is scenar io C; some Roth money hedges that. Where I live: if I leave California in retirement, the state part of the later r ate drops to zero, which strongly favours traditional (scenario B). RMDs: traditional balances face required minimum distributions, which could forc e withdrawals at higher rates late in life; Roth 401(k)s no longer have RMDs.
+4. Recommendation
+Split: 70% traditional, 30% Roth. At 33.3% today I am more likely than not to fa ce a lower marginal rate in retirement (scenarios A and B favour traditional), b ut scenario C shows the downside is real, so I keep a Roth slice as a hedge. I will revisit this if my salary jumps past the 32% bracket (more traditional), if I decide to stay in California for good, or if Congress changes the brackets.

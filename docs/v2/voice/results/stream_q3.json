@@ -1,0 +1,14 @@
+{
+ "qid": "q3",
+ "transcript": "Where do the 143 degree angles come from? How do I know which angles are opposite the shared edge?",
+ "first_event_s": 2.56,
+ "first_text_s": 4.24,
+ "first_sentence_s": 4.38,
+ "total_s": 6.7,
+ "output_tokens": 436,
+ "input_tokens": 2,
+ "cache_read": 4168,
+ "cache_write": 2947,
+ "static_chars": 9259,
+ "answer": "Each triangle that touches the shared edge has exactly one corner that is *not* on that edge, and the angle at that corner is the one \"opposite\" the edge. In the first frame the shared edge is A\u2013C, so the two triangles are ABC and ADC, and their far corners are B and D. With the kite's coordinates $A=(-3,1)$, $B=(0,2)$, $C=(3,1)$, the arms from B are $BA=(-3,-1)$ and $BC=(3,-1)$, so $\\cos\\angle B = \\frac{-9+1}{10} = -0.8$, which gives $\\angle B \\approx 143.1^\\circ$. By symmetry $\\angle D$ is the same, so they sum to $286^\\circ$. After the flip the shared edge is the green B\u2013D, so the opposite corners become A and C.\n[[see:none]]"
+}

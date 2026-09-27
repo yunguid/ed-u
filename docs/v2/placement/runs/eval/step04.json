@@ -1,0 +1,50 @@
+{
+ "i": 4,
+ "request": "Private equity basics",
+ "summary": {
+  "action": "exists",
+  "topic": "Private equity",
+  "context": "",
+  "anchor": "Private Equity",
+  "new_root": null,
+  "n_created": 0,
+  "moves": [],
+  "links": [],
+  "confidence": 0.88,
+  "related": [],
+  "alternatives": [
+   {
+    "action": "exists",
+    "anchor_id": "n47",
+    "why_not": "Foundations covers the basics too, but the request names the whole subject, so flying to the subject root fits better."
+   },
+   {
+    "action": "deepen",
+    "anchor_id": "n47",
+    "why_not": "Foundations' existing children (markets, strategies, fund structure, fees) already cover the basics; there's nothing left to add."
+   }
+  ],
+  "rationale": "The request names the existing subject Private Equity (n46) exactly, and asks only for basics. The subject already has a Private Equity Foundations area plus full coverage of fundraising, deals, value creation, exits and performance. Nothing needs adding, so the learner should be flown to n46."
+ },
+ "info": {
+  "locate": {
+   "rounds": 1,
+   "prompt_chars": [
+    10920
+   ],
+   "latency_s": 5.8,
+   "expanded": []
+  }
+ },
+ "wall_s": 5.8,
+ "calls": [
+  {
+   "label": "locate_full",
+   "duration_s": 5.75,
+   "output_tokens": 494,
+   "prompt_tokens": 8138
+  }
+ ],
+ "library_nodes_before": 281,
+ "library_nodes_after": 281
+}

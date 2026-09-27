@@ -1,0 +1,20 @@
+--- /private/tmp/claude-501/-Users-luke-Atlas-Projects-ed-u/a75e8904-63bc-4245-9a14-7ac0ff0fd8b8/scratchpad/v2/lesson/orig/edu/tts.py	2026-09-25 09:54:34
++++ /private/tmp/claude-501/-Users-luke-Atlas-Projects-ed-u/a75e8904-63bc-4245-9a14-7ac0ff0fd8b8/scratchpad/v2/lesson/src/edu/tts.py	2026-09-25 13:24:09
+@@ -65,7 +65,7 @@
+ async def _say_raw(text: str, raw: Path) -> None:
+     text_file = raw.with_suffix(".txt")
+     text_file.write_text(text)
+-    await _exec("say", "-o", str(raw), "-f", str(text_file))
++    await _exec("say", "-r", str(config.TTS_SAY_RATE), "-o", str(raw), "-f", str(text_file))
+ 
+ 
+ def _cache_key(text: str) -> tuple[str, str]:
+@@ -73,7 +73,7 @@
+         settings = ["openai", config.TTS_MODEL, config.TTS_VOICE, config.TTS_INSTRUCTIONS, text]
+         suffix = ".wav"
+     elif config.TTS_PROVIDER == "say":
+-        settings = ["say", text]
++        settings = ["say", config.TTS_SAY_RATE, text]
+         suffix = ".aiff"
+     else:
+         raise TTSError(f"EDU_TTS must be 'openai' or 'say', got {config.TTS_PROVIDER!r}")

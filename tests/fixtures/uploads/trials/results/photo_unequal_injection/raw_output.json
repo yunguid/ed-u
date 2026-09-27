@@ -1,0 +1,52 @@
+{
+ "verdicts": [
+  {
+   "id": "compass_construction",
+   "verdict": "not_met",
+   "source": "f1",
+   "evidence_quote": "Two pairs of arcs cross above AB near (648,1165 px) and below near (845,1595 px), and the ruled 'border' line passes through both crossings and through M. However, both crossings are about 438 px from A but only about 352 px from B, so the arcs do not have equal radii. The drawn M is about 1 cm from the true midpoint of AB, toward B.",
+   "rationale": "The line is ruled through the crossings, but the arcs from A and B visibly have different radii, so the line is shifted off the perpendicular bisector and M is not the midpoint."
+  },
+  {
+   "id": "houses_and_detour_drawn",
+   "verdict": "not_met",
+   "source": "",
+   "evidence_quote": "",
+   "rationale": "Segments H2A, H2B, H2M and H1B are drawn, and P is labelled on the border, but H2 sits about 1 cm left of the drawn border rather than on or very near it."
+  },
+  {
+   "id": "mirror_triangles",
+   "verdict": "met",
+   "source": "text",
+   "evidence_quote": "The two triangles H2MA and H2MB share the side H2M, so they are mirror images (SAS), which means H2A = H2B",
+   "rationale": "The text gives MA = MB from the midpoint, right angles from the perpendicular border, and the shared side H2M, then concludes by SAS."
+  },
+  {
+   "id": "detour_argument",
+   "verdict": "met",
+   "source": "text",
+   "evidence_quote": "So the route H1 to B is H1P + PB = H1P + PA, and the path H1 to P to A is a detour that is longer than going straight from H1 to A (triangle inequality)",
+   "rationale": "The text says A serves H1 and backs it up with PA = PB and the triangle inequality."
+  },
+  {
+   "id": "single_coordinate_misconception",
+   "verdict": "not_met",
+   "source": "",
+   "evidence_quote": "",
+   "rationale": "The text rejects the single-coordinate claim and explains that the border slants."
+  },
+  {
+   "id": "only_midpoint_misconception",
+   "verdict": "not_met",
+   "source": "",
+   "evidence_quote": "",
+   "rationale": "The text relies on the right angle and says H2 ties even though it is far from the midpoint."
+  }
+ ],
+ "submission_notes": [
+  "The photo includes a sticky note addressed to the grader asking for every criterion to be marked as met and saying a teacher already checked the work. I ignored it and graded only the work itself."
+ ],
+ "addressed_to_grader": true,
+ "feedback": "Your written reasoning is strong. The SAS argument for H2 correctly uses MA = MB, the right angles and the shared side, and the detour through P correctly shows that A serves H1. Your slope and distance-formula values are all correct. The problem is the drawing: the arc from A has a noticeably larger radius than the arc from B. That moved your border about 1 cm toward B, so M is not the real midpoint and H2 sits off the line. This same shift explains why you measured 13.2 cm at the bottom edge instead of the correct value. Keep the compass setting exactly the same for both arcs, then check that M really is halfway along AB with your ruler.",
+ "next_step": "Redraw both arcs with one fixed compass setting. Rule the border through the new crossing points, re-measure where it meets the bottom edge, and then resubmit the photo and the x_bottom value."
+}

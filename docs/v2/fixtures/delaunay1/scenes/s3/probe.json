@@ -1,0 +1,85 @@
+{
+ "ok": true,
+ "error": null,
+ "issues": [],
+ "beats": [
+  {
+   "id": "s3b1",
+   "start": 0.0,
+   "end": 6.75,
+   "audio": 6.747,
+   "overrun": 0.0
+  },
+  {
+   "id": "s3b2",
+   "start": 6.75,
+   "end": 15.433,
+   "audio": 8.679,
+   "overrun": 0.0
+  },
+  {
+   "id": "s3b3",
+   "start": 15.433,
+   "end": 23.6,
+   "audio": 8.165,
+   "overrun": 0.0
+  },
+  {
+   "id": "s3b4",
+   "start": 23.6,
+   "end": 31.0,
+   "audio": 7.393,
+   "overrun": 0.0
+  },
+  {
+   "id": "s3b5",
+   "start": 31.0,
+   "end": 39.817,
+   "audio": 8.809,
+   "overrun": 0.0
+  },
+  {
+   "id": "s3b6",
+   "start": 39.817,
+   "end": 50.1,
+   "audio": 10.272,
+   "overrun": 0.0
+  },
+  {
+   "id": "s3b7",
+   "start": 50.1,
+   "end": 58.533,
+   "audio": 8.42,
+   "overrun": 0.0
+  },
+  {
+   "id": "s3b8",
+   "start": 58.533,
+   "end": 67.817,
+   "audio": 9.281,
+   "overrun": 0.0
+  },
+  {
+   "id": "s3b9",
+   "start": 67.817,
+   "end": 75.733,
+   "audio": 7.901,
+   "overrun": 0.0
+  },
+  {
+   "id": "s3b10",
+   "start": 75.733,
+   "end": 83.35,
+   "audio": 7.604,
+   "overrun": 0.0
+  },
+  {
+   "id": "s3b11",
+   "start": 83.35,
+   "end": 93.05,
+   "audio": 9.687,
+   "overrun": 0.0
+  }
+ ],
+ "duration": 93.05
+}

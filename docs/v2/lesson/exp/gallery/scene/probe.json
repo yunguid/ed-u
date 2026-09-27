@@ -1,0 +1,64 @@
+{
+ "ok": true,
+ "error": null,
+ "issues": [],
+ "beats": [
+  {
+   "id": "g1",
+   "start": 0.0,
+   "end": 2.533,
+   "audio": 2.5,
+   "overrun": 0.0
+  },
+  {
+   "id": "g2",
+   "start": 2.533,
+   "end": 5.067,
+   "audio": 2.5,
+   "overrun": 0.0
+  },
+  {
+   "id": "g3",
+   "start": 5.067,
+   "end": 7.6,
+   "audio": 2.5,
+   "overrun": 0.0
+  },
+  {
+   "id": "g4",
+   "start": 7.6,
+   "end": 10.133,
+   "audio": 2.5,
+   "overrun": 0.0
+  },
+  {
+   "id": "g5",
+   "start": 10.133,
+   "end": 12.667,
+   "audio": 2.5,
+   "overrun": 0.0
+  },
+  {
+   "id": "g6",
+   "start": 12.667,
+   "end": 15.2,
+   "audio": 2.5,
+   "overrun": 0.0
+  },
+  {
+   "id": "g7",
+   "start": 15.2,
+   "end": 17.733,
+   "audio": 2.5,
+   "overrun": 0.0
+  },
+  {
+   "id": "g8",
+   "start": 17.733,
+   "end": 20.267,
+   "audio": 2.5,
+   "overrun": 0.0
+  }
+ ],
+ "duration": 20.267
+}

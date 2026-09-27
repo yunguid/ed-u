@@ -1,0 +1,357 @@
+{
+ "title": "Private Equity: The Map of a Buyout",
+ "hook": "A firm buys a bakery chain for $100 million and sells it five years later for $150 million. The price rose by only half, so how did the firm's investors end up with three times their money?",
+ "learning_goals": [
+  "Name the main stages of a private equity investment in order: fund, finding and pricing a deal, leveraged buyout, creating value, exit and returns",
+  "Say which question each part of the process answers",
+  "Explain, in one simplified deal, how both a higher sale price and a shrinking loan add to the investors' return"
+ ],
+ "misconceptions": [
+  "A private equity firm buys companies mostly with its own money.",
+  "A private equity deal only makes money if the company sells for more than it was bought for."
+ ],
+ "color_roles": [
+  {
+   "symbol": "investors' money in the fund (equity)",
+   "color": "BLUE",
+   "meaning": "money put in by the fund's investors, and what that stake is worth"
+  },
+  {
+   "symbol": "the loan (debt)",
+   "color": "ORANGE",
+   "meaning": "borrowed money that the bought company must repay"
+  },
+  {
+   "symbol": "the company (bakery chain)",
+   "color": "TEAL",
+   "meaning": "the business being bought, improved and sold"
+  },
+  {
+   "symbol": "the private equity firm",
+   "color": "PURPLE",
+   "meaning": "the firm that manages the fund and runs the deal"
+  },
+  {
+   "symbol": "gain",
+   "color": "GREEN",
+   "meaning": "value added to the investors' stake"
+  },
+  {
+   "symbol": "highlight",
+   "color": "YELLOW",
+   "meaning": "the part of the picture being discussed right now"
+  }
+ ],
+ "shared_setup": "Running example (a simplified deal, stated as such in narration): a private equity firm buys a bakery chain. Purchase price $100 million = $40 million equity from the fund (BLUE) + $60 million bank loan (ORANGE). The firm holds it 5 years. Over those years the chain's own profits pay the loan down from $60 million to $30 million. Exit: sold for $150 million. At exit, $30 million repays the remaining loan, leaving $120 million for the fund. $120 million divided by $40 million = 3 times the money (label '3x'). Equity waterfall: start $40M, +$50M from the higher price ($150M minus $100M), +$30M from loan paydown ($60M minus $30M), end $120M. Parties: 'Investors' (BLUE box, e.g. pension funds), 'PE fund' (BLUE box with PURPLE outline labeled 'Firm manages'), 'Bank' (ORANGE box), 'Bakery chain' (TEAL rounded rectangle). The map (used in scenes 2 and 3): a wide base bar at y = -1.6 spanning x from -6 to 6 labeled 'Fund structure' (BLUE outline); above it at y = 0.6, four boxes left to right, each about 2.8 wide, GREY_B outline, WHITE text: 'Finding and pricing deals' (x = -4.8), 'Leveraged buyout' (x = -1.6), 'Creating value' (x = 1.6), 'Exits and returns' (x = 4.8), joined by WHITE arrows left to right. A BLUE arrow rises from the base bar into 'Finding and pricing deals' (money going out) and a GREEN arrow drops from 'Exits and returns' back into the base bar (money coming back). The box being discussed is outlined in YELLOW. Titles in the title band (y about 3), captions none.",
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "A deal that triples money",
+   "goal": "The learner can follow the money in one buyout from investors, through a fund and a loan, into a company and back out at the sale.",
+   "beats": [
+    {
+     "id": "s1b1",
+     "sentences": [
+      "Here is a simplified deal. A firm buys a bakery chain for $100 million.",
+      "Five years later, it sells the chain for $150 million.",
+      "The price rose by half. Yet the investors got three times their money."
+     ],
+     "diagram": "money_flow",
+     "visual": "Title band: 'Private equity'. Center stage: a TEAL rounded rectangle labeled 'Bakery chain'. A price tag label '$100M' appears beside it with a small 'Year 0' under it; then a timeline tick slides right to 'Year 5' and the tag transforms to '$150M'. Finally a BLUE label '3x' pops up on the right with a YELLOW question mark next to it."
+    },
+    {
+     "id": "s1b2",
+     "sentences": [
+      "The money starts with outside investors, like pension funds and wealthy families.",
+      "They pool it in a private equity fund, a pot of money the firm manages."
+     ],
+     "diagram": "money_flow",
+     "visual": "The bakery chain and tags shrink and move to the right half. Left half: a BLUE box 'Investors' at top-left. A BLUE arrow flows down into a BLUE box 'PE fund' in the middle-left, which has a PURPLE outline and a small PURPLE tag 'Firm manages' above it."
+    },
+    {
+     "id": "s1b3",
+     "sentences": [
+      "From the fund, the firm puts in $40 million of the price.",
+      "A bank lends the other $60 million."
+     ],
+     "diagram": "money_flow",
+     "visual": "A BLUE arrow labeled '$40M' goes from 'PE fund' to the TEAL 'Bakery chain'. An ORANGE box 'Bank' appears at bottom-left; an ORANGE arrow labeled '$60M' goes from 'Bank' to 'Bakery chain'. Next to the chain a small stacked bar builds: ORANGE bottom block '$60M', BLUE top block '$40M', total '$100M'."
+    },
+    {
+     "id": "s1b4",
+     "sentences": [
+      "Buying a company mostly with borrowed money is called a leveraged buyout.",
+      "Here is the twist. The bakery chain itself must repay that loan."
+     ],
+     "diagram": "money_flow",
+     "visual": "The term 'Leveraged buyout' appears in WHITE above the stacked bar, with the ORANGE block highlighted YELLOW. Then a curved ORANGE arrow runs back from 'Bakery chain' to 'Bank' labeled 'repays loan'."
+    },
+    {
+     "id": "s1b5",
+     "sentences": [
+      "It is tempting to think the firm pays with its own money.",
+      "In fact, most comes from the fund's investors and from the bank."
+     ],
+     "diagram": "money_flow",
+     "visual": "A PURPLE bubble 'Firm's own money?' appears over the stacked bar, then shrinks to a thin PURPLE sliver at the top of the BLUE block. The BLUE block (fund's investors) and ORANGE block (bank) flash YELLOW outlines, showing they make up nearly all of the $100M."
+    },
+    {
+     "id": "s1b6",
+     "sentences": [
+      "After five years, the firm sells the company. That sale is called the exit.",
+      "The money flows back to the fund's investors.",
+      "The firm keeps a share of the profit as its reward."
+     ],
+     "diagram": "money_flow",
+     "visual": "A WHITE label 'Exit: $150M' appears by the chain. A GREEN arrow flows from 'Bakery chain' back up to 'PE fund' and then on to 'Investors'. A small PURPLE slice splits off the GREEN arrow at the fund, labeled 'Firm's share'."
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The map of private equity",
+   "goal": "The learner can place the five parts of private equity on one map and say which question each part answers.",
+   "beats": [
+    {
+     "id": "s2b1",
+     "sentences": [
+      "Now let's lay these steps out as a map.",
+      "Each part of this map has its own lesson."
+     ],
+     "diagram": "map",
+     "visual": "Title band: 'The map'. The money-flow picture fades. The map from the shared setup draws in: first the wide BLUE-outlined base bar 'Fund structure' at the bottom, then the four GREY_B boxes above it left to right with WHITE arrows between them, then the BLUE up-arrow and GREEN down-arrow. All boxes dim slightly."
+    },
+    {
+     "id": "s2b2",
+     "sentences": [
+      "Underneath everything sits the fund's structure.",
+      "It answers who puts in the money, and who gets paid what."
+     ],
+     "diagram": "map",
+     "visual": "The base bar 'Fund structure' brightens with a YELLOW outline. Small labels appear inside it on left and right: BLUE 'Investors' and PURPLE 'Firm'."
+    },
+    {
+     "id": "s2b3",
+     "sentences": [
+      "First comes finding and pricing a deal.",
+      "Which company should we buy, and what is it really worth?"
+     ],
+     "diagram": "map",
+     "visual": "The base bar returns to its normal BLUE outline. The box 'Finding and pricing deals' gets a YELLOW outline. A small TEAL rounded rectangle 'Bakery chain' appears above it with a tag '$100M?'."
+    },
+    {
+     "id": "s2b4",
+     "sentences": [
+      "Next is the leveraged buyout itself.",
+      "How do we pay $100 million while putting in only $40 million?"
+     ],
+     "diagram": "map",
+     "visual": "The YELLOW outline moves to 'Leveraged buyout'. The TEAL bakery icon slides along the arrow to sit above it, and a mini stacked bar appears beside it: ORANGE '$60M' bottom, BLUE '$40M' top."
+    },
+    {
+     "id": "s2b5",
+     "sentences": [
+      "Then comes creating value after the buyout.",
+      "How do we make the bakery chain worth more in five years?",
+      "Think more shops, fatter profits, and a smaller loan."
+     ],
+     "diagram": "map",
+     "visual": "The YELLOW outline moves to 'Creating value'. The TEAL bakery icon slides above it and grows slightly. Three short GREEN labels stack above it one by one: 'More shops', 'Fatter profits', 'Smaller loan' (the last with a shrinking ORANGE sliver beside it)."
+    },
+    {
+     "id": "s2b6",
+     "sentences": [
+      "Last come exits and returns.",
+      "When and how do we sell, and how well did we do?"
+     ],
+     "diagram": "map",
+     "visual": "The YELLOW outline moves to 'Exits and returns'. The TEAL bakery icon slides above it with a tag '$150M', and a BLUE label '3x' appears beside the tag."
+    },
+    {
+     "id": "s2b7",
+     "sentences": [
+      "The money from the exit flows back into the fund.",
+      "So the map is a loop, from investors, through a company, back to investors."
+     ],
+     "diagram": "map",
+     "visual": "The GREEN down-arrow from 'Exits and returns' to the base bar pulses and a GREEN dot travels along it into 'Fund structure', then the BLUE up-arrow pulses and a BLUE dot travels into 'Finding and pricing deals', tracing the whole loop once. All YELLOW outlines clear."
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Solving the triple",
+   "goal": "The learner can explain how the fund's $40 million became $120 million using the sale price and the loan paydown.",
+   "beats": [
+    {
+     "id": "s3b1",
+     "sentences": [
+      "Now back to our puzzle.",
+      "The fund's $40 million became $120 million. Where did the extra $80 million come from?"
+     ],
+     "diagram": "waterfall",
+     "visual": "Title band: 'Where did 3x come from?'. The map shrinks into the top-right corner as a small thumbnail. Center stage: a BLUE bar '$40M' on the left and a BLUE bar '$120M' on the right, with a YELLOW '?' between them labeled '+$80M'."
+    },
+    {
+     "id": "s3b2",
+     "sentences": [
+      "At the exit, a buyer pays $150 million for the chain.",
+      "But the loan still left must be repaid first."
+     ],
+     "diagram": "stack",
+     "visual": "The two bars fade. Center: a tall TEAL outline column labeled 'Sale price $150M'. Inside it, from the bottom, an ORANGE block fills labeled 'Loan left ?' and the rest fills BLUE labeled 'Fund's share'."
+    },
+    {
+     "id": "s3b3",
+     "sentences": [
+      "Over five years, the chain's profits paid the loan down.",
+      "It shrank from $60 million to $30 million."
+     ],
+     "diagram": "stack",
+     "visual": "To the left of the column, an ORANGE bar labeled '$60M' at 'Year 0' shrinks to '$30M' at 'Year 5'. Its label moves into the ORANGE block of the column, which now reads 'Loan $30M', and the BLUE block above reads '$120M'. The two blocks sum to the $150M column."
+    },
+    {
+     "id": "s3b4",
+     "sentences": [
+      "Start with the $40 million the fund put in.",
+      "The higher sale price adds $50 million."
+     ],
+     "diagram": "waterfall",
+     "visual": "The stack moves to the right third and dims. Left and center: a waterfall builds. First a BLUE bar 'Start $40M'. Then a GREEN floating bar '+$50M' labeled 'Higher price' stacks on top of it, reaching $90M."
+    },
+    {
+     "id": "s3b5",
+     "sentences": [
+      "Paying down the loan adds another $30 million.",
+      "That makes $120 million, three times the money.",
+      "So the gain did not come only from selling higher."
+     ],
+     "diagram": "waterfall",
+     "visual": "A second GREEN floating bar '+$30M' labeled 'Loan paid down' stacks on top, reaching $120M. A BLUE end bar 'End $120M' appears with a label '3x'. Then a WHITE strikethrough label 'Only a higher price?' appears above the waterfall and the '+$30M' bar flashes YELLOW."
+    },
+    {
+     "id": "s3b6",
+     "sentences": [
+      "These numbers are simplified. Real deals also pay interest and fees.",
+      "And borrowing adds risk. If profits fall, the loan can sink the company."
+     ],
+     "diagram": "waterfall",
+     "visual": "A small GREY_B note 'simplified: no interest, no fees' appears under the waterfall. Then the ORANGE loan block in the dimmed stack on the right grows and a RED outline flashes around the TEAL column."
+    },
+    {
+     "id": "s3b7",
+     "sentences": [
+      "Every part of the map played a role in that triple.",
+      "A good place to start is the fund's structure, where the money begins."
+     ],
+     "diagram": "map",
+     "visual": "The waterfall and stack fade. The map from the shared setup grows back to full size in the center. Each box lights YELLOW briefly in order from 'Finding and pricing deals' to 'Exits and returns'. Then only the base bar 'Fund structure' stays highlighted YELLOW with a WHITE label 'Start here' beside it."
+    }
+   ]
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "c1",
+   "kind": "check",
+   "after_beat": "s2b7",
+   "question": "A private equity firm has spotted a family-owned chain of gyms. It has not bought anything yet. It is reading the gyms' accounts and checking what similar chains sold for. Which part of the map is the firm in?",
+   "options": [
+    {
+     "text": "Finding and pricing a deal",
+     "correct": true,
+     "feedback": "Right. Before buying, the firm asks which company to buy and what it is worth, and comparing with similar sales is part of pricing."
+    },
+    {
+     "text": "Creating value after buyout",
+     "correct": false,
+     "feedback": "Studying the accounts can sound like improving the business, but creating value happens after the purchase. The firm has not bought the gyms yet."
+    },
+    {
+     "text": "Exits and measuring returns",
+     "correct": false,
+     "feedback": "Checking what similar chains sold for sounds like selling, but here the firm uses those prices to decide what to pay. The exit comes years after the purchase."
+    }
+   ],
+   "rewatch_scene": "s2"
+  },
+  {
+   "id": "c2",
+   "kind": "check",
+   "after_beat": "s3b6",
+   "question": "In a simplified deal, a fund puts in $30 million and borrows $70 million to buy a company for $100 million. Five years later it sells for $100 million, and the loan is down to $40 million. What is the fund's stake worth at the exit?",
+   "options": [
+    {
+     "text": "$60 million, since the loan shrank",
+     "correct": true,
+     "feedback": "Right. The sale brings in $100 million, and $40 million repays the loan, leaving $60 million. The company's profits paid down the loan, so the stake doubled with no rise in price."
+    },
+    {
+     "text": "$30 million, since the price did not rise",
+     "correct": false,
+     "feedback": "This assumes a deal only gains by selling higher. The loan fell from $70 million to $40 million, and that $30 million now belongs to the fund."
+    },
+    {
+     "text": "$100 million, the full sale price",
+     "correct": false,
+     "feedback": "This forgets the loan. Out of the $100 million sale price, $40 million must first repay the bank, so the fund gets $60 million."
+    }
+   ],
+   "rewatch_scene": "s3"
+  }
+ ],
+ "final_question": {
+  "question": "A private equity firm buys a chain of dental clinics, paying mostly with a bank loan. Over four years it opens new clinics and buys two small rival practices. Then it sells the chain to a larger company. Place each of these steps on the private equity map, and explain how the steps before the sale affect what the fund's investors get back.",
+  "reference_answer": "Paying for the chain mostly with a bank loan is a leveraged buyout, and the chain itself has to repay that loan. Opening new clinics and buying rivals is creating value after the buyout. Selling the chain to a larger company is the exit, where the return is measured. Growth raises the price a buyer will pay, and any loan the clinics have repaid means less of that price goes to the bank. Both leave more for the fund, and that money flows back to its investors.",
+  "criteria": [
+   {
+    "id": "k1",
+    "kind": "required",
+    "description": "The answer identifies buying the chain mostly with a bank loan as a leveraged buyout.",
+    "weight": 2.0,
+    "critical": false
+   },
+   {
+    "id": "k2",
+    "kind": "required",
+    "description": "The answer places opening new clinics and buying rival practices in the creating value stage after the buyout.",
+    "weight": 2.0,
+    "critical": false
+   },
+   {
+    "id": "k3",
+    "kind": "required",
+    "description": "The answer identifies the sale to a larger company as the exit, where the return is realized or measured.",
+    "weight": 1.0,
+    "critical": false
+   },
+   {
+    "id": "k4",
+    "kind": "required",
+    "description": "The answer explains that the earlier steps raise the investors' return, through a higher sale price and/or a smaller remaining loan that leaves more of the sale price for the fund.",
+    "weight": 3.0,
+    "critical": true
+   },
+   {
+    "id": "k5",
+    "kind": "misconception",
+    "description": "The answer claims the private equity firm paid for the clinics mostly with its own money, or that the fund's investors must repay the loan themselves.",
+    "weight": 1.0,
+    "critical": false
+   },
+   {
+    "id": "k6",
+    "kind": "misconception",
+    "description": "The answer claims the investors can only gain if the chain sells for more than it was bought for.",
+    "weight": 1.0,
+    "critical": false
+   }
+  ]
+ },
+ "sources": [
+  "https://online.hbs.edu/blog/post/leveraged-buyout-model",
+  "https://en.wikipedia.org/wiki/Leveraged_buyout",
+  "https://www.hamiltonlane.com/en-us/knowledge-center/pe-fees",
+  "https://www.streetofwalls.com/articles/private-equity/learn-the-basics/private-equity-fees/"
+ ]
+}

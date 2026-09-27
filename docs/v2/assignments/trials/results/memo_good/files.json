@@ -1,0 +1,13 @@
+[
+ {
+  "kind": "pdf",
+  "file": "f1.pdf",
+  "text_file": "f1.txt",
+  "media_type": "application/pdf",
+  "pages": 1,
+  "text_chars": 2326,
+  "seconds": 0.121,
+  "file_id": "f1",
+  "display_name": "Roth decision memo.pdf"
+ }
+]

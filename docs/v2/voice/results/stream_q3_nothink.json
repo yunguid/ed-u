@@ -1,0 +1,14 @@
+{
+ "qid": "q3",
+ "transcript": "Where do the 143 degree angles come from? How do I know which angles are opposite the shared edge?",
+ "first_event_s": 1.45,
+ "first_text_s": 2.81,
+ "first_sentence_s": 3.31,
+ "total_s": 6.3,
+ "output_tokens": 471,
+ "input_tokens": 2,
+ "cache_read": 4168,
+ "cache_write": 2946,
+ "static_chars": 9259,
+ "answer": "The shared edge in the first frame is the diagonal from A to C, which belongs to two triangles, A, B, C above and A, D, C below. Each of those triangles has exactly one corner that isn't on the shared edge, B for the top one and D for the bottom one, and the angles at those corners are the \"opposite\" angles. The $143.1^\\circ$ is the angle at B between the edges to A and C. Using the kite coordinates $A=(-3,1)$, $B=(0,2)$, $C=(3,1)$, the vectors from B are $(-3,-1)$ and $(3,-1)$, so $\\cos\\theta = \\frac{-8}{10} = -0.8$ and $\\theta \\approx 143.1^\\circ$; D gives the same by symmetry. After the flip the shared edge is the green B to D, so the opposite corners become A and C, which is why the $36.9^\\circ$ arcs appear there.\n[[see:none]]"
+}

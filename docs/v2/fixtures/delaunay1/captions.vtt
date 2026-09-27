@@ -1,0 +1,112 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.167
+Here are seven pins stuck into a sheet of cloth. To simulate the cloth, we must join the pins into triangles, and there are many ways to do it.
+
+00:00:08.167 --> 00:00:15.650
+Of all these ways, exactly one is hidden inside the seeds' Voronoi diagram. Which one is it, and why would a cloth simulator want that one?
+
+00:00:15.650 --> 00:00:25.883
+Let's shrink the problem down to four seeds, A, B, C and D, arranged like a flat kite. With four seeds, the only real question is which diagonal to draw.
+
+00:00:25.883 --> 00:00:33.917
+If we draw the long diagonal from A to C, we get two flat, splinter-like triangles. Their smallest angles are only about eighteen degrees.
+
+00:00:33.917 --> 00:00:42.417
+If we draw the short diagonal from B to D instead, the smallest angle doubles to about thirty-seven degrees. Same four points, very different triangles.
+
+00:00:42.417 --> 00:00:53.167
+It's tempting to think any triangulation is as good as another, since triangles are just triangles. But thin triangles, called slivers, cause real trouble in simulations, as we'll see.
+
+00:00:53.167 --> 00:00:58.383
+So which diagonal should we draw? The Voronoi diagram you already know gives a rule that decides.
+
+00:00:58.383 --> 00:01:07.400
+Here's the rule, named after the mathematician Boris Delaunay, who described it in nineteen thirty-four. Connect two seeds exactly when their Voronoi cells share an edge.
+
+00:01:07.400 --> 00:01:17.517
+Remember, each Voronoi cell holds the locations closest to its seed. Before we draw the cells, predict: do the cells of A and C share an edge, or the cells of B and D?
+
+00:01:17.517 --> 00:01:25.017
+Here are the cells: the cell of B and the cell of D meet along this horizontal blue segment, while the cells of A and C never touch.
+
+00:01:25.017 --> 00:01:32.283
+So the rule draws the short diagonal from B to D, which gives the fat triangles, the same choice our angle measurements preferred.
+
+00:01:32.283 --> 00:01:43.650
+Look at the two ends of that shared blue segment. At each end, three cells meet, and each meeting point gives us one triangle: A, B, D on the left, and C, B, D on the right.
+
+00:01:43.650 --> 00:01:50.517
+Could all four cells meet at a single point? Only if all four seeds lie on one circle, a rare tie we'll assume never happens.
+
+00:01:50.517 --> 00:01:57.333
+Now back to all seven seeds. Walk along every blue boundary, and draw a green edge between the two seeds it separates.
+
+00:01:57.333 --> 00:02:06.450
+Out comes a complete triangulation. Each green edge pairs up with exactly one blue edge, and that blue edge lies along the perpendicular bisector of the green one.
+
+00:02:06.450 --> 00:02:14.333
+And every blue corner, where three cells meet, matches exactly one green triangle. Edges pair with edges, and corners pair with triangles.
+
+00:02:14.333 --> 00:02:21.083
+Why are these triangles so well shaped? Let's zoom in on one blue corner, the point where the cells of A, B and D meet.
+
+00:02:21.083 --> 00:02:29.767
+This orange point lies on the boundary of all three cells, so it's equally far from A, B and D. That means one circle centered here passes through all three.
+
+00:02:29.767 --> 00:02:37.933
+This is the triangle's circumcircle, the only circle through its three corners, and its center is called the circumcenter. So Voronoi corners are circumcenters.
+
+00:02:37.933 --> 00:02:45.333
+Now the key step: suppose another seed hid inside this circle. Then it would be closer to the orange point than A, B and D are.
+
+00:02:45.333 --> 00:02:54.150
+But then the orange point would be closer to that seed than to A, B and D, so it couldn't be their shared corner. That's a contradiction, so the circle must be empty.
+
+00:02:54.150 --> 00:03:04.433
+That's the empty circumcircle property. No seed lies strictly inside the circumcircle of any Delaunay triangle, and when no four seeds share a circle, only Delaunay triangles pass this test.
+
+00:03:04.433 --> 00:03:12.867
+Now test the flat triangle A, B, C from before. Its circumcircle is huge, centered far below, and seed D sits inside it.
+
+00:03:12.867 --> 00:03:22.150
+Here's the trap: D is outside the flat triangle itself, yet it's inside the circle. The rule is about the circle, not the triangle, so the flat triangle fails.
+
+00:03:22.150 --> 00:03:30.067
+The pairing also runs backward. Start from Delaunay triangles, mark each circumcenter, and join the circumcenters of triangles that share an edge.
+
+00:03:30.067 --> 00:03:37.683
+For each outer edge, send a blue ray outward along its perpendicular bisector. The Voronoi diagram reappears, exactly as before.
+
+00:03:37.683 --> 00:03:47.383
+One caution: a circumcenter isn't the middle of the triangle. For an obtuse triangle like this one, the circumcenter, and so the Voronoi corner, falls outside the triangle.
+
+00:03:47.383 --> 00:03:55.267
+Now the payoff: why slivers are rare. A flat sliver's three corners almost line up, so the circle through them has to be huge.
+
+00:03:55.267 --> 00:04:02.900
+Roughly speaking, a huge circle is likely to swallow some neighboring seed. Then the empty circle test fails, and the sliver can't be Delaunay.
+
+00:04:02.900 --> 00:04:13.800
+When two triangles fail, swap their shared diagonal for the other one, an edge flip. To decide, check the two angles opposite the shared edge: if they add to more than one hundred eighty degrees, flip.
+
+00:04:13.800 --> 00:04:24.600
+For the diagonal A to C, the angles at B and D are about one hundred forty-three degrees each, so we flip. For B to D, the angles at A and C add to only about seventy-four.
+
+00:04:24.600 --> 00:04:33.500
+Keep flipping until no edge fails, and you land on the Delaunay triangulation. Of all the ways to triangulate the seeds, it has the largest possible smallest angle.
+
+00:04:33.500 --> 00:04:42.800
+Largest possible doesn't mean guaranteed large, though. If three seeds nearly line up, or two seeds sit very close together, even Delaunay has to use a thin triangle.
+
+00:04:42.800 --> 00:04:53.333
+Why does the cloth care? Every edge will become a spring, and if you push a sliver's tip toward its long base, its springs barely change length, so it can collapse and flip inside out.
+
+00:04:53.333 --> 00:05:01.383
+People who build meshes find that thin triangles hurt both the accuracy and the stability of simulations. That's why Delaunay is a standard starting mesh.
+
+00:05:01.383 --> 00:05:12.100
+So here's the answer to our puzzle. The hidden triangulation is the Delaunay one: seeds joined when their cells share an edge, every circumcircle empty, and the largest smallest angle these seeds allow.
+
+00:05:12.100 --> 00:05:18.867
+And for cloth, each green spring edge matches exactly one blue tear line. Next, we give those springs some physics.

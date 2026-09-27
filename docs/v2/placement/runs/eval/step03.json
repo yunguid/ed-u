@@ -1,0 +1,54 @@
+{
+ "i": 3,
+ "request": "Kitchen chemistry",
+ "summary": {
+  "action": "exists",
+  "topic": "Kitchen chemistry",
+  "context": "",
+  "anchor": "Cooking > Food Science",
+  "new_root": null,
+  "n_created": 0,
+  "moves": [],
+  "links": [],
+  "confidence": 0.8,
+  "related": [
+   "Cooking > Baking and Pastry > Leavening Agents",
+   "Cooking > Cooking Methods > Heat Transfer in Cooking",
+   "Wine > Winemaking > Alcoholic Fermentation"
+  ],
+  "alternatives": [
+   {
+    "action": "deepen",
+    "anchor_id": "n8",
+    "why_not": "The request is broad and asks for nothing its current children leave out, such as acids and bases or fermentation, so no new depth is needed."
+   },
+   {
+    "action": "attach",
+    "anchor_id": "n1",
+    "why_not": "It would duplicate the existing Food Science area under another name."
+   }
+  ],
+  "rationale": "\"Kitchen chemistry\" is another name for food science: the chemical and physical changes that happen to food while it is prepared. Cooking > Food Science (n8) is already that node. Its children cover the main areas (Maillard reaction and caramelization, protein denaturation, starch and gluten, emulsions). The request doesn't ask for any extra angle, so the existing node covers it."
+ },
+ "info": {
+  "locate": {
+   "rounds": 1,
+   "prompt_chars": [
+    10758
+   ],
+   "latency_s": 7.9,
+   "expanded": []
+  }
+ },
+ "wall_s": 7.9,
+ "calls": [
+  {
+   "label": "locate_full",
+   "duration_s": 7.89,
+   "output_tokens": 606,
+   "prompt_tokens": 8121
+  }
+ ],
+ "library_nodes_before": 281,
+ "library_nodes_after": 281
+}

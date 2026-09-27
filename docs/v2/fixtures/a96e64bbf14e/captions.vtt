@@ -1,0 +1,271 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.489
+Two fire stations stand at the blue point A and the gold point B.
+
+00:00:03.489 --> 00:00:05.957
+Every house calls whichever station is nearer.
+
+00:00:05.957 --> 00:00:09.017
+So where exactly is the border between their territories?
+
+00:00:09.017 --> 00:00:13.654
+Test one house, the yellow point Q, where x is two and y is minus one.
+
+00:00:13.654 --> 00:00:19.550
+Its distance to A is four, and its distance to B is only two, so this house belongs to B.
+
+00:00:19.550 --> 00:00:22.083
+Houses near A call A, and houses near B call B.
+
+00:00:22.083 --> 00:00:24.939
+Somewhere between them the answer switches, and right
+
+00:00:24.939 --> 00:00:27.633
+at the switch the two distances are exactly equal.
+
+00:00:27.633 --> 00:00:31.534
+The obvious tie is the midpoint M, halfway along the segment from A to B.
+
+00:00:31.534 --> 00:00:36.450
+It sits at the origin, the square root of five, about two point two four, from each station.
+
+00:00:36.450 --> 00:00:40.712
+Here is the question. Is the midpoint the only place that is equally far from A and B?
+
+00:00:40.712 --> 00:00:43.933
+And if there are others, what shape do all of them make together?
+
+00:00:43.933 --> 00:00:47.794
+Try the yellow point P, where x is one and y is minus two.
+
+00:00:47.794 --> 00:00:51.589
+Going to A is three across and one up, so the square root
+
+00:00:51.589 --> 00:00:55.250
+of nine plus one, root ten, and B is root ten away too.
+
+00:00:55.250 --> 00:01:00.400
+A perfect tie, nowhere near the midpoint. Keep hunting for ties and mark every one you find.
+
+00:01:00.400 --> 00:01:04.767
+They do not scatter around the midpoint; they all fall onto one straight line.
+
+00:01:04.767 --> 00:01:09.369
+This teal line passes through the midpoint and crosses segment AB at a right angle.
+
+00:01:09.369 --> 00:01:12.695
+It is called the perpendicular bisector: bisector because it
+
+00:01:12.695 --> 00:01:15.967
+cuts AB in half, perpendicular because of that right angle.
+
+00:01:15.967 --> 00:01:17.630
+So the midpoint is not alone.
+
+00:01:17.630 --> 00:01:20.728
+The ties form an entire line that runs forever in both
+
+00:01:20.728 --> 00:01:23.883
+directions, no matter how far from the stations you go.
+
+00:01:23.883 --> 00:01:26.450
+Why should every point on the teal line tie?
+
+00:01:26.450 --> 00:01:31.700
+Take the yellow point P, where x is one and y is minus two, and join it to the midpoint M.
+
+00:01:31.700 --> 00:01:33.591
+Look at the triangle P, M, A.
+
+00:01:33.591 --> 00:01:38.611
+It has a right angle at M, because the teal line meets the segment square on.
+
+00:01:38.611 --> 00:01:41.350
+Its two short sides are P to M and M to A.
+
+00:01:41.350 --> 00:01:48.400
+Now the triangle P, M, B. It also has a right angle at M, and its short sides are P to M and M to B.
+
+00:01:48.400 --> 00:01:54.147
+The two triangles share the side P to M, and M to A equals M to B because M is the midpoint.
+
+00:01:54.147 --> 00:01:56.333
+Same short sides, same right angle.
+
+00:01:56.333 --> 00:01:59.233
+So Pythagoras forces the long sides to match.
+
+00:01:59.233 --> 00:02:05.033
+P to A squared is five plus five, which is ten, and P to B squared is also five plus five.
+
+00:02:05.033 --> 00:02:07.530
+Nothing depended on which point we picked.
+
+00:02:07.530 --> 00:02:11.454
+Slide P along the teal line: the two triangles stretch and shrink,
+
+00:02:11.454 --> 00:02:15.200
+but stay mirror twins, so the blue and gold lengths stay equal.
+
+00:02:15.200 --> 00:02:18.611
+Another way to see it: fold the plane along the teal line.
+
+00:02:18.611 --> 00:02:24.433
+A lands exactly on B, and P on the fold stays put, so the blue segment lands right on the gold one.
+
+00:02:24.433 --> 00:02:25.953
+Here is a tempting shortcut.
+
+00:02:25.953 --> 00:02:28.939
+Any line through the midpoint cuts the segment in half,
+
+00:02:28.939 --> 00:02:32.033
+so maybe any such line works, like this red vertical one.
+
+00:02:32.033 --> 00:02:36.338
+Test the yellow point W, where x is zero and y is two, on the red line.
+
+00:02:36.338 --> 00:02:40.642
+It is about three point six from A but only about two point two from B.
+
+00:02:40.642 --> 00:02:43.067
+No tie, so the right angle is essential.
+
+00:02:43.067 --> 00:02:45.815
+Now let's build the line ourselves, two ways.
+
+00:02:45.815 --> 00:02:49.297
+First recipe: find the midpoint by averaging coordinates.
+
+00:02:49.297 --> 00:02:53.633
+The x values minus two and two average to zero, and so do the y values.
+
+00:02:53.633 --> 00:02:58.467
+Next, the direction of the segment. Going from A to B you move four to the right and two up.
+
+00:02:58.467 --> 00:03:03.309
+To turn a direction a quarter turn, swap its two numbers and flip the sign of one.
+
+00:03:03.309 --> 00:03:05.317
+Four, two becomes minus two, four.
+
+00:03:05.317 --> 00:03:08.735
+The line through M in that turned direction is the perpendicular
+
+00:03:08.735 --> 00:03:11.833
+bisector, the same teal line we found by hunting for ties.
+
+00:03:11.833 --> 00:03:14.936
+The second recipe needs no coordinates, just a compass.
+
+00:03:14.936 --> 00:03:18.265
+Open it wider than half the segment; here we use the square
+
+00:03:18.265 --> 00:03:21.650
+root of ten, about three point one six, and circle around A.
+
+00:03:21.650 --> 00:03:24.412
+Keep the same opening and circle around B.
+
+00:03:24.412 --> 00:03:28.556
+The two circles cross at exactly two points: one where x is one
+
+00:03:28.556 --> 00:03:32.633
+and y is minus two, and one where x is minus one and y is two.
+
+00:03:32.633 --> 00:03:37.062
+Each crossing is one radius from A and one radius from B, so each is a tie.
+
+00:03:37.062 --> 00:03:40.900
+Two points fix a line, and the line through them is our bisector.
+
+00:03:40.900 --> 00:03:42.674
+Why wider than half the segment?
+
+00:03:42.674 --> 00:03:45.723
+With a radius of only one point five, the circles never
+
+00:03:45.723 --> 00:03:49.050
+reach each other, so there are no crossings to draw through.
+
+00:03:49.050 --> 00:03:52.600
+Back to the houses. The teal line splits the plane into two halves.
+
+00:03:52.600 --> 00:03:56.150
+Which half belongs to which station? Bring back the yellow house Q.
+
+00:03:56.150 --> 00:03:57.324
+Q sits on B's side.
+
+00:03:57.324 --> 00:04:01.031
+Its straight path to A has to cross the teal line somewhere;
+
+00:04:01.031 --> 00:04:04.800
+call that crossing X, where x is one half and y is minus one.
+
+00:04:04.800 --> 00:04:08.223
+X lies on the bisector, so it is equally far from both
+
+00:04:08.223 --> 00:04:11.900
+stations: two and a half from A and two and a half from B.
+
+00:04:11.900 --> 00:04:16.262
+So the trip from Q to A has the same length as going from Q to X and
+
+00:04:16.262 --> 00:04:20.367
+then on to B: one and a half plus two and a half, which is four.
+
+00:04:20.367 --> 00:04:24.990
+But that bent path is a detour. Going straight from Q to B is shorter, just two.
+
+00:04:24.990 --> 00:04:26.550
+So Q really is closer to B.
+
+00:04:26.550 --> 00:04:28.618
+This works for every house on B's side.
+
+00:04:28.618 --> 00:04:32.436
+Its straight path to A must cross the line, so it is as long as a detour
+
+00:04:32.436 --> 00:04:35.883
+through the line to B, and going straight to B is always shorter.
+
+00:04:35.883 --> 00:04:39.540
+Here is another tempting shortcut: just check whether a house is left
+
+00:04:39.540 --> 00:04:43.250
+or right of the midpoint, as if the red vertical line were the border.
+
+00:04:43.250 --> 00:04:46.529
+The yellow house R, where x is one half and y is minus
+
+00:04:46.529 --> 00:04:49.990
+two and a half, is right of the midpoint yet on A's side.
+
+00:04:49.990 --> 00:04:53.633
+It is about two point nine from A, three point eight from B.
+
+00:04:53.633 --> 00:04:55.585
+So here is the answer to our puzzle.
+
+00:04:55.585 --> 00:04:58.893
+The border between the two fire stations is the perpendicular
+
+00:04:58.893 --> 00:05:02.200
+bisector, and every house belongs to the station on its side.
+
+00:05:02.200 --> 00:05:05.101
+To recap: go through the midpoint at a right angle.
+
+00:05:05.101 --> 00:05:08.172
+Points on that line tie, by mirror-twin triangles, and
+
+00:05:08.172 --> 00:05:11.300
+every other point is closer to the station on its side.
+
+00:05:11.300 --> 00:05:13.037
+Next time we add more stations.
+
+00:05:13.037 --> 00:05:18.583
+Each pair gets its own bisector, and pieces of those lines become the borders of a Voronoi diagram.

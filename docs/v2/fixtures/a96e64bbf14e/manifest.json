@@ -1,0 +1,93 @@
+{
+ "lesson_id": "a96e64bbf14e",
+ "node_id": 1,
+ "title": "Perpendicular Bisectors: The Line of Fair Ties",
+ "hook": "Two fire stations stand at points A and B, and every house calls whichever station is nearer. Where exactly is the border between their territories, and how can you tell which side of it a house is on?",
+ "learning_goals": [
+  "Construct the perpendicular bisector of two given points, either from the midpoint and a quarter-turned direction or with two equal compass circles",
+  "Explain with two mirror-image right triangles why every point on the perpendicular bisector is equally far from both points",
+  "Decide which of the two points a given location is closer to by checking which side of the bisector it lies on, and justify it with the detour argument"
+ ],
+ "video": "/media/lessons/a96e64bbf14e/lesson.mp4",
+ "captions": "/media/lessons/a96e64bbf14e/captions.vtt",
+ "duration": 318.583,
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Two stations, one border",
+   "start": 0.0,
+   "end": 83.883
+  },
+  {
+   "id": "s2",
+   "title": "Why every point ties",
+   "start": 83.883,
+   "end": 163.067
+  },
+  {
+   "id": "s3",
+   "title": "Building the bisector",
+   "start": 163.067,
+   "end": 229.05
+  },
+  {
+   "id": "s4",
+   "title": "Which side is closer?",
+   "start": 229.05,
+   "end": 318.583
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "c1",
+   "kind": "prediction",
+   "time": 43.933,
+   "question": "The midpoint of $AB$ is equally far from $A$ and $B$. What do all the points that are equally far from $A$ and $B$ form?",
+   "options": [
+    "Only the midpoint; no other point ties",
+    "A straight line crossing $AB$ at a right angle",
+    "A circle centered on the midpoint of $AB$"
+   ],
+   "rewatch_scene": "s1"
+  },
+  {
+   "id": "c2",
+   "kind": "check",
+   "time": 163.067,
+   "question": "Take $A = (0, 0)$ and $B = (4, 2)$. Which point is exactly as far from $A$ as from $B$?",
+   "options": [
+    "$(-1, 2)$",
+    "$(1, 3)$",
+    "$(2, 3)$"
+   ],
+   "rewatch_scene": "s2"
+  },
+  {
+   "id": "c3",
+   "kind": "check",
+   "time": 229.05,
+   "question": "Let $A = (1, 1)$ and $B = (5, 3)$. Which line is the perpendicular bisector of $A$ and $B$?",
+   "options": [
+    "Through $(3, 2)$, direction $(1, 2)$",
+    "Through $(2, 1)$, direction $(1, 2)$",
+    "Through $(3, 2)$, direction $(-1, 2)$"
+   ],
+   "rewatch_scene": "s3"
+  },
+  {
+   "id": "c4",
+   "kind": "check",
+   "time": 293.633,
+   "question": "A house $H$ is on $B$'s side of the bisector of $A$ and $B$. Its straight path to $A$ crosses the bisector at $X$, with $HX = 2$ and $XA = 5$. What can you say about $HB$?",
+   "options": [
+    "$HB$ is exactly $7$",
+    "$HB$ is more than $7$",
+    "$HB$ is less than $7$"
+   ],
+   "rewatch_scene": "s4"
+  }
+ ],
+ "final_question": {
+  "question": "Two cell towers stand at $C = (0, 0)$ and $D = (6, 2)$, and every phone connects to the nearer tower. Describe the boundary between the two service areas: say where it passes and which direction it runs. A phone sits at $T = (4, -3)$, which is to the right of the midpoint of $CD$. Which tower does it connect to? Justify your answer; don't just rely on a picture."
+ }
+}

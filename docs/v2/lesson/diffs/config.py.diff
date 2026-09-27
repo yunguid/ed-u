@@ -1,0 +1,17 @@
+--- /private/tmp/claude-501/-Users-luke-Atlas-Projects-ed-u/a75e8904-63bc-4245-9a14-7ac0ff0fd8b8/scratchpad/v2/lesson/orig/edu/config.py	2026-09-25 09:37:18
++++ /private/tmp/claude-501/-Users-luke-Atlas-Projects-ed-u/a75e8904-63bc-4245-9a14-7ac0ff0fd8b8/scratchpad/v2/lesson/src/edu/config.py	2026-09-25 13:31:26
+@@ -17,9 +17,12 @@
+ TTS_MODEL = "gpt-4o-mini-tts-2025-12-15"
+ TTS_VOICE = os.environ.get("EDU_TTS_VOICE", "cedar")
+ TTS_INSTRUCTIONS = (
+-    "Calm, warm, unhurried explainer in the spirit of 3Blue1Brown. Curious and clear, "
+-    "gentle emphasis on key terms, natural pauses between ideas. Never salesy."
++    "Calm, warm, unhurried explainer in the spirit of 3Blue1Brown. Curious and clear, gentle emphasis on key "
++    "terms. Speak at a measured pace, about 150 words per minute. This is one sentence of a longer narration: "
++    "keep the same even tone and volume every time, and end it as a plain statement. Never salesy."
+ )
++# `say -r`: the default voice speaks 235 wpm unset; 110 measured about 160 spoken wpm on lesson narration
++TTS_SAY_RATE = int(os.environ.get("EDU_TTS_SAY_RATE", "110"))
+ 
+ RENDER_QUALITY = os.environ.get("EDU_RENDER_QUALITY", "h")  # manim -q flag: l | m | h
+ VIDEO_BG = "#000000"

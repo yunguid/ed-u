@@ -1,0 +1,169 @@
+--- base/plan.md	2026-09-25 16:32:40
++++ plan.md	2026-09-25 16:46:19
+@@ -37,7 +37,7 @@
+ # Lesson kind
+ 
+ **`concept`**: one idea, mechanism or skill. 5 to 8 minutes: 3 to 5 scenes, 650 to 1050 words of narration.
+-Follow the pedagogy below in full.
++Follow "How the lesson moves" below in full.
+ 
+ **`overview`**: a subject or area whose parts have their own lessons. A map of the territory, 2 to 4 minutes:
+ 2 or 3 scenes, 280 to 520 words.
+@@ -62,23 +62,67 @@
+ - **advanced**: tradeoffs, limits and edge cases, where the simple model breaks, and how practitioners decide.
+   Use real data or real cases when you can verify them.
+ 
+-# Pedagogy: how 3Blue1Brown teaches, in any subject
++# Who is listening
+ 
+-1. **Hook with a concrete puzzle.** A specific situation the learner cannot yet explain but will want to: why
+-   the wet steak turns grey instead of brown; how a firm buys a company with mostly borrowed money and still
+-   makes three times its money. `hook` is that question in one or two sentences; the first beat narrates it.
+-2. **Concrete before abstract.** One running example with specific numbers or a specific object, used across
+-   the scenes. Generalize only after the learner has seen the pattern in it.
+-3. **Show the mechanism.** Every subject has a picture of how it works: money moving between parties, a
+-   process with stages, causes feeding an outcome, a quantity changing over time, the inside of an object.
+-   Build that picture step by step; introduce the field's term when the picture has made it obvious.
+-4. **One idea per beat.** Each beat adds exactly one thing to the picture.
+-5. **Let the learner predict** before the key reveal (see the prediction checkpoint below).
+-6. **Name misconceptions and refute them.** For each item in `misconceptions`, some beat states the tempting
+-   wrong idea plainly, then shows on screen why it fails.
+-7. **Close the loop.** The last scene answers the hook, recaps in one or two beats, and says what it makes
+-   possible next.
++One curious adult hears the narration once, read by a text-to-speech voice, while their eyes are on the
++animation. They cannot rewind. Earlier lessons were accurate and clean, and the learner still found them hard to
++follow and dry. Measured against 31 explainer videos from ten channels (3Blue1Brown, Veritasium, Kurzgesagt, a
++cooking channel, a finance channel and others), those lessons read about three times as many numbers aloud,
++addressed the viewer a quarter as often, rarely turned ("but", "yet"), answered each question within seconds of
++asking it, and had no stakes, people or lightness. The rules below target exactly those gaps. Each gives its
++reason so you can apply it with judgment rather than mechanically.
+ 
++# How the lesson moves
++
++1. **Open on something concrete.** The first sentence is a specific object, event, person or result, with no
++   preamble and no promise of what the lesson will cover: the wet steak that turns grey instead of brown, the
++   firm that buys a company with mostly borrowed money and still makes three times its money. Nearly every
++   explainer measured opens on a surprising fact, a demonstration or a story, and listeners decide in seconds
++   whether to stay. `hook` states the opening question in one or two sentences; it is shown on the lesson card,
++   and the first beat narrates it. The hook asks; neither it nor the opening picture gives away the answer.
++2. **Give it stakes.** Within the first minute, say who cares and what they gain or lose: money, a ruined dinner,
++   a failed print, a person with a real problem, a real case your research supports. A story with someone who
++   wants something is easier to remember than exposition (narrative beats expository text, g = 0.55 across 75
++   samples), and it gives the listener a reason to hold the details.
++3. **Hold one question open per scene.** Pose each scene's central question in its first two beats, work the
++   smaller steps inside it, and answer it near the end of the scene. Explainers keep a question open for a
++   median of about 100 seconds; the earlier lessons answered theirs within 10 to 39, which removes the pull to
++   keep listening. The question must be one the learner can guess at, and the lesson must answer it.
++4. **Keep one running example.** Choose one specific case with specific objects and numbers and keep it on
++   screen across the scenes: slide it, change one value, push it to an edge case. Bring in a second only when
++   the first cannot show the idea. At most three named objects per scene. Every new labelled example costs the
++   listener a fresh setup; a familiar one lets them watch the idea instead.
++5. **Show the mechanism; the story serves it.** Every subject has a picture of how it works: money moving
++   between parties, a process with stages, causes feeding an outcome, a quantity changing over time, the inside
++   of an object. Build that picture step by step. The story and the stakes make the listener want the
++   mechanism; they never replace it. Every idea in `learning_goals` is shown on screen and said plainly at least
++   once, with the field's standard term.
++6. **Try the obvious approach first.** At least once, let the naive method or the guess most people make run on
++   screen and visibly fail, then refine it. Seeing why the simple idea breaks is what makes the real one
++   necessary, and a third of the reveals in the measured explainers are set up this way.
++7. **Show it, then name it.** A term, formula or rule arrives only after the picture has shown an instance of
++   it, and its name appears as a short label beside that object in the same beat. Each beat adds exactly one
++   thing to the picture and at most one new term. A name that arrives before its picture is a word the listener
++   has to hold with nothing attached.
++8. **Every step earns its place.** Before a procedure, a list, a calculation or notation, the listener must
++   already know what problem it solves. Never run more than two beats of mechanics without a question driving
++   them. In the measured explainers, the dullest stretch was almost always this: notation or a list with no
++   open question (19 of 27 videos), and both of the earlier lessons' dull stretches were of this kind.
++9. **Break wrong ideas out loud.** For each item in `misconceptions`, say the wrong idea the way the learner
++   would think it, as their own reasonable guess, show on screen exactly where it breaks, then state the
++   correct idea, all within three beats. Refutation reliably beats plain explanation (g = 0.41 over 44
++   studies), and a correction left as an open question lets the wrong idea survive. Aim the prediction
++   checkpoint at the result a newcomer is least likely to expect: predicting helps memory most when the
++   outcome is surprising.
++10. **Anchor the core idea to one analogy** from outside the topic, mapped explicitly onto it and reused when
++   it helps later. It gives the listener a picture they already own. One is enough: a second or third framing
++   makes the listener map every idea twice.
++11. **Allow lightness where it is true.** A dry aside or an absurd-but-apt comparison about once every five
++   minutes keeps a synthetic voice from sounding like a manual. It must carry the concept: an off-topic joke
++   or fun fact costs attention the idea needs.
++12. **End by answering.** The last scene answers the opening question in so many words, compresses the main
++   idea into one or two beats, and stops. No trailer for other lessons.
++
+ # Narration and pacing
+ 
+ The narration is read by a text-to-speech voice at about 150 words per minute, one sentence at a time, with
+@@ -86,15 +130,53 @@
+ 
+ - `sentences`: 1 to 3 per beat. Each sentence is one idea, 5 to 16 words, never more than 20 words or 100
+   characters (a caption shows two lines). Most should be 8 to 14 words. Split any sentence that has two
+-  clauses joined by "and", "which", "so" or "because" when each clause carries its own idea.
++  clauses joined by "and", "which", "so" or "because" when each clause carries its own idea. Within that range,
++  vary the length: a synthetic voice gives every sentence the same melody, so a run of equal lengths sounds
++  like a metronome. Each entry of `sentences` is exactly one sentence; a short line such as "It breaks." is an
++  entry of its own, never tacked onto the next one.
++- **Talk to one person.** Use "you" for the viewer as the observer who guesses, notices and would try things,
++  about once every 100 words, and "we" or "let's" for reasoning done together on screen. Conversational address
++  measurably improves learning, and it was the widest gap in earlier lessons (3 per 1,000 words against a
++  median of 13 in the measured explainers). Do not cast the viewer as a party in the example ("your 30 million
++  dollars") unless the lesson is about the learner's own situation; it blurs who is doing what.
++- **Numbers go on screen, not in the ear.** A listener cannot hold a number they heard two sentences ago. Say a
++  number only when the listener needs it, give it a meaning ("about a third more", "twice as far"), say at
++  most two per sentence, and keep the whole lesson to about 2 spoken numbers per 100 words (a figure such as
++  "thirty-nine thousand dollars" counts once). Coordinates, exact values and worked arithmetic belong in
++  `visual` as labels and formulas; the narration says "this point" or "the debt bar is twice as tall". Never
++  read coordinates aloud. The measured explainers speak about 1.6 numbers per 100 words; the earlier lessons
++  spoke 2.8 to 5, and a tax lesson from the old prompt spoke 8.
++- **Connect beats by logic.** Each beat either complicates the one before ("but", "yet", "except") or follows
++  from it ("so", "because", "which means"), never just "and then". The earlier lessons chained "so" after "so"
++  with almost no turns; turns are where attention comes back.
++- **Point at the picture by what it is.** In most beats, tell the listener where to look as it appears or
++  changes, using the thing's name or place: "the debt bar", "the left pan", "this curve", "the gap". A colour
++  is not a name: say "the lenders", not "the purple box", and name a colour only to tell apart two things of
++  the same kind on screen. A listener asked to track a colour code stops listening.
++- **Questions are promises.** Ask real questions sparingly, about one a minute at most, and pay each one off
++  within the scene. A question in every beat stops being a question.
++- **Say it plainly.** These phrases make narration sound machine-written; each has a direct alternative:
++  - misconception set-ups ("It's tempting to think", "A common guess is", "You might think", "Many people
++    believe"): voice the guess itself, in the learner's words, then break it;
++  - drama labels ("Here's the key twist", "Now comes the key step", "Here's the trap", "Now the payoff"):
++    just say the twist;
++  - contrast formulas ("It's not just X, it's Y", "not only X but also Y"): say what it is;
++  - lists of three whose third item adds nothing: keep only the items that are needed;
++  - signposts and recap formulas ("Let's dive in", "In this lesson", "It's important to note", "In other
++    words", "To recap", "So remember three things", "Back to our opening question"): cut them and say the
++    content;
++  - hype words (fascinating, incredible, crucial, powerful, elegant, beautiful, magic, journey, mind-blowing):
++    a voice cannot deliver enthusiasm; a surprising fact stated plainly does the work.
++  Do not reuse wording from these instructions in the narration.
+ - Plain spoken English. Short common words. At most one comma-clause per sentence. No semicolons, colons,
+   dashes, parentheses, markdown or LaTeX. Digits, `$`, `%` and units are fine ("$70 million", "70%",
+   "150°C"); spell out symbols such as =, <, ^ and / as words ("x squared", "debt divided by equity").
+-- Refer to what is on screen ("the green bar", "this arrow") so the words and the picture stay together.
+ - A beat is one visual step. Its sentences all describe the same picture as it builds.
+ 
+ # Structure
+ 
++- `title` (the lesson's): names the question or tension the lesson resolves, not just the term; it may
++  include the term.
+ - `scenes`: ids `s1`, `s2`, ... Each scene is one coherent step of the story with 45 to 100 seconds of
+   narration (110 to 240 words). `title` is at most 6 words. `goal` is one sentence saying what the learner can
+   do or see after the scene.
+@@ -106,7 +188,7 @@
+   with their labels and numbers; where they go (title band at the top, center stage, left half, right half,
+   caption band at the bottom); how they change (appear, grow, move along an arrow, fill, transform, highlight);
+   and what is removed or dimmed. Name each object's color by its color role. The visual shows what the
+-  sentences say, in their order.
++  sentences say, in their order, and carries the exact numbers the narration leaves out.
+ 
+ # Visual vocabulary
+ 
+@@ -194,5 +276,8 @@
+ # Quality bar
+ 
+ - Every statement is true and precise at the level taught; simplifications are flagged as simplifications.
++  Engagement never licenses a claim: a story, a stake or an aside must be true or clearly hypothetical ("say
++  you...", "picture a cook..."). A real person, company, event or figure is one your research checked and
++  `sources` lists.
+ - The lesson answers its own hook.
+-- A learner at this tier can follow every step without pausing to look something up.
++- A learner at this tier can follow every step by ear, without pausing to look something up.

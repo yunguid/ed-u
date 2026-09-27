@@ -1,0 +1,472 @@
+{
+ "next_id": 46,
+ "nodes": [
+  {
+   "id": "n1",
+   "title": "Cooking",
+   "summary": "The craft and science of preparing food with heat, technique and seasoning, from basic kitchen skills to baking and world cuisines.",
+   "parent": null,
+   "difficulty": 1,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n2",
+   "title": "Kitchen Fundamentals",
+   "summary": "The core habits, tools and safety practices every cook needs before tackling recipes.",
+   "parent": "n1",
+   "difficulty": 1,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n3",
+   "title": "Ingredients",
+   "summary": "The main categories of foods cooks work with and how to choose, store and prepare them.",
+   "parent": "n1",
+   "difficulty": 1,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n4",
+   "title": "Cooking Methods",
+   "summary": "The ways heat is applied to food and the results each method produces.",
+   "parent": "n1",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n5",
+   "title": "Flavor and Seasoning",
+   "summary": "Building and balancing flavor so dishes taste complete.",
+   "parent": "n1",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n6",
+   "title": "Stocks, Sauces and Soups",
+   "summary": "Liquid foundations of cooking, from stocks to classic and modern sauces and soups.",
+   "parent": "n1",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n7",
+   "title": "Baking and Pastry",
+   "summary": "Oven-based cooking of breads, cakes and pastries where precision and chemistry matter most.",
+   "parent": "n1",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n8",
+   "title": "Food Science",
+   "summary": "The chemistry and physics explaining why cooking techniques work.",
+   "parent": "n1",
+   "difficulty": 3,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n9",
+   "title": "World Cuisines",
+   "summary": "Signature ingredients, techniques and dishes of major culinary traditions.",
+   "parent": "n1",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n10",
+   "title": "Kitchen Equipment",
+   "summary": "Essential knives, pans, pots and tools, and how materials like cast iron and stainless steel behave.",
+   "parent": "n2",
+   "difficulty": 1,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n11",
+   "title": "Knife Skills",
+   "summary": "Holding, sharpening and using a chef's knife safely, plus standard cuts like dice, julienne and chiffonade.",
+   "parent": "n2",
+   "difficulty": 1,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n12",
+   "title": "Mise en Place",
+   "summary": "Organizing and prepping ingredients before cooking so a dish comes together smoothly.",
+   "parent": "n2",
+   "difficulty": 1,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n13",
+   "title": "Measuring and Reading Recipes",
+   "summary": "Volume versus weight measurement, conversions, and how to interpret and scale a recipe.",
+   "parent": "n2",
+   "difficulty": 1,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n14",
+   "title": "Food Safety and Hygiene",
+   "summary": "Preventing foodborne illness through handwashing, cross-contamination control, safe temperatures and storage.",
+   "parent": "n2",
+   "difficulty": 1,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n15",
+   "title": "Vegetables and Fruit",
+   "summary": "Selecting, storing and preparing produce, and how different vegetables respond to cooking.",
+   "parent": "n3",
+   "difficulty": 1,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n16",
+   "title": "Meat, Poultry and Seafood",
+   "summary": "Cuts, tenderness, doneness and handling of animal proteins and fish.",
+   "parent": "n3",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n17",
+   "title": "Eggs and Dairy",
+   "summary": "How eggs, milk, butter, cream and cheese behave and are used in cooking.",
+   "parent": "n3",
+   "difficulty": 1,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n18",
+   "title": "Grains, Legumes and Pasta",
+   "summary": "Cooking rice, whole grains, beans, lentils and pasta to the right texture.",
+   "parent": "n3",
+   "difficulty": 1,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n19",
+   "title": "Herbs and Spices",
+   "summary": "Fresh and dried herbs, whole and ground spices, and how to toast, bloom and store them.",
+   "parent": "n3",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n20",
+   "title": "Heat Transfer in Cooking",
+   "summary": "How conduction, convection and radiation move heat into food and why it matters for technique.",
+   "parent": "n4",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n21",
+   "title": "Dry-Heat Cooking",
+   "summary": "Saut\u00e9ing, searing, roasting, grilling and broiling for browning and crisp surfaces.",
+   "parent": "n4",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n22",
+   "title": "Moist-Heat Cooking",
+   "summary": "Boiling, simmering, poaching and steaming with water or steam as the cooking medium.",
+   "parent": "n4",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n23",
+   "title": "Braising and Stewing",
+   "summary": "Combination methods that sear then cook slowly in liquid to tenderize tough cuts.",
+   "parent": "n4",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n24",
+   "title": "Frying",
+   "summary": "Shallow and deep frying, oil choice, temperature control and batters and breadings.",
+   "parent": "n4",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n25",
+   "title": "Salt and Seasoning",
+   "summary": "Types of salt, when to salt, brining and seasoning to taste.",
+   "parent": "n5",
+   "difficulty": 1,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n26",
+   "title": "Balancing Acid, Fat and Sweetness",
+   "summary": "Using acidity, richness and sweetness to brighten, round out and balance a dish.",
+   "parent": "n5",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n27",
+   "title": "Umami and Aromatics",
+   "summary": "Savory depth from ingredients like soy, parmesan and mushrooms, and aromatic bases such as mirepoix and soffritto.",
+   "parent": "n5",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n28",
+   "title": "Marinades and Rubs",
+   "summary": "Flavoring foods ahead of cooking with wet marinades, dry rubs and cures.",
+   "parent": "n5",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n29",
+   "title": "Stocks and Broths",
+   "summary": "Making white, brown, fish and vegetable stocks and extracting flavor and gelatin.",
+   "parent": "n6",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n30",
+   "title": "The Mother Sauces",
+   "summary": "B\u00e9chamel, velout\u00e9, espagnole, tomato and hollandaise, and the sauces derived from them.",
+   "parent": "n6",
+   "difficulty": 3,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n31",
+   "title": "Pan Sauces and Reductions",
+   "summary": "Deglazing, reducing and mounting with butter to make quick sauces from cooking juices.",
+   "parent": "n6",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n32",
+   "title": "Soups",
+   "summary": "Clear, pureed and cream soups and chowders, and how to build them from stock.",
+   "parent": "n6",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n33",
+   "title": "Leavening Agents",
+   "summary": "How yeast, baking soda, baking powder and steam make doughs and batters rise.",
+   "parent": "n7",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n34",
+   "title": "Bread Baking",
+   "summary": "Mixing, kneading, proofing, shaping and baking yeast breads, including sourdough.",
+   "parent": "n7",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n35",
+   "title": "Cakes and Cookies",
+   "summary": "Mixing methods like creaming and whisking, and baking tender cakes and cookies.",
+   "parent": "n7",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n36",
+   "title": "Pastry Doughs",
+   "summary": "Shortcrust, puff, choux and laminated doughs and the techniques behind flakiness.",
+   "parent": "n7",
+   "difficulty": 3,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n37",
+   "title": "Maillard Reaction and Caramelization",
+   "summary": "The browning reactions of proteins and sugars that create roasted, savory flavors.",
+   "parent": "n8",
+   "difficulty": 3,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n38",
+   "title": "Protein Denaturation and Coagulation",
+   "summary": "How heat, acid and agitation change proteins in meat, eggs and dairy.",
+   "parent": "n8",
+   "difficulty": 3,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n39",
+   "title": "Starch Gelatinization and Gluten",
+   "summary": "How starches thicken with heat and how gluten networks form in doughs.",
+   "parent": "n8",
+   "difficulty": 3,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n40",
+   "title": "Emulsions",
+   "summary": "Suspending fat in water, as in mayonnaise and vinaigrette, and keeping emulsions stable.",
+   "parent": "n8",
+   "difficulty": 3,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n41",
+   "title": "French Cuisine",
+   "summary": "The classical techniques and regional dishes that underpin Western professional cooking.",
+   "parent": "n9",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n42",
+   "title": "Italian Cuisine",
+   "summary": "Regional Italian cooking built on pasta, olive oil, simple sauces and seasonal produce.",
+   "parent": "n9",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n43",
+   "title": "East Asian Cuisines",
+   "summary": "Chinese, Japanese and Korean cooking, including stir-frying, fermentation and dashi.",
+   "parent": "n9",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n44",
+   "title": "South Asian Cuisines",
+   "summary": "Indian and neighboring cuisines built on spice blends, tempering and slow-cooked curries.",
+   "parent": "n9",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n45",
+   "title": "Latin American Cuisines",
+   "summary": "Mexican and South American cooking with corn, chiles, beans and bright salsas.",
+   "parent": "n9",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  }
+ ],
+ "links": [
+  {
+   "src": "n21",
+   "dst": "n37",
+   "kind": "builds_on",
+   "why": "Browning in searing and roasting is the Maillard reaction."
+  },
+  {
+   "src": "n16",
+   "dst": "n38",
+   "kind": "related",
+   "why": "Explains why meat firms up and dries out as it cooks."
+  },
+  {
+   "src": "n30",
+   "dst": "n40",
+   "kind": "builds_on",
+   "why": "Hollandaise is an emulsion that can break."
+  },
+  {
+   "src": "n30",
+   "dst": "n39",
+   "kind": "builds_on",
+   "why": "Roux-thickened sauces rely on starch gelatinization."
+  },
+  {
+   "src": "n34",
+   "dst": "n39",
+   "kind": "builds_on",
+   "why": "Gluten development determines bread structure."
+  },
+  {
+   "src": "n23",
+   "dst": "n16",
+   "kind": "related",
+   "why": "Braising suits tough, collagen-rich cuts."
+  },
+  {
+   "src": "n19",
+   "dst": "n44",
+   "kind": "related",
+   "why": "Tempering and spice blends are central to South Asian cooking."
+  },
+  {
+   "src": "n30",
+   "dst": "n41",
+   "kind": "related",
+   "why": "The mother sauces were codified in French cuisine."
+  },
+  {
+   "src": "n14",
+   "dst": "n16",
+   "kind": "related",
+   "why": "Raw animal proteins carry the highest contamination risk."
+  },
+  {
+   "src": "n31",
+   "dst": "n21",
+   "kind": "builds_on",
+   "why": "Pan sauces use the browned bits left from searing."
+  }
+ ]
+}

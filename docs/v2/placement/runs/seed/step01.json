@@ -1,0 +1,366 @@
+{
+ "i": 1,
+ "request": "Private equity",
+ "summary": {
+  "action": "new_subject",
+  "topic": "Private equity",
+  "context": "",
+  "anchor": "(top level)",
+  "new_root": "Private Equity",
+  "n_created": 37,
+  "moves": [],
+  "links": [
+   "Private Equity > Portfolio Value Creation > Sources of Buyout Returns -builds_on-> Private Equity > Valuation and Deal Structuring > Leveraged Buyout Model  [The LBO model shows where each return driver comes from.]",
+   "Private Equity > Performance Measurement > MOIC, TVPI and DPI -related-> Private Equity > Private Equity Foundations > Management Fees and Carried Interest  [Fees and carry create the gap between gross and net returns.]",
+   "Private Equity > Performance Measurement > The J-Curve -builds_on-> Private Equity > Private Equity Foundations > GP and LP Fund Structure  [The J-curve follows the fund's capital-call and exit lifecycle.]",
+   "Private Equity > Exits > Dividend Recapitalization -builds_on-> Private Equity > Valuation and Deal Structuring > Acquisition Debt Financing  [Recaps rely on the same leveraged loan markets.]",
+   "Private Equity > Valuation and Deal Structuring > Valuing Private Companies -builds_on-> Private Equity > Deal Sourcing and Due Diligence > Financial Due Diligence  [Valuation multiples apply to diligence-adjusted EBITDA.]",
+   "Private Equity > Exits > Secondary Buyout -related-> Private Equity > Fundraising and Investors > Secondaries and Co-Investments  [Both are secondary markets, one for companies, one for fund stakes.]"
+  ],
+  "confidence": 0.97,
+  "related": [],
+  "alternatives": [
+   {
+    "action": "attach",
+    "anchor_id": "n1",
+    "why_not": "Private equity is finance, not a part of Cooking. The two share no membership."
+   }
+  ],
+  "rationale": "Private equity is a part of finance and investing. The library's only subject is Cooking, and private equity is neither part of Cooking nor a field that contains it. So it becomes a new top-level subject."
+ },
+ "info": {
+  "locate": {
+   "rounds": 1,
+   "prompt_chars": [
+    1417
+   ],
+   "latency_s": 5.0,
+   "expanded": []
+  },
+  "generate": {
+   "fixups": 0,
+   "prompt_chars": 2305,
+   "first_problems": [],
+   "warnings": [],
+   "latency_s": 33.4,
+   "subtree": {
+    "nodes": [
+     {
+      "key": "private-equity",
+      "parent": null,
+      "title": "Private Equity",
+      "summary": "Investing in companies that are not publicly traded, usually through pooled funds that buy, improve and later sell businesses.",
+      "difficulty": 1
+     },
+     {
+      "key": "pe-foundations",
+      "parent": "private-equity",
+      "title": "Private Equity Foundations",
+      "summary": "What private equity is, how its funds are organized and how the people running them are paid.",
+      "difficulty": 1
+     },
+     {
+      "key": "pe-what-is",
+      "parent": "pe-foundations",
+      "title": "Private vs Public Markets",
+      "summary": "How owning private companies differs from buying listed shares in liquidity, control and information.",
+      "difficulty": 1
+     },
+     {
+      "key": "pe-strategies",
+      "parent": "pe-foundations",
+      "title": "Private Equity Strategies",
+      "summary": "The main styles of private investing: leveraged buyouts, growth equity, venture capital, distressed and special situations.",
+      "difficulty": 1
+     },
+     {
+      "key": "gp-lp-structure",
+      "parent": "pe-foundations",
+      "title": "GP and LP Fund Structure",
+      "summary": "How a general partner manages a closed-end limited partnership funded by limited partners over a ten-year life.",
+      "difficulty": 2
+     },
+     {
+      "key": "fees-carry",
+      "parent": "pe-foundations",
+      "title": "Management Fees and Carried Interest",
+      "summary": "The classic 2-and-20 pay model, hurdle rates, catch-up provisions and European versus American waterfalls.",
+      "difficulty": 2
+     },
+     {
+      "key": "pe-fundraising",
+      "parent": "private-equity",
+      "title": "Fundraising and Investors",
+      "summary": "How private equity firms raise capital from institutions and what those investors expect in return.",
+      "difficulty": 2
+     },
+     {
+      "key": "lp-investors",
+      "parent": "pe-fundraising",
+      "title": "Limited Partner Investors",
+      "summary": "The pension funds, endowments, sovereign wealth funds and family offices that supply private equity capital, and why they do.",
+      "difficulty": 1
+     },
+     {
+      "key": "fundraising-process",
+      "parent": "pe-fundraising",
+      "title": "Fund Raising Process",
+      "summary": "Track records, placement agents, first and final closes, and capital commitments versus capital calls.",
+      "difficulty": 2
+     },
+     {
+      "key": "lpa-terms",
+      "parent": "pe-fundraising",
+      "title": "Limited Partnership Agreement",
+      "summary": "The key legal terms governing a fund, including investment period, key-person clauses and side letters.",
+      "difficulty": 3
+     },
+     {
+      "key": "secondaries-coinvest",
+      "parent": "pe-fundraising",
+      "title": "Secondaries and Co-Investments",
+      "summary": "How investors trade existing fund stakes, use continuation funds and invest directly alongside a fund.",
+      "difficulty": 3
+     },
+     {
+      "key": "pe-deal-process",
+      "parent": "private-equity",
+      "title": "Deal Sourcing and Due Diligence",
+      "summary": "How firms find target companies, test the investment case and decide whether to bid.",
+      "difficulty": 2
+     },
+     {
+      "key": "deal-sourcing",
+      "parent": "pe-deal-process",
+      "title": "Deal Sourcing",
+      "summary": "Finding targets through investment banks, auctions, proprietary networks and thematic research.",
+      "difficulty": 1
+     },
+     {
+      "key": "investment-thesis",
+      "parent": "pe-deal-process",
+      "title": "Investment Thesis and Screening",
+      "summary": "What makes a good buyout candidate and how an investment thesis is built and presented to an investment committee.",
+      "difficulty": 2
+     },
+     {
+      "key": "financial-dd",
+      "parent": "pe-deal-process",
+      "title": "Financial Due Diligence",
+      "summary": "Quality-of-earnings analysis, normalized EBITDA, working capital and net debt adjustments.",
+      "difficulty": 3
+     },
+     {
+      "key": "commercial-dd",
+      "parent": "pe-deal-process",
+      "title": "Commercial and Operational Due Diligence",
+      "summary": "Assessing the target's market, competitive position, customers and operations to test the growth plan.",
+      "difficulty": 3
+     },
+     {
+      "key": "pe-valuation-structuring",
+      "parent": "private-equity",
+      "title": "Valuation and Deal Structuring",
+      "summary": "How firms price a company, finance the purchase and set the terms of the deal.",
+      "difficulty": 3
+     },
+     {
+      "key": "pe-valuation",
+      "parent": "pe-valuation-structuring",
+      "title": "Valuing Private Companies",
+      "summary": "Using EBITDA multiples, comparable transactions and discounted cash flow to value a target without a share price.",
+      "difficulty": 2
+     },
+     {
+      "key": "lbo-model",
+      "parent": "pe-valuation-structuring",
+      "title": "Leveraged Buyout Model",
+      "summary": "Building the LBO model that links purchase price, debt paydown and exit multiple to projected returns.",
+      "difficulty": 3
+     },
+     {
+      "key": "acquisition-financing",
+      "parent": "pe-valuation-structuring",
+      "title": "Acquisition Debt Financing",
+      "summary": "Senior loans, high-yield bonds, mezzanine and private credit, plus covenants and leverage levels.",
+      "difficulty": 3
+     },
+     {
+      "key": "purchase-agreement",
+      "parent": "pe-valuation-structuring",
+      "title": "Purchase Agreements and Deal Terms",
+      "summary": "Locked-box versus completion accounts, warranties, earn-outs and other terms in the sale agreement.",
+      "difficulty": 4
+     },
+     {
+      "key": "pe-value-creation",
+      "parent": "private-equity",
+      "title": "Portfolio Value Creation",
+      "summary": "What private equity owners do during the holding period to grow a company's value.",
+      "difficulty": 2
+     },
+     {
+      "key": "returns-drivers",
+      "parent": "pe-value-creation",
+      "title": "Sources of Buyout Returns",
+      "summary": "Breaking returns into earnings growth, multiple expansion and debt paydown.",
+      "difficulty": 2
+     },
+     {
+      "key": "operational-improvement",
+      "parent": "pe-value-creation",
+      "title": "Operational Improvement",
+      "summary": "The 100-day plan, cost programs, pricing, and operating partners who help management deliver.",
+      "difficulty": 2
+     },
+     {
+      "key": "buy-and-build",
+      "parent": "pe-value-creation",
+      "title": "Buy-and-Build Strategy",
+      "summary": "Growing a platform company through add-on acquisitions and integrating them.",
+      "difficulty": 3
+     },
+     {
+      "key": "governance-incentives",
+      "parent": "pe-value-creation",
+      "title": "Governance and Management Incentives",
+      "summary": "Active boards, management equity plans and sweet equity that align executives with owners.",
+      "difficulty": 3
+     },
+     {
+      "key": "pe-esg",
+      "parent": "pe-value-creation",
+      "title": "ESG in Private Equity",
+      "summary": "How environmental, social and governance factors shape diligence, ownership and reporting.",
+      "difficulty": 2
+     },
+     {
+      "key": "pe-exits",
+      "parent": "private-equity",
+      "title": "Exits",
+      "summary": "The ways private equity firms sell or partly realize their investments to return cash to investors.",
+      "difficulty": 2
+     },
+     {
+      "key": "trade-sale",
+      "parent": "pe-exits",
+      "title": "Trade Sale to a Strategic Buyer",
+      "summary": "Selling the company to a corporation in the same or an adjacent industry.",
+      "difficulty": 2
+     },
+     {
+      "key": "secondary-buyout",
+      "parent": "pe-exits",
+      "title": "Secondary Buyout",
+      "summary": "Selling a portfolio company to another private equity firm, and the debate over its merits.",
+      "difficulty": 2
+     },
+     {
+      "key": "pe-ipo-exit",
+      "parent": "pe-exits",
+      "title": "IPO Exit",
+      "summary": "Listing a portfolio company on a stock exchange and selling down the stake over time.",
+      "difficulty": 3
+     },
+     {
+      "key": "dividend-recap",
+      "parent": "pe-exits",
+      "title": "Dividend Recapitalization",
+      "summary": "Borrowing against a portfolio company to pay a dividend and return cash before a full exit.",
+      "difficulty": 3
+     },
+     {
+      "key": "pe-performance",
+      "parent": "private-equity",
+      "title": "Performance Measurement",
+      "summary": "How private equity returns are measured, reported and compared with public markets.",
+      "difficulty": 3
+     },
+     {
+      "key": "irr",
+      "parent": "pe-performance",
+      "title": "Internal Rate of Return",
+      "summary": "The time-weighted return measure used for funds and deals, and its pitfalls such as subscription lines.",
+      "difficulty": 2
+     },
+     {
+      "key": "multiples-tvpi",
+      "parent": "pe-performance",
+      "title": "MOIC, TVPI and DPI",
+      "summary": "Multiple-based measures of money returned, total value and cash actually distributed.",
+      "difficulty": 2
+     },
+     {
+      "key": "j-curve",
+      "parent": "pe-performance",
+      "title": "The J-Curve",
+      "summary": "Why fund returns dip early from fees and costs before rising as investments mature and exit.",
+      "difficulty": 2
+     },
+     {
+      "key": "pme-benchmarking",
+      "parent": "pe-performance",
+      "title": "Public Market Equivalent",
+      "summary": "Benchmarking private equity against public indices with PME methods and quartile rankings.",
+      "difficulty": 4
+     }
+    ],
+    "links": [
+     {
+      "src": "returns-drivers",
+      "dst": "lbo-model",
+      "kind": "builds_on",
+      "why": "The LBO model shows where each return driver comes from."
+     },
+     {
+      "src": "multiples-tvpi",
+      "dst": "fees-carry",
+      "kind": "related",
+      "why": "Fees and carry create the gap between gross and net returns."
+     },
+     {
+      "src": "j-curve",
+      "dst": "gp-lp-structure",
+      "kind": "builds_on",
+      "why": "The J-curve follows the fund's capital-call and exit lifecycle."
+     },
+     {
+      "src": "dividend-recap",
+      "dst": "acquisition-financing",
+      "kind": "builds_on",
+      "why": "Recaps rely on the same leveraged loan markets."
+     },
+     {
+      "src": "pe-valuation",
+      "dst": "financial-dd",
+      "kind": "builds_on",
+      "why": "Valuation multiples apply to diligence-adjusted EBITDA."
+     },
+     {
+      "src": "secondary-buyout",
+      "dst": "secondaries-coinvest",
+      "kind": "related",
+      "why": "Both are secondary markets, one for companies, one for fund stakes."
+     }
+    ]
+   }
+  }
+ },
+ "wall_s": 38.4,
+ "calls": [
+  {
+   "label": "locate_full",
+   "duration_s": 5.04,
+   "output_tokens": 391,
+   "prompt_tokens": 3958
+  },
+  {
+   "label": "generate",
+   "duration_s": 33.38,
+   "output_tokens": 3852,
+   "prompt_tokens": 3892
+  }
+ ],
+ "library_nodes_before": 45,
+ "library_nodes_after": 82
+}

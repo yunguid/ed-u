@@ -1,0 +1,312 @@
+{
+ "i": 9,
+ "request": "Materials science of PLA vs PETG",
+ "summary": {
+  "action": "attach",
+  "topic": "PLA vs PETG Materials Science",
+  "context": "Learning 3D printing on a Bambu Lab X1 Carbon",
+  "anchor": "3D Printing > Filament Materials",
+  "new_root": "3D Printing > Filament Materials > PLA vs PETG Materials Science",
+  "n_created": 22,
+  "moves": [],
+  "links": [
+   "3D Printing > Filament Materials > PLA vs PETG Materials Science -builds_on-> 3D Printing > Filament Materials > PLA Filament  [Practical PLA basics before comparing its science]",
+   "3D Printing > Filament Materials > PLA vs PETG Materials Science -builds_on-> 3D Printing > Filament Materials > PETG Filament  [Practical PETG basics before comparing its science]",
+   "3D Printing > Filament Materials > PLA vs PETG Materials Science > Environmental Resistance of PLA and PETG > Moisture Absorption and Hydrolysis -related-> 3D Printing > Filament Materials > Filament Storage and Drying  [How to dry and store filament against moisture]",
+   "3D Printing > Filament Materials > PLA vs PETG Materials Science > Thermal Behavior During Printing > Cooling, Shrinkage and Warping -related-> 3D Printing > Post-Processing > Annealing Printed Parts  [Annealing deliberately crystallizes PLA after printing]",
+   "3D Printing > Filament Materials > PLA vs PETG Materials Science > Mechanical Properties of PLA and PETG > Creep and Heat Deflection -related-> 3D Printing > Post-Processing > Annealing Printed Parts  [Annealing raises PLA heat resistance]",
+   "3D Printing > Filament Materials > PLA vs PETG Materials Science > Thermal Behavior During Printing > Melt Viscosity and Flow -related-> 3D Printing > Bambu Lab Printers > X1C Calibration and Troubleshooting > X1C Filament Calibration > Temperature, Volumetric Speed and Retraction Tests  [Tests that measure temperature and volumetric speed limits]",
+   "3D Printing > Filament Materials > PLA vs PETG Materials Science > Mechanical Properties of PLA and PETG > Anisotropy in FDM Parts -related-> 3D Printing > 3D Models and Design > Design for Additive Manufacturing  [Designing orientation around weak Z-axis bonding]",
+   "3D Printing > Filament Materials > PLA vs PETG Materials Science > Mechanical Properties of PLA and PETG > Stiffness, Strength and Ductility -related-> 3D Printing > 3D Models and Design > Tolerances and Fit  [Ductility decides how snap fits and press fits behave]",
+   "3D Printing > Filament Materials > PLA vs PETG Materials Science > Choosing Between PLA and PETG > PLA and PETG Settings on the X1C -related-> 3D Printing > Bambu Lab Printers > X1C Calibration and Troubleshooting > X1C Filament Calibration > Saving Custom Filament Profiles  [Save tuned PLA and PETG profiles on the X1C]",
+   "3D Printing > Filament Materials > PLA vs PETG Materials Science > Choosing Between PLA and PETG > PLA and PETG Settings on the X1C -related-> 3D Printing > Slicing > Build Plates and Bed Adhesion  [PETG can bond too strongly to smooth PEI]",
+   "3D Printing > Filament Materials > PLA vs PETG Materials Science > Thermal Behavior During Printing > Interlayer Bonding and Chain Diffusion -related-> 3D Printing > Troubleshooting and Maintenance > Common Print Defects  [Layer splitting and delamination defects explained]"
+  ],
+  "confidence": 0.72,
+  "related": [
+   "3D Printing > Post-Processing > Annealing Printed Parts",
+   "3D Printing > Filament Materials > Filament Storage and Drying",
+   "3D Printing > Bambu Lab Printers > X1C Calibration and Troubleshooting > X1C Filament Calibration > Temperature, Volumetric Speed and Retraction Tests",
+   "3D Printing > 3D Models and Design > Design for Additive Manufacturing",
+   "3D Printing > 3D Models and Design > Tolerances and Fit"
+  ],
+  "alternatives": [
+   {
+    "action": "deepen",
+    "anchor_id": "n100",
+    "why_not": "The request compares two materials, so putting it under PLA alone would leave out PETG."
+   },
+   {
+    "action": "deepen",
+    "anchor_id": "n86",
+    "why_not": "Filament Materials covers all filaments broadly. This request is a specific comparison, so it fits better as its own new branch."
+   },
+   {
+    "action": "deepen",
+    "anchor_id": "n101",
+    "why_not": "Putting it under PETG alone would leave out PLA."
+   }
+  ],
+  "rationale": "A book on the polymer science behind PLA and PETG (glass transition, crystallinity, moisture uptake, strength and toughness) would sit on the Filament Materials shelf, next to the individual PLA and PETG entries. It is a comparison and a science angle that spans both of those children, so it belongs as a new branch under Filament Materials rather than under either filament alone."
+ },
+ "info": {
+  "locate": {
+   "rounds": 1,
+   "prompt_chars": [
+    14819
+   ],
+   "latency_s": 10.8,
+   "expanded": []
+  },
+  "generate": {
+   "fixups": 0,
+   "prompt_chars": 24011,
+   "first_problems": [],
+   "warnings": [],
+   "latency_s": 30.1,
+   "subtree": {
+    "nodes": [
+     {
+      "key": "pla-vs-petg-materials-science",
+      "parent": "n86",
+      "title": "PLA vs PETG Materials Science",
+      "summary": "How the chemistry and structure of PLA and PETG explain their differences in printing behavior, strength, heat resistance and durability.",
+      "difficulty": 2
+     },
+     {
+      "key": "pla-petg-polymer-chemistry",
+      "parent": "pla-vs-petg-materials-science",
+      "title": "Polymer Chemistry of PLA and PETG",
+      "summary": "The molecular makeup of the two polyesters and how it sets their basic thermal character.",
+      "difficulty": 2
+     },
+     {
+      "key": "polyester-chain-structure",
+      "parent": "pla-petg-polymer-chemistry",
+      "title": "Polyester Chain Structure",
+      "summary": "How PLA is built from lactic acid and PETG from PET with added glycol, and what the chain differences mean.",
+      "difficulty": 2
+     },
+     {
+      "key": "amorphous-vs-semicrystalline",
+      "parent": "pla-petg-polymer-chemistry",
+      "title": "Amorphous vs Semicrystalline Polymers",
+      "summary": "Why PLA can partly crystallize while glycol modification keeps PETG amorphous and clear.",
+      "difficulty": 2
+     },
+     {
+      "key": "glass-transition-melting",
+      "parent": "pla-petg-polymer-chemistry",
+      "title": "Glass Transition and Melting Behavior",
+      "summary": "What the glass transition (about 60 \u00b0C for PLA, about 80 \u00b0C for PETG) and melting mean for printing and use.",
+      "difficulty": 2
+     },
+     {
+      "key": "pla-petg-thermal-printing",
+      "parent": "pla-vs-petg-materials-science",
+      "title": "Thermal Behavior During Printing",
+      "summary": "How each polymer melts, flows, cools and bonds as it passes through the hotend and onto the part.",
+      "difficulty": 2
+     },
+     {
+      "key": "melt-viscosity-flow",
+      "parent": "pla-petg-thermal-printing",
+      "title": "Melt Viscosity and Flow",
+      "summary": "Why PETG melts stickier and stringier than PLA and how viscosity limits volumetric speed.",
+      "difficulty": 3
+     },
+     {
+      "key": "cooling-shrinkage-warping",
+      "parent": "pla-petg-thermal-printing",
+      "title": "Cooling, Shrinkage and Warping",
+      "summary": "How cooling rate, part-cooling fans and shrinkage affect overhangs, bridging and warping in PLA and PETG.",
+      "difficulty": 2
+     },
+     {
+      "key": "interlayer-bonding",
+      "parent": "pla-petg-thermal-printing",
+      "title": "Interlayer Bonding and Chain Diffusion",
+      "summary": "How polymer chains diffuse across layer boundaries and why PETG typically bonds layers more strongly.",
+      "difficulty": 3
+     },
+     {
+      "key": "pla-petg-mechanical",
+      "parent": "pla-vs-petg-materials-science",
+      "title": "Mechanical Properties of PLA and PETG",
+      "summary": "How the two materials compare under load, impact and sustained stress in printed parts.",
+      "difficulty": 2
+     },
+     {
+      "key": "stiffness-strength-ductility",
+      "parent": "pla-petg-mechanical",
+      "title": "Stiffness, Strength and Ductility",
+      "summary": "Tensile strength, modulus and elongation: why PLA is stiffer and PETG bends before breaking.",
+      "difficulty": 2
+     },
+     {
+      "key": "impact-toughness",
+      "parent": "pla-petg-mechanical",
+      "title": "Impact Toughness and Brittleness",
+      "summary": "Why PLA shatters under shock while PETG absorbs energy, and what that means for functional parts.",
+      "difficulty": 2
+     },
+     {
+      "key": "creep-heat-deflection",
+      "parent": "pla-petg-mechanical",
+      "title": "Creep and Heat Deflection",
+      "summary": "How parts slowly deform under load and warmth, such as PLA softening in a hot car.",
+      "difficulty": 3
+     },
+     {
+      "key": "fdm-anisotropy",
+      "parent": "pla-petg-mechanical",
+      "title": "Anisotropy in FDM Parts",
+      "summary": "Why printed parts are weaker along the Z axis and how print orientation changes strength for each material.",
+      "difficulty": 3
+     },
+     {
+      "key": "pla-petg-environment",
+      "parent": "pla-vs-petg-materials-science",
+      "title": "Environmental Resistance of PLA and PETG",
+      "summary": "How moisture, sunlight, chemicals and time affect each material in storage and in service.",
+      "difficulty": 2
+     },
+     {
+      "key": "moisture-hydrolysis",
+      "parent": "pla-petg-environment",
+      "title": "Moisture Absorption and Hydrolysis",
+      "summary": "How both polyesters absorb water, why wet PETG strings and bubbles, and how hydrolysis degrades chains.",
+      "difficulty": 3
+     },
+     {
+      "key": "uv-outdoor-durability",
+      "parent": "pla-petg-environment",
+      "title": "UV and Outdoor Durability",
+      "summary": "How sunlight and outdoor heat age PLA and PETG and which holds up better outside.",
+      "difficulty": 2
+     },
+     {
+      "key": "chemical-resistance",
+      "parent": "pla-petg-environment",
+      "title": "Chemical Resistance",
+      "summary": "How PLA and PETG react to water, oils, alcohols, solvents and cleaning products.",
+      "difficulty": 2
+     },
+     {
+      "key": "biodegradability-food-contact",
+      "parent": "pla-petg-environment",
+      "title": "Biodegradability and Food Contact",
+      "summary": "What 'biodegradable' PLA really means, and the limits of food-safe claims for printed PLA and PETG.",
+      "difficulty": 2
+     },
+     {
+      "key": "choosing-pla-or-petg",
+      "parent": "pla-vs-petg-materials-science",
+      "title": "Choosing Between PLA and PETG",
+      "summary": "Turning the material science into practical choices for your prints and printer settings.",
+      "difficulty": 2
+     },
+     {
+      "key": "application-material-selection",
+      "parent": "choosing-pla-or-petg",
+      "title": "Application-Based Material Selection",
+      "summary": "Matching part requirements such as stiffness, heat, outdoor use or snap fits to PLA or PETG.",
+      "difficulty": 2
+     },
+     {
+      "key": "x1c-pla-petg-settings",
+      "parent": "choosing-pla-or-petg",
+      "title": "PLA and PETG Settings on the X1C",
+      "summary": "How Bambu Studio's X1C profiles differ for PLA and PETG in temperature, cooling, speed and build plate choice.",
+      "difficulty": 2
+     }
+    ],
+    "links": [
+     {
+      "src": "pla-vs-petg-materials-science",
+      "dst": "n100",
+      "kind": "builds_on",
+      "why": "Practical PLA basics before comparing its science"
+     },
+     {
+      "src": "pla-vs-petg-materials-science",
+      "dst": "n101",
+      "kind": "builds_on",
+      "why": "Practical PETG basics before comparing its science"
+     },
+     {
+      "src": "moisture-hydrolysis",
+      "dst": "n105",
+      "kind": "related",
+      "why": "How to dry and store filament against moisture"
+     },
+     {
+      "src": "cooling-shrinkage-warping",
+      "dst": "n124",
+      "kind": "related",
+      "why": "Annealing deliberately crystallizes PLA after printing"
+     },
+     {
+      "src": "creep-heat-deflection",
+      "dst": "n124",
+      "kind": "related",
+      "why": "Annealing raises PLA heat resistance"
+     },
+     {
+      "src": "melt-viscosity-flow",
+      "dst": "n270",
+      "kind": "related",
+      "why": "Tests that measure temperature and volumetric speed limits"
+     },
+     {
+      "src": "fdm-anisotropy",
+      "dst": "n115",
+      "kind": "related",
+      "why": "Designing orientation around weak Z-axis bonding"
+     },
+     {
+      "src": "stiffness-strength-ductility",
+      "dst": "n116",
+      "kind": "related",
+      "why": "Ductility decides how snap fits and press fits behave"
+     },
+     {
+      "src": "x1c-pla-petg-settings",
+      "dst": "n271",
+      "kind": "related",
+      "why": "Save tuned PLA and PETG profiles on the X1C"
+     },
+     {
+      "src": "x1c-pla-petg-settings",
+      "dst": "n110",
+      "kind": "related",
+      "why": "PETG can bond too strongly to smooth PEI"
+     },
+     {
+      "src": "interlayer-bonding",
+      "dst": "n117",
+      "kind": "related",
+      "why": "Layer splitting and delamination defects explained"
+     }
+    ]
+   }
+  }
+ },
+ "wall_s": 40.9,
+ "calls": [
+  {
+   "label": "locate_full",
+   "duration_s": 10.82,
+   "output_tokens": 893,
+   "prompt_tokens": 9824
+  },
+  {
+   "label": "generate",
+   "duration_s": 29.94,
+   "output_tokens": 3459,
+   "prompt_tokens": 13849
+  }
+ ],
+ "library_nodes_before": 390,
+ "library_nodes_after": 412
+}

@@ -1,0 +1,342 @@
+/* Composer: the top-bar topic box, its menu (examples, Recent additions), the placement card, the empty state. */
+
+.composer {
+  position: relative;
+  min-width: 0;
+}
+
+.composer__menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* long nowrap titles must not widen the menu */
+  gap: 16px;
+  max-height: min(60vh, 520px);
+  overflow: auto;
+  padding: 14px 16px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-slab);
+}
+
+.composer__menu .topic-form__try {
+  margin: 0;
+}
+
+.composer__menu .form-error {
+  margin: 0;
+}
+
+.recent__title {
+  margin-bottom: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--text-3);
+}
+
+.recent__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.recent__item {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 7px 8px;
+  margin-left: -8px;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  text-align: left;
+  font-size: 13px;
+  transition: background-color 0.12s var(--ease-out);
+}
+
+.recent__item:hover:not(:disabled) {
+  background: var(--inset);
+}
+
+.recent__item:disabled {
+  cursor: default;
+}
+
+.recent__text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recent__status {
+  flex: none;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--text-3);
+}
+
+.recent__status--failed {
+  color: var(--red);
+}
+
+.recent__status--awaiting_choice,
+.recent__status--locating,
+.recent__status--generating {
+  color: var(--yellow);
+}
+
+/* The placement card floats over the galaxy's top-left, clear of the node panel on the right. */
+.pcard {
+  position: fixed;
+  top: 72px;
+  left: 16px;
+  z-index: 30;
+  display: grid;
+  gap: 12px;
+  width: min(390px, calc(100vw - 32px));
+  max-height: calc(100vh - 88px);
+  overflow: auto;
+  padding: 14px 16px 16px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-float);
+  font-size: 13px;
+}
+
+.pcard--failed {
+  border-color: color-mix(in srgb, var(--red) 55%, transparent);
+}
+
+.pcard__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--text-3);
+}
+
+.pcard--awaiting_choice .pcard__status {
+  color: var(--yellow);
+}
+
+.pcard--applied .pcard__status,
+.pcard--linked .pcard__status {
+  color: var(--green);
+}
+
+.pcard--failed .pcard__status {
+  color: var(--red);
+}
+
+.pcard__time {
+  letter-spacing: 0.04em;
+}
+
+.pcard__close {
+  margin-left: auto;
+}
+
+.pcard__title {
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.pcard__place {
+  line-height: 1.5;
+}
+
+.pcard__action {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--text-3);
+}
+
+.pcard__path {
+  color: var(--brass);
+}
+
+.pcard__why {
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.pcard__why:not(.is-open) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.pcard__notes,
+.pcard__muted {
+  color: var(--text-3);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.pcard__umbrella {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--inset);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.pcard__umbrella legend {
+  padding: 0 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--text-3);
+}
+
+.pcard__check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pcard__check input {
+  accent-color: var(--accent);
+}
+
+.pcard__check .pcard__muted {
+  margin-left: auto;
+}
+
+.pcard__context {
+  display: grid;
+  gap: 6px;
+}
+
+.pcard__context label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--text-3);
+}
+
+.pcard__context-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pcard__context input {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 0 10px;
+  background: var(--inset);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 13px;
+  transition: border-color 0.12s var(--ease-out);
+}
+
+.pcard__context input::placeholder {
+  color: var(--text-3);
+}
+
+.pcard__context input:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+.pcard__context input:disabled {
+  color: var(--text-2);
+  background: none;
+}
+
+.pcard__msg {
+  color: var(--green);
+}
+
+.pcard__msg.is-error {
+  color: var(--red);
+}
+/* for screen readers only: the card's status and message as they change */
+.pcard__live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Other places: numbered option rows */
+.pcard__others {
+  display: grid;
+  gap: 6px;
+}
+
+.pcard__others li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 8px 8px 10px;
+  background: var(--inset);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.pcard__key {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+  font-size: 11px;
+  color: var(--text-2);
+}
+
+.pcard__other .pcard__muted {
+  margin-top: 2px;
+}
+
+.pcard__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pcard__actions .btn--text-danger {
+  margin-left: auto;
+}
+
+.empty--overlay {
+  position: fixed;
+  inset: 56px 0 0;
+  z-index: 10;
+  height: auto;
+}

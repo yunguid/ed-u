@@ -1,0 +1,16 @@
+{
+ "issues": [
+  {
+   "beat_id": "s3b5",
+   "severity": "nice_to_have",
+   "problem": "The blue radius segment used to draw the circle is still visible at the end of the beat, running from A down-left to the arc end, and it passes through the 'A' label.",
+   "fix": "Fade out the moving radius segment once the circle is complete, or move the A label to the upper-left of the dot so the segment does not cross it."
+  },
+  {
+   "beat_id": "s3b6",
+   "severity": "nice_to_have",
+   "problem": "Both circles have large missing wedges inside the frame, not just a small clip at the edge. The blue circle is open at the bottom between about x=-4.1 and x=0, and the gold circle is open at the top between about x=0 and x=4.1. This makes them look like partial arcs rather than full compass circles. The same gaps remain in s3b7.",
+   "fix": "Draw each Circle(radius=sqrt(10)) in full and let the frame edge clip it, or trim only the part that actually leaves the frame (|y| > 4)."
+  }
+ ]
+}

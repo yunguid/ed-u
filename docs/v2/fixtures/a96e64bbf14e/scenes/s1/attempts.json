@@ -1,0 +1,30 @@
+[
+ {
+  "attempt": 1,
+  "stage": "codegen",
+  "error_category": null,
+  "error_tail": "",
+  "issues": []
+ },
+ {
+  "attempt": 1,
+  "stage": "render",
+  "error_category": null,
+  "error_tail": "",
+  "issues": []
+ },
+ {
+  "attempt": 1,
+  "stage": "frame_qa",
+  "error_category": null,
+  "error_tail": "",
+  "issues": [
+   {
+    "beat_id": "s1b9",
+    "severity": "nice_to_have",
+    "problem": "The teal arrow tips sit partway along the teal line, not at its ends. At the top, the tip is near (-1.6, 3.3) but the line keeps going to about (-1.95, 3.9). The bottom tip is also short of the line's lower end. An arrowhead with more line past it doesn't clearly say 'this continues forever'. It looks more like a direction marker.",
+    "fix": "Put the arrow tips at the real endpoints of the teal line, or replace the line with a DoubleArrow or Line.add_tip() so the tips sit at the ends. You could also extend the line so its tips land just inside the frame edges."
+   }
+  ]
+ }
+]

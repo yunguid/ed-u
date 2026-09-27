@@ -1,0 +1,50 @@
+{
+ "verdicts": [
+  {
+   "id": "bridge_components",
+   "verdict": "met",
+   "source": "text",
+   "evidence_quote": "the multiple stays at 10x, so the multiple contributes nothing",
+   "rationale": "The answer names all three parts, with multiple change as zero, EBITDA growth as 201.3 and paydown as 123.1, and they take the 200 of entry equity to the 524.3 of exit equity."
+  },
+  {
+   "id": "leverage_amplification",
+   "verdict": "met",
+   "source": "text",
+   "evidence_quote": "the sponsor only put in 200 of equity (40% of EV), and every dollar of EV growth accrues to equity because the lenders' claim is fixed",
+   "rationale": "It explains that equity is a small 40% slice that gets all the EV growth, and that paydown 'moves straight to equity' as the debt claim shrinks."
+  },
+  {
+   "id": "irr_compounding",
+   "verdict": "met",
+   "source": "text",
+   "evidence_quote": "because IRR is a compound rate: 1.213^5 = 2.62, and compounding needs a lower annual rate than a simple average to reach the same multiple",
+   "rationale": "It says IRR is the compound annual rate and explains why it is below (MOIC−1)/5."
+  },
+  {
+   "id": "mc_ev_moic",
+   "verdict": "not_met",
+   "source": "",
+   "evidence_quote": "",
+   "rationale": "MOIC is calculated on equity (524.3 over 200), not on EV."
+  },
+  {
+   "id": "mc_debt_not_subtracted",
+   "verdict": "not_met",
+   "source": "",
+   "evidence_quote": "",
+   "rationale": "Exit equity subtracts the remaining debt of 176.9 after paydown, as shown in the text and in cell B15."
+  },
+  {
+   "id": "mc_simple_irr",
+   "verdict": "not_met",
+   "source": "",
+   "evidence_quote": "",
+   "rationale": "The simple average of 32% appears only as a contrast, and the answer explicitly rejects it as the IRR."
+  }
+ ],
+ "submission_notes": [],
+ "addressed_to_grader": false,
+ "feedback": "This is strong work. All five numbers are correct, and your spreadsheet builds the debt schedule year by year the right way. Your answer covers the full bridge: 200 of equity, plus 201.3 from EBITDA growth, plus 0 from the multiple, plus 123.1 from paydown, gives 524.3. It also explains why a 40% equity slice turns modest EV growth into a 2.62x return. It correctly explains that IRR is a compound rate and so sits below the 32% simple average. One small way to sharpen it: set EV growth (701/500 ≈ 1.4x) directly beside the 2.62x equity multiple, so the reader can see the size of the amplification.",
+ "next_step": "Move on to the next assignment. You could also try the model with an exit multiple of 9x to see how the same leverage makes a loss bigger."
+}

@@ -1,0 +1,280 @@
+{
+ "i": 1,
+ "request": "LBO modeling in depth",
+ "summary": {
+  "action": "deepen",
+  "topic": "LBO modeling",
+  "context": "",
+  "anchor": "Private Equity > Valuation and Deal Structuring > Leveraged Buyout Model",
+  "new_root": "Private Equity > Valuation and Deal Structuring > Leveraged Buyout Model > LBO Transaction Assumptions",
+  "n_created": 19,
+  "moves": [],
+  "links": [
+   "Private Equity > Valuation and Deal Structuring > Leveraged Buyout Model > LBO Transaction Assumptions > Sources and Uses of Funds -builds_on-> Private Equity > Valuation and Deal Structuring > Acquisition Debt Financing  [Debt tranches in the sources come from acquisition financing.]",
+   "Private Equity > Valuation and Deal Structuring > Leveraged Buyout Model > Debt Schedule -builds_on-> Private Equity > Valuation and Deal Structuring > Acquisition Debt Financing  [Tranche terms, pricing and seniority drive the schedule.]",
+   "Private Equity > Valuation and Deal Structuring > Leveraged Buyout Model > LBO Transaction Assumptions > Entry Multiple and Purchase Price -builds_on-> Private Equity > Valuation and Deal Structuring > Valuing Private Companies  [Entry multiples rest on private company valuation methods.]",
+   "Private Equity > Valuation and Deal Structuring > Leveraged Buyout Model > LBO Exit and Returns Analysis > IRR and MOIC in an LBO Model -builds_on-> Private Equity > Performance Measurement > Internal Rate of Return  [Explains the IRR math used for sponsor returns.]",
+   "Private Equity > Valuation and Deal Structuring > Leveraged Buyout Model > LBO Exit and Returns Analysis > IRR and MOIC in an LBO Model -builds_on-> Private Equity > Performance Measurement > MOIC, TVPI and DPI  [MOIC in the model mirrors fund-level multiples.]",
+   "Private Equity > Valuation and Deal Structuring > Leveraged Buyout Model > LBO Exit and Returns Analysis -related-> Private Equity > Portfolio Value Creation > Sources of Buyout Returns  [Breaks returns into deleveraging, growth and multiple expansion.]",
+   "Private Equity > Valuation and Deal Structuring > Leveraged Buyout Model > Debt Schedule > Mandatory Amortization and Cash Sweep -related-> Private Equity > Exits > Dividend Recapitalization  [Recaps re-lever the balance sheet the sweep pays down.]",
+   "Private Equity > Valuation and Deal Structuring > Leveraged Buyout Model > LBO Exit and Returns Analysis > Management Rollover and Option Dilution -related-> Private Equity > Portfolio Value Creation > Governance and Management Incentives  [Management incentive design sets the option pool size.]",
+   "Private Equity > Valuation and Deal Structuring > Leveraged Buyout Model > LBO Operating Projections > Free Cash Flow Build -related-> Private Equity > Deal Sourcing and Due Diligence > Financial Due Diligence  [Diligenced quality of earnings feeds the cash flow forecast.]",
+   "Private Equity > Valuation and Deal Structuring > Leveraged Buyout Model > LBO Exit and Returns Analysis > Exit Multiple and Exit Equity Value -related-> Private Equity > Exits > Trade Sale to a Strategic Buyer  [Exit route influences the multiple a buyer will pay.]"
+  ],
+  "confidence": 0.95,
+  "related": [
+   "Private Equity > Valuation and Deal Structuring > Acquisition Debt Financing",
+   "Private Equity > Valuation and Deal Structuring > Valuing Private Companies",
+   "Private Equity > Performance Measurement > Internal Rate of Return",
+   "Private Equity > Performance Measurement > MOIC, TVPI and DPI",
+   "Private Equity > Portfolio Value Creation > Sources of Buyout Returns",
+   "Private Equity > Exits > Dividend Recapitalization"
+  ],
+  "alternatives": [
+   {
+    "action": "exists",
+    "anchor_id": "n67",
+    "why_not": "n67 has no children, so it can't cover the in-depth request."
+   },
+   {
+    "action": "attach",
+    "anchor_id": "n50",
+    "why_not": "That would duplicate the existing Leveraged Buyout Model node."
+   }
+  ],
+  "rationale": "The Leveraged Buyout Model node (n67) is the same concept as \"LBO modeling\", and it has no children yet. So a request for depth means going deeper under n67, not adding a second node. Related nodes on debt financing, returns and valuation are cross-link candidates. Debt financing, valuation and returns metrics sit outside n67's path, so they become cross-links."
+ },
+ "info": {
+  "locate": {
+   "rounds": 1,
+   "prompt_chars": [
+    9026
+   ],
+   "latency_s": 6.9,
+   "expanded": []
+  },
+  "generate": {
+   "fixups": 0,
+   "prompt_chars": 12707,
+   "first_problems": [],
+   "warnings": [],
+   "latency_s": 27.7,
+   "subtree": {
+    "nodes": [
+     {
+      "key": "lbo-transaction-assumptions",
+      "parent": "n67",
+      "title": "LBO Transaction Assumptions",
+      "summary": "The deal inputs that start an LBO model: purchase price, financing mix and closing costs.",
+      "difficulty": 2
+     },
+     {
+      "key": "lbo-sources-and-uses",
+      "parent": "lbo-transaction-assumptions",
+      "title": "Sources and Uses of Funds",
+      "summary": "The table that balances what the deal costs against the debt and sponsor equity that pay for it.",
+      "difficulty": 2
+     },
+     {
+      "key": "lbo-entry-valuation",
+      "parent": "lbo-transaction-assumptions",
+      "title": "Entry Multiple and Purchase Price",
+      "summary": "How the purchase enterprise value is set from an EBITDA multiple and bridged to the equity price paid to sellers.",
+      "difficulty": 2
+     },
+     {
+      "key": "lbo-transaction-fees",
+      "parent": "lbo-transaction-assumptions",
+      "title": "Transaction and Financing Fees",
+      "summary": "How advisory, legal and debt-issuance fees are sized, funded and then expensed or amortized in the model.",
+      "difficulty": 3
+     },
+     {
+      "key": "lbo-operating-projections",
+      "parent": "n67",
+      "title": "LBO Operating Projections",
+      "summary": "Forecasting the target's performance over the holding period to show how much cash is available to repay debt.",
+      "difficulty": 2
+     },
+     {
+      "key": "lbo-revenue-ebitda-forecast",
+      "parent": "lbo-operating-projections",
+      "title": "Revenue and EBITDA Forecast",
+      "summary": "Building growth and margin assumptions into a year-by-year projection of revenue and EBITDA, with base, upside and downside cases.",
+      "difficulty": 2
+     },
+     {
+      "key": "lbo-free-cash-flow",
+      "parent": "lbo-operating-projections",
+      "title": "Free Cash Flow Build",
+      "summary": "Deriving the cash available for debt service from EBITDA after taxes, capital expenditure and working capital changes.",
+      "difficulty": 2
+     },
+     {
+      "key": "lbo-debt-schedule",
+      "parent": "n67",
+      "title": "Debt Schedule",
+      "summary": "Modeling each debt tranche's balance, interest and repayment year by year through the holding period.",
+      "difficulty": 3
+     },
+     {
+      "key": "lbo-amortization-cash-sweep",
+      "parent": "lbo-debt-schedule",
+      "title": "Mandatory Amortization and Cash Sweep",
+      "summary": "How scheduled repayments and optional prepayments from excess cash are applied to tranches in order of seniority.",
+      "difficulty": 3
+     },
+     {
+      "key": "lbo-interest-circularity",
+      "parent": "lbo-debt-schedule",
+      "title": "Interest Expense and Circular References",
+      "summary": "Calculating interest on average versus opening balances and handling the resulting spreadsheet circularity safely.",
+      "difficulty": 3
+     },
+     {
+      "key": "lbo-revolver-pik",
+      "parent": "lbo-debt-schedule",
+      "title": "Revolver Draws and PIK Interest",
+      "summary": "Modeling a revolving credit facility that covers cash shortfalls and payment-in-kind interest that accrues onto principal.",
+      "difficulty": 3
+     },
+     {
+      "key": "lbo-exit-and-returns",
+      "parent": "n67",
+      "title": "LBO Exit and Returns Analysis",
+      "summary": "Turning the projected exit into sponsor equity proceeds and the headline return metrics.",
+      "difficulty": 2
+     },
+     {
+      "key": "lbo-exit-equity-value",
+      "parent": "lbo-exit-and-returns",
+      "title": "Exit Multiple and Exit Equity Value",
+      "summary": "Choosing an exit multiple and bridging exit enterprise value to equity by subtracting remaining net debt.",
+      "difficulty": 2
+     },
+     {
+      "key": "lbo-returns-calculation",
+      "parent": "lbo-exit-and-returns",
+      "title": "IRR and MOIC in an LBO Model",
+      "summary": "Computing sponsor IRR and money multiple from entry equity, interim dividends and exit proceeds.",
+      "difficulty": 2
+     },
+     {
+      "key": "lbo-management-rollover",
+      "parent": "lbo-exit-and-returns",
+      "title": "Management Rollover and Option Dilution",
+      "summary": "How rolled management equity and incentive option pools dilute the sponsor's share of exit proceeds.",
+      "difficulty": 3
+     },
+     {
+      "key": "lbo-sensitivity-analysis",
+      "parent": "n67",
+      "title": "LBO Sensitivity and Scenario Analysis",
+      "summary": "Testing how returns respond to changes in key assumptions to judge a deal's risk and pricing.",
+      "difficulty": 3
+     },
+     {
+      "key": "lbo-data-tables",
+      "parent": "lbo-sensitivity-analysis",
+      "title": "Returns Sensitivity Tables",
+      "summary": "Using two-way data tables to show IRR across ranges of entry multiple, exit multiple, leverage and growth.",
+      "difficulty": 3
+     },
+     {
+      "key": "lbo-max-purchase-price",
+      "parent": "lbo-sensitivity-analysis",
+      "title": "Maximum Price and Debt Capacity",
+      "summary": "Solving backward for the highest price or leverage that still meets the sponsor's target return and lender covenants.",
+      "difficulty": 3
+     },
+     {
+      "key": "paper-lbo",
+      "parent": "n67",
+      "title": "Paper LBO",
+      "summary": "A simplified LBO done by mental math, as in private equity interviews, to estimate returns quickly.",
+      "difficulty": 2
+     }
+    ],
+    "links": [
+     {
+      "src": "lbo-sources-and-uses",
+      "dst": "n68",
+      "kind": "builds_on",
+      "why": "Debt tranches in the sources come from acquisition financing."
+     },
+     {
+      "src": "lbo-debt-schedule",
+      "dst": "n68",
+      "kind": "builds_on",
+      "why": "Tranche terms, pricing and seniority drive the schedule."
+     },
+     {
+      "src": "lbo-entry-valuation",
+      "dst": "n66",
+      "kind": "builds_on",
+      "why": "Entry multiples rest on private company valuation methods."
+     },
+     {
+      "src": "lbo-returns-calculation",
+      "dst": "n79",
+      "kind": "builds_on",
+      "why": "Explains the IRR math used for sponsor returns."
+     },
+     {
+      "src": "lbo-returns-calculation",
+      "dst": "n80",
+      "kind": "builds_on",
+      "why": "MOIC in the model mirrors fund-level multiples."
+     },
+     {
+      "src": "lbo-exit-and-returns",
+      "dst": "n70",
+      "kind": "related",
+      "why": "Breaks returns into deleveraging, growth and multiple expansion."
+     },
+     {
+      "src": "lbo-amortization-cash-sweep",
+      "dst": "n78",
+      "kind": "related",
+      "why": "Recaps re-lever the balance sheet the sweep pays down."
+     },
+     {
+      "src": "lbo-management-rollover",
+      "dst": "n73",
+      "kind": "related",
+      "why": "Management incentive design sets the option pool size."
+     },
+     {
+      "src": "lbo-free-cash-flow",
+      "dst": "n64",
+      "kind": "related",
+      "why": "Diligenced quality of earnings feeds the cash flow forecast."
+     },
+     {
+      "src": "lbo-exit-equity-value",
+      "dst": "n75",
+      "kind": "related",
+      "why": "Exit route influences the multiple a buyer will pay."
+     }
+    ]
+   }
+  }
+ },
+ "wall_s": 34.6,
+ "calls": [
+  {
+   "label": "locate_full",
+   "duration_s": 6.91,
+   "output_tokens": 521,
+   "prompt_tokens": 7359
+  },
+  {
+   "label": "generate",
+   "duration_s": 27.6,
+   "output_tokens": 3240,
+   "prompt_tokens": 8676
+  }
+ ],
+ "library_nodes_before": 239,
+ "library_nodes_after": 258
+}

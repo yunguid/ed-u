@@ -1,0 +1,16 @@
+{
+ "issues": [
+  {
+   "beat_id": "s3b4",
+   "severity": "nice_to_have",
+   "problem": "The red 'X?' label below the hypothetical seed is crossed by the dimmed blue Voronoi edge, which runs through the '?' glyph.",
+   "fix": "Move the 'X?' label to the left of the red dot (e.g. next_to(X, LEFT, buff=0.15)) so it clears the blue edge, or give it a black background stroke."
+  },
+  {
+   "beat_id": "s3b11",
+   "severity": "nice_to_have",
+   "problem": "In the inset, the triangle is so flat that the grey centroid dot sits just below the yellow top corner. The short 'centroid' arrow starts almost on that corner, so the centroid is hard to tell apart from the corner and the triangle edges.",
+   "fix": "Put the 'centroid' label to the left of the triangle and point a longer arrow at the dot. You could also enlarge the centroid dot slightly or scale the inset triangle up so there is more room between the corner and the centroid."
+  }
+ ]
+}

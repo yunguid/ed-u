@@ -1,0 +1,295 @@
+{
+ "i": 7,
+ "request": "How capital gains are taxed",
+ "summary": {
+  "action": "deepen",
+  "topic": "Capital Gains Taxation",
+  "context": "",
+  "anchor": "US Personal Income Tax > Income and What Is Taxable > Capital Gains and Losses",
+  "new_root": "US Personal Income Tax > Income and What Is Taxable > Capital Gains and Losses > Cost Basis and Realized Gains",
+  "n_created": 20,
+  "moves": [],
+  "links": [
+   "US Personal Income Tax > Income and What Is Taxable > Capital Gains and Losses > Short-Term vs Long-Term Gains > Long-Term Capital Gains Rates -builds_on-> US Personal Income Tax > Income Tax Foundations > Tax Brackets and Marginal Rates  [Gain rates stack on top of ordinary bracket income]",
+   "US Personal Income Tax > Income and What Is Taxable > Capital Gains and Losses > Short-Term vs Long-Term Gains > Long-Term Capital Gains Rates -related-> US Personal Income Tax > Other Federal Taxes on Individuals > Net Investment Income Tax  [High earners owe an extra 3.8% on gains]",
+   "US Personal Income Tax > Income and What Is Taxable > Capital Gains and Losses > Short-Term vs Long-Term Gains > Long-Term Capital Gains Rates -related-> US Personal Income Tax > Income and What Is Taxable > Interest and Dividend Income  [Qualified dividends are taxed at the same rates]",
+   "US Personal Income Tax > Income and What Is Taxable > Capital Gains and Losses > Gains on Specific Asset Types > Qualified Small Business Stock -related-> US Personal Income Tax > Other Federal Taxes on Individuals > Alternative Minimum Tax  [Some excluded gains can matter under AMT rules]",
+   "US Personal Income Tax > Income and What Is Taxable > Capital Gains and Losses > Gains on Specific Asset Types > Fund Capital Gain Distributions -builds_on-> Finance > Investments and Capital Markets > Mutual Funds and ETFs  [Know how funds work before their tax distributions]",
+   "US Personal Income Tax > Income and What Is Taxable > Capital Gains and Losses > Cost Basis and Realized Gains > Lot Identification Methods -related-> Finance > Investments and Capital Markets > Stocks and Equity Markets  [Share purchases in lots create the choices here]",
+   "US Personal Income Tax > Income and What Is Taxable > Capital Gains and Losses > Capital Loss Rules > Wash Sale Rule -related-> US Personal Income Tax > Tax-Advantaged Accounts > Traditional and Roth IRAs  [Buying in an IRA can trigger a wash sale]",
+   "US Personal Income Tax > Income and What Is Taxable > Capital Gains and Losses > Form 8949 and Schedule D -builds_on-> US Personal Income Tax > Filing and Paying Taxes > Form 1040 and Its Schedules  [Schedule D feeds into the main Form 1040]",
+   "US Personal Income Tax > Income and What Is Taxable > Capital Gains and Losses > Capital Gains Tax Planning > Donating and Gifting Appreciated Assets -related-> US Personal Income Tax > Deductions > Itemized Deductions  [Stock donations are claimed as itemized charitable deductions]",
+   "US Personal Income Tax > Income and What Is Taxable > Capital Gains and Losses > Capital Gains Tax Planning -related-> US Personal Income Tax > Tax-Advantaged Accounts  [Tax-advantaged accounts shelter gains from tax entirely]",
+   "US Personal Income Tax > Income and What Is Taxable > Capital Gains and Losses > Capital Gains Tax Planning > Tax-Loss Harvesting -builds_on-> US Personal Income Tax > Income and What Is Taxable > Capital Gains and Losses > Capital Loss Rules > Wash Sale Rule  [Harvesting only works if you avoid wash sales]"
+  ],
+  "confidence": 0.85,
+  "related": [
+   "US Personal Income Tax > Other Federal Taxes on Individuals > Net Investment Income Tax",
+   "US Personal Income Tax > Income Tax Foundations > Tax Brackets and Marginal Rates",
+   "US Personal Income Tax > Other Federal Taxes on Individuals > Alternative Minimum Tax",
+   "US Personal Income Tax > Tax-Advantaged Accounts > Traditional and Roth IRAs",
+   "Finance > Investments and Capital Markets > Stocks and Equity Markets",
+   "Finance > Investments and Capital Markets > Mutual Funds and ETFs",
+   "US Personal Income Tax > Income and What Is Taxable > Interest and Dividend Income"
+  ],
+  "alternatives": [
+   {
+    "action": "exists",
+    "anchor_id": "n142",
+    "why_not": "n142 has no children, so the details of how gains are taxed (short vs long term, rates, basis, loss netting) aren't covered yet."
+   },
+   {
+    "action": "attach",
+    "anchor_id": "n286",
+    "why_not": "Investing in capital markets is related, but tax treatment belongs in the tax subject, where n142 already exists."
+   }
+  ],
+  "rationale": "Taxing capital gains is the same concept as the existing node n142 \"Capital Gains and Losses\" under US Personal Income Tax. That node has no children, so a request about how capital gains are taxed (holding periods, rates, netting losses, basis) calls for more depth beneath it, not a second node. Finance nodes on investing are related but aren't where this topic belongs."
+ },
+ "info": {
+  "locate": {
+   "rounds": 1,
+   "prompt_chars": [
+    13159
+   ],
+   "latency_s": 9.1,
+   "expanded": []
+  },
+  "generate": {
+   "fixups": 0,
+   "prompt_chars": 20350,
+   "first_problems": [],
+   "warnings": [],
+   "latency_s": 33.1,
+   "subtree": {
+    "nodes": [
+     {
+      "key": "cg-cost-basis",
+      "parent": "n142",
+      "title": "Cost Basis and Realized Gains",
+      "summary": "How a gain or loss is measured as sale proceeds minus basis, and why only realized gains on capital assets are taxed.",
+      "difficulty": 1
+     },
+     {
+      "key": "cg-adjusted-basis",
+      "parent": "cg-cost-basis",
+      "title": "Adjusted Basis",
+      "summary": "How purchase price is raised by improvements and fees and lowered by depreciation to give the basis used at sale.",
+      "difficulty": 2
+     },
+     {
+      "key": "cg-lot-identification",
+      "parent": "cg-cost-basis",
+      "title": "Lot Identification Methods",
+      "summary": "Choosing which shares are sold using FIFO, specific identification or average cost, and how the choice changes the taxable gain.",
+      "difficulty": 2
+     },
+     {
+      "key": "cg-inherited-gifted-basis",
+      "parent": "cg-cost-basis",
+      "title": "Basis of Inherited and Gifted Property",
+      "summary": "The step-up in basis for inherited assets versus carryover basis for gifts, and the holding-period rules that come with each.",
+      "difficulty": 3
+     },
+     {
+      "key": "cg-holding-period",
+      "parent": "n142",
+      "title": "Short-Term vs Long-Term Gains",
+      "summary": "How the one-year holding period decides whether a gain is taxed as ordinary income or at preferential long-term rates.",
+      "difficulty": 1
+     },
+     {
+      "key": "cg-long-term-rates",
+      "parent": "cg-holding-period",
+      "title": "Long-Term Capital Gains Rates",
+      "summary": "The 0%, 15% and 20% rate brackets for long-term gains and how they stack on top of ordinary taxable income.",
+      "difficulty": 2
+     },
+     {
+      "key": "cg-special-rates",
+      "parent": "cg-holding-period",
+      "title": "Collectibles and Unrecaptured Section 1250 Gain",
+      "summary": "The higher 28% rate on collectibles and the 25% maximum rate on depreciation recaptured from real estate sales.",
+      "difficulty": 3
+     },
+     {
+      "key": "cg-losses",
+      "parent": "n142",
+      "title": "Capital Loss Rules",
+      "summary": "How capital losses offset gains and ordinary income, and the limits that stop losses from being deducted freely.",
+      "difficulty": 2
+     },
+     {
+      "key": "cg-netting",
+      "parent": "cg-losses",
+      "title": "Netting Gains and Losses",
+      "summary": "The step-by-step process of netting short-term and long-term gains and losses against each other to reach the net taxable result.",
+      "difficulty": 2
+     },
+     {
+      "key": "cg-loss-limit",
+      "parent": "cg-losses",
+      "title": "Capital Loss Deduction Limit and Carryover",
+      "summary": "The $3,000 annual cap on deducting net capital losses against ordinary income and how excess losses carry forward indefinitely.",
+      "difficulty": 2
+     },
+     {
+      "key": "cg-wash-sale",
+      "parent": "cg-losses",
+      "title": "Wash Sale Rule",
+      "summary": "Why a loss is disallowed when substantially identical securities are bought within 30 days, and how the loss shifts into the new shares' basis.",
+      "difficulty": 2
+     },
+     {
+      "key": "cg-special-assets",
+      "parent": "n142",
+      "title": "Gains on Specific Asset Types",
+      "summary": "Special rules that apply when the capital asset sold is a home, a fund share, cryptocurrency or startup stock.",
+      "difficulty": 2
+     },
+     {
+      "key": "cg-home-sale",
+      "parent": "cg-special-assets",
+      "title": "Home Sale Exclusion",
+      "summary": "The Section 121 exclusion of up to $250,000 ($500,000 married filing jointly) of gain on a main home, with its ownership and use tests.",
+      "difficulty": 2
+     },
+     {
+      "key": "cg-fund-distributions",
+      "parent": "cg-special-assets",
+      "title": "Fund Capital Gain Distributions",
+      "summary": "How mutual funds and ETFs pass realized gains to shareholders, and why ETFs usually distribute fewer of them.",
+      "difficulty": 2
+     },
+     {
+      "key": "cg-crypto",
+      "parent": "cg-special-assets",
+      "title": "Cryptocurrency Gains",
+      "summary": "How selling, trading or spending crypto triggers taxable gains, and the broker reporting on Form 1099-DA.",
+      "difficulty": 2
+     },
+     {
+      "key": "cg-qsbs",
+      "parent": "cg-special-assets",
+      "title": "Qualified Small Business Stock",
+      "summary": "The Section 1202 exclusion that can make gains on qualifying startup stock partly or fully tax-free.",
+      "difficulty": 3
+     },
+     {
+      "key": "cg-reporting",
+      "parent": "n142",
+      "title": "Form 8949 and Schedule D",
+      "summary": "Reporting each sale from Form 1099-B on Form 8949, summarizing it on Schedule D and carrying the result to Form 1040.",
+      "difficulty": 2
+     },
+     {
+      "key": "cg-planning",
+      "parent": "n142",
+      "title": "Capital Gains Tax Planning",
+      "summary": "Legal strategies for timing, offsetting and avoiding capital gains tax on investments.",
+      "difficulty": 3
+     },
+     {
+      "key": "cg-tax-loss-harvesting",
+      "parent": "cg-planning",
+      "title": "Tax-Loss Harvesting",
+      "summary": "Selling investments at a loss to offset gains while staying invested and avoiding the wash sale rule.",
+      "difficulty": 3
+     },
+     {
+      "key": "cg-gifting-appreciated",
+      "parent": "cg-planning",
+      "title": "Donating and Gifting Appreciated Assets",
+      "summary": "Avoiding gains tax by donating appreciated stock to charity or gifting it to family in lower brackets.",
+      "difficulty": 3
+     }
+    ],
+    "links": [
+     {
+      "src": "cg-long-term-rates",
+      "dst": "n134",
+      "kind": "builds_on",
+      "why": "Gain rates stack on top of ordinary bracket income"
+     },
+     {
+      "src": "cg-long-term-rates",
+      "dst": "n159",
+      "kind": "related",
+      "why": "High earners owe an extra 3.8% on gains"
+     },
+     {
+      "src": "cg-long-term-rates",
+      "dst": "n141",
+      "kind": "related",
+      "why": "Qualified dividends are taxed at the same rates"
+     },
+     {
+      "src": "cg-qsbs",
+      "dst": "n158",
+      "kind": "related",
+      "why": "Some excluded gains can matter under AMT rules"
+     },
+     {
+      "src": "cg-fund-distributions",
+      "dst": "n305",
+      "kind": "builds_on",
+      "why": "Know how funds work before their tax distributions"
+     },
+     {
+      "src": "cg-lot-identification",
+      "dst": "n303",
+      "kind": "related",
+      "why": "Share purchases in lots create the choices here"
+     },
+     {
+      "src": "cg-wash-sale",
+      "dst": "n153",
+      "kind": "related",
+      "why": "Buying in an IRA can trigger a wash sale"
+     },
+     {
+      "src": "cg-reporting",
+      "dst": "n162",
+      "kind": "builds_on",
+      "why": "Schedule D feeds into the main Form 1040"
+     },
+     {
+      "src": "cg-gifting-appreciated",
+      "dst": "n146",
+      "kind": "related",
+      "why": "Stock donations are claimed as itemized charitable deductions"
+     },
+     {
+      "src": "cg-planning",
+      "dst": "n130",
+      "kind": "related",
+      "why": "Tax-advantaged accounts shelter gains from tax entirely"
+     },
+     {
+      "src": "cg-tax-loss-harvesting",
+      "dst": "cg-wash-sale",
+      "kind": "builds_on",
+      "why": "Harvesting only works if you avoid wash sales"
+     }
+    ]
+   }
+  }
+ },
+ "wall_s": 42.2,
+ "calls": [
+  {
+   "label": "locate_full",
+   "duration_s": 9.13,
+   "output_tokens": 766,
+   "prompt_tokens": 9049
+  },
+  {
+   "label": "generate",
+   "duration_s": 33.01,
+   "output_tokens": 3876,
+   "prompt_tokens": 12112
+  }
+ ],
+ "library_nodes_before": 342,
+ "library_nodes_after": 362
+}

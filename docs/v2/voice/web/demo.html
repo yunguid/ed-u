@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ed-u voice tutor prototype</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/katex/katex.min.css">
+<style>
+@font-face { font-family: 'Figtree Variable'; font-weight: 300 900; src: url(/fonts/figtree/files/figtree-latin-wght-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Source Serif 4 Variable'; font-weight: 200 900; src: url(/fonts/source-serif-4/files/source-serif-4-latin-wght-normal.woff2) format('woff2'); }
+:root {
+  --chrome: #0e1117; --surface: #141922; --surface-2: #1b212b; --line: #2a313c; --line-strong: #3a4452; --stage: #000;
+  --text: #ece7e2; --text-2: #bbbbbb; --text-3: #888888;
+  --blue: #58c4dd; --yellow: #f7d96f; --green: #83c167; --red: #fc6255;
+  --serif: 'Source Serif 4 Variable', Georgia, serif; --sans: 'Figtree Variable', system-ui, sans-serif;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  color-scheme: dark; font: 15px/1.5 var(--sans); color: var(--text); background: var(--chrome);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; overflow: hidden; background: var(--chrome); }
+h1, h2, p { margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.num { font-variant-numeric: tabular-nums; }
+
+.theater { position: fixed; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) 360px; background: var(--stage); }
+.main { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 20px 28px 14px; }
+.stage { position: relative; flex: 1; min-height: 0; }
+.stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--stage); }
+.stage__pill { position: absolute; left: 12px; top: 12px; padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+  background: rgb(14 17 23 / 0.85); border: 1px solid var(--line); color: var(--text-2); opacity: 0; transition: opacity .2s; }
+.stage__pill.is-on { opacity: 1; }
+.stage__pill.is-rec { color: var(--red); border-color: color-mix(in oklab, var(--red) 50%, var(--line)); }
+.captions { flex: none; display: flex; align-items: center; justify-content: center; height: 62px; }
+.captions p { max-width: 62ch; font-size: 18px; line-height: 1.4; text-align: center; }
+.controls { flex: none; display: flex; align-items: center; gap: 14px; height: 44px; color: var(--text-2); font-size: 13px; }
+.bar { flex: 1; height: 3px; background: var(--line); border-radius: 2px; position: relative; }
+.bar__fill { position: absolute; inset: 0 auto 0 0; background: var(--text-2); border-radius: 2px; }
+.ctl { display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 8px; background: none; color: var(--text); }
+.ctl:hover { background: var(--surface); }
+
+.rail { display: flex; flex-direction: column; min-height: 0; background: var(--chrome); border-left: 1px solid var(--surface-2); }
+.rail__head { padding: 18px 22px 0; }
+.rail__title { font-family: var(--serif); font-size: 22px; font-weight: 450; line-height: 1.2; text-wrap: balance; }
+.tabs { display: flex; gap: 4px; margin-top: 16px; border-bottom: 1px solid var(--surface-2); }
+.tab { padding: 8px 10px; border: 0; background: none; color: var(--text-3); font-size: 13.5px; font-weight: 600; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tab.is-on { color: var(--text); border-bottom-color: var(--blue); }
+.panel { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 22px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.chapters { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.chapters button { display: grid; grid-template-columns: 40px 1fr; gap: 8px; width: 100%; padding: 8px 10px; border: 0; border-radius: 7px; background: none; text-align: left; color: var(--text-2); }
+.chapters button:hover, .chapters .is-current button { background: var(--surface); color: var(--text); }
+.chapters time { font-size: 12px; color: var(--text-3); padding-top: 2px; }
+
+.empty { color: var(--text-3); font-size: 14px; line-height: 1.55; }
+.qa { padding: 14px 0; border-top: 1px solid var(--surface-2); animation: in .3s var(--ease); }
+.qa:first-child { border-top: 0; padding-top: 2px; }
+@keyframes in { from { opacity: 0; transform: translateY(6px); } }
+.qa__when { font-size: 12px; color: var(--text-3); }
+.qa__q { margin-top: 4px; padding: 8px 12px; border-radius: 10px; background: var(--surface-2); font-size: 14.5px; line-height: 1.5; }
+.qa__a { margin-top: 10px; font-family: var(--serif); font-size: 16px; line-height: 1.55; text-wrap: pretty; }
+.qa__a .katex { font-size: 1.02em; }
+.qa__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 12.5px; font-weight: 600; color: var(--text-2); }
+.chip:hover { border-color: var(--line-strong); color: var(--text); }
+.thinking { display: flex; align-items: center; gap: 10px; margin-top: 12px; color: var(--text-3); font-size: 13.5px; }
+.orbit circle { fill: none; stroke: var(--yellow); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 57; stroke-dashoffset: 57; transform-origin: center; animation: orbit 2.6s ease-in-out infinite; }
+@keyframes orbit { 0% { stroke-dashoffset: 57; transform: rotate(-90deg); } 50% { stroke-dashoffset: 0; transform: rotate(-90deg); } 100% { stroke-dashoffset: -57; transform: rotate(-90deg); } }
+.err { margin-top: 8px; color: var(--red); font-size: 13.5px; }
+
+.composer { flex: none; padding: 12px 22px 16px; border-top: 1px solid var(--surface-2); }
+.resume { width: 100%; height: 38px; margin-bottom: 12px; border: 0; border-radius: 8px; background: var(--blue); color: var(--chrome); font-weight: 600; font-size: 14px; }
+.resume[hidden] { display: none; }
+.composer__row { display: flex; align-items: center; gap: 10px; }
+.mic { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--text); touch-action: none; }
+.mic:disabled { opacity: .45; cursor: default; }
+.mic.is-rec { background: var(--red); border-color: var(--red); color: var(--chrome); box-shadow: 0 0 0 calc(4px + var(--lvl, 0) * 10px) color-mix(in oklab, var(--red) 25%, transparent); }
+.typed { flex: 1; display: flex; min-width: 0; }
+.composer input { flex: 1; min-width: 0; height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); font: inherit; font-size: 14px; }
+.composer input:focus { outline: none; border-color: var(--blue); }
+.listening { flex: 1; display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--text-2); }
+.meter { display: flex; align-items: center; gap: 3px; height: 20px; }
+.meter i { width: 3px; border-radius: 2px; background: var(--red); height: 4px; transition: height 60ms linear; }
+.hint { margin-top: 8px; font-size: 12px; color: var(--text-3); }
+kbd { font: 600 11px var(--sans); padding: 1px 5px; border: 1px solid var(--line-strong); border-radius: 4px; color: var(--text-2); }
+</style>
+</head>
+<body>
+<div class="theater">
+  <div class="main">
+    <div class="stage">
+      <video id="video" src="/lesson/lesson.mp4" preload="auto" playsinline></video>
+      <span class="stage__pill" id="pill"></span>
+    </div>
+    <div class="captions"><p id="caption"></p></div>
+    <div class="controls">
+      <button class="ctl" id="play" aria-label="Play">
+        <svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path id="playIcon" d="M1 1 13 8 1 15Z" fill="currentColor"/></svg>
+      </button>
+      <span class="num" id="clock">0:00 / 0:00</span>
+      <div class="bar"><div class="bar__fill" id="fill"></div></div>
+    </div>
+  </div>
+  <aside class="rail">
+    <div class="rail__head">
+      <h1 class="rail__title" id="title"></h1>
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" id="tabChapters">Chapters</button>
+        <button class="tab is-on" role="tab" id="tabAsk">Questions</button>
+      </div>
+    </div>
+    <div class="panel" id="panelChapters" hidden><ol class="chapters" id="chapters"></ol></div>
+    <div class="panel" id="panelAsk" aria-live="polite">
+      <p class="empty" id="empty">Confused? Pause and ask out loud. The tutor sees the frame on screen, what the narrator just said, and your earlier questions.</p>
+      <div id="thread"></div>
+    </div>
+    <div class="composer">
+      <button class="resume" id="resume" hidden></button>
+      <div class="composer__row">
+        <button class="mic" id="mic" aria-label="Hold to ask a question">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        </button>
+        <form id="typed" class="typed"><input id="text" placeholder="Or type a question" autocomplete="off"></form>
+        <div class="listening" id="listening" hidden><div class="meter" id="meter"></div><span class="num" id="recClock">0:00</span><span id="recHint"></span></div>
+      </div>
+      <p class="hint">Hold <kbd>Q</kbd> or the mic and speak, then let go. Tap it to talk hands-free.</p>
+    </div>
+  </aside>
+</div>
+<script type="module">
+import katex from '/katex/katex.mjs'
+
+const $ = id => document.getElementById(id)
+const video = $('video')
+const MATH = /(?<!\\)\$\$([\s\S]+?)(?<!\\)\$\$|(?<!\\)\$([^$\n]+?)(?<!\\)\$/g
+const HOLD_MS = 350          // shorter press = tap = hands-free mode
+const SILENCE_STOP_MS = 1500 // hands-free: stop after this much silence once speech started
+const MAX_REC_MS = 45000
+const clock = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+function tex(text) {
+  let out = '', last = 0
+  for (const m of text.matchAll(MATH)) {
+    out += esc(text.slice(last, m.index))
+    out += katex.renderToString(m[1] ?? m[2], { displayMode: m[1] !== undefined, throwOnError: false })
+    last = m.index + m[0].length
+  }
+  return out + esc(text.slice(last))
+}
+
+// ---- lesson data ----
+const manifest = await (await fetch('/lesson/manifest.json')).json()
+const vtt = await (await fetch('/lesson/captions.vtt')).text()
+const toS = s => { const [h, m, x] = s.split(':'); return +h * 3600 + +m * 60 + +x }
+const cues = [...vtt.matchAll(/(\d\d:\d\d:\d\d\.\d{3}) --> (\d\d:\d\d:\d\d\.\d{3})\n([\s\S]*?)(?:\n\n|$)/g)]
+  .map(m => ({ start: toS(m[1]), end: toS(m[2]), text: m[3].trim() }))
+const cueAt = t => cues.find(c => t >= c.start && t < c.end)
+$('title').textContent = manifest.title
+$('chapters').innerHTML = manifest.scenes.map(s => `<li data-s="${s.start}"><button><time class="num">${clock(s.start)}</time><span>${esc(s.title)}</span></button></li>`).join('')
+$('chapters').onclick = e => { const li = e.target.closest('li'); if (li) { video.currentTime = +li.dataset.s; video.play() } }
+for (const [tab, panel, other, otherPanel] of [['tabChapters', 'panelChapters', 'tabAsk', 'panelAsk'], ['tabAsk', 'panelAsk', 'tabChapters', 'panelChapters']])
+  $(tab).onclick = () => { $(tab).classList.add('is-on'); $(other).classList.remove('is-on'); $(panel).hidden = false; $(otherPanel).hidden = true }
+
+// ---- player ----
+const setPlayIcon = () => $('playIcon').setAttribute('d', video.paused ? 'M1 1 13 8 1 15Z' : 'M2 1h3.5v14H2zM8.5 1H12v14H8.5z')
+video.onplay = video.onpause = setPlayIcon
+$('play').onclick = () => (video.paused ? video.play() : video.pause())
+function tick() {
+  const t = video.currentTime, d = video.duration || manifest.duration
+  $('clock').textContent = `${clock(t)} / ${clock(d)}`
+  $('fill').style.width = `${(100 * t) / d}%`
+  $('caption').textContent = cueAt(t)?.text ?? ''
+  requestAnimationFrame(tick)
+}
+tick()
+
+// ---- tutor state ----
+const S = { state: 'idle', askT: 0, history: [], answered: ['c1', 'c2', 'c3'], mode: null, pressedAt: 0 }
+window.__demo = S
+const pill = (text, cls = '') => { $('pill').textContent = text; $('pill').className = `stage__pill${text ? ' is-on' : ''} ${cls}` }
+function setState(s) {
+  S.state = s
+  $('mic').classList.toggle('is-rec', s === 'listening')
+  $('mic').disabled = s === 'transcribing' || s === 'thinking'
+  $('typed').hidden = s === 'listening'
+  $('listening').hidden = s !== 'listening'
+  if (s === 'listening') pill('Listening', 'is-rec')
+  else if (s === 'transcribing' || s === 'thinking') pill('Paused for your question')
+}
+function showResume() {
+  const from = Math.max(0, cueAt(S.askT)?.start ?? S.askT - 3)
+  $('resume').textContent = `Continue from ${clock(from)}`
+  $('resume').hidden = false
+  $('resume').onclick = () => { video.currentTime = from; video.play(); $('resume').hidden = true; pill('') }
+}
+function addItem(question) {
+  $('empty').hidden = true
+  $('tabAsk').click()
+  const el = document.createElement('div')
+  el.className = 'qa'
+  el.innerHTML = `<span class="qa__when num">${clock(S.askT)} · you asked</span><div class="qa__q"></div><div class="qa__body"></div>`
+  el.querySelector('.qa__q').textContent = question
+  $('thread').append(el)
+  return el
+}
+
+async function ask(question, item) {
+  setState('thinking')
+  const body = item.querySelector('.qa__body')
+  const t0 = performance.now()
+  body.innerHTML = `<div class="thinking"><svg class="orbit" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9"/></svg><span>Thinking <span class="num" id="secs">0 s</span></span></div>`
+  const timer = setInterval(() => { const s = body.querySelector('#secs'); if (s) s.textContent = `${Math.round((performance.now() - t0) / 1000)} s` }, 250)
+  try {
+    const r = await fetch('/api/ask', { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ t: S.askT, question, history: S.history, answered: S.answered }) })
+    if (!r.ok) throw new Error((await r.json()).detail ?? r.statusText)
+    const a = await r.json()
+    S.lastAnswer = { ...a, clientMs: Math.round(performance.now() - t0) }
+    S.history.push({ t: S.askT, question, answer: a.answer })
+    body.innerHTML = `<div class="qa__a">${tex(a.answer)}</div><div class="qa__actions"></div>`
+    const actions = body.querySelector('.qa__actions')
+    if (a.see_time != null) {
+      const b = document.createElement('button'); b.className = 'chip'; b.textContent = `Replay ${clock(a.see_time)}`
+      b.onclick = () => { video.currentTime = a.see_time; video.play(); $('resume').hidden = true; pill('') }
+      actions.append(b)
+    }
+    const speak = document.createElement('button'); speak.className = 'chip'; speak.textContent = 'Listen'
+    speak.onclick = async () => {
+      const w = await fetch('/api/speak', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: a.spoken }) })
+      new Audio(URL.createObjectURL(await w.blob())).play()
+    }
+    actions.append(speak)
+  } catch (e) {
+    body.innerHTML = `<p class="err">The tutor could not answer: ${esc(String(e.message ?? e))}. Try again.</p>`
+    console.error('ed-u: tutor call failed', e)
+  } finally {
+    clearInterval(timer)
+    setState('idle')
+    showResume()
+  }
+}
+
+// ---- recording ----
+const PREFERRED = ['audio/webm;codecs=opus', 'audio/mp4']
+let rec, stream, meterTimer, ac
+async function startRecording() {
+  if (S.state !== 'idle') return
+  S.askT = video.currentTime
+  video.pause()
+  $('resume').hidden = true
+  setState('listening')
+  S.pressedAt = performance.now()
+  S.mode = 'hold'
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } })
+  } catch (e) {
+    console.error('ed-u: microphone unavailable', e)
+    setState('idle'); showResume()
+    const item = addItem('(microphone blocked)')
+    item.querySelector('.qa__body').innerHTML = `<p class="err">The microphone is blocked. Allow it in the address bar, or type your question below.</p>`
+    $('text').focus()
+    return
+  }
+  const mimeType = PREFERRED.find(t => MediaRecorder.isTypeSupported(t))
+  rec = new MediaRecorder(stream, mimeType ? { mimeType, audioBitsPerSecond: 32000 } : undefined)
+  const chunks = []
+  rec.ondataavailable = e => e.data.size && chunks.push(e.data)
+  rec.onstop = () => onRecorded(new Blob(chunks, { type: rec.mimeType }))
+  rec.start()
+  // Level meter + hands-free silence detection.
+  ac = new AudioContext()
+  const an = ac.createAnalyser(); an.fftSize = 1024
+  ac.createMediaStreamSource(stream).connect(an)
+  const buf = new Float32Array(an.fftSize)
+  $('meter').innerHTML = '<i></i>'.repeat(9)
+  let spoke = false, quietSince = performance.now()
+  meterTimer = setInterval(() => {
+    an.getFloatTimeDomainData(buf)
+    const db = 10 * Math.log10(buf.reduce((s, v) => s + v * v, 0) / buf.length + 1e-12)
+    const lvl = Math.max(0, Math.min(1, (db + 60) / 45))
+    $('mic').style.setProperty('--lvl', lvl)
+    ;[...$('meter').children].forEach((b, i) => { b.style.height = `${4 + lvl * 16 * (0.5 + 0.5 * Math.sin(i * 1.7 + performance.now() / 90))}px` })
+    const elapsed = performance.now() - S.pressedAt
+    $('recClock').textContent = clock(elapsed / 1000)
+    $('recHint').textContent = S.mode === 'hold' ? 'let go to send' : 'tap to send'
+    const now = performance.now()
+    if (db > -45) { spoke = true; quietSince = now }
+    if ((S.mode === 'toggle' && spoke && now - quietSince > SILENCE_STOP_MS) || elapsed > MAX_REC_MS) stopRecording()
+  }, 50)
+}
+function stopRecording() {
+  if (S.state !== 'listening' || !rec) return
+  clearInterval(meterTimer)
+  rec.stop()
+  stream.getTracks().forEach(t => t.stop()) // the browser's recording indicator goes away at once
+  ac.close()
+  setState('transcribing')
+}
+function release() {
+  if (S.state !== 'listening') return
+  if (S.mode === 'hold' && performance.now() - S.pressedAt < HOLD_MS) S.mode = 'toggle' // a tap: keep listening
+  else stopRecording()
+}
+async function onRecorded(blob) {
+  const item = addItem('…')
+  const t0 = performance.now()
+  try {
+    const r = await (await fetch('/api/transcribe', { method: 'POST', headers: { 'content-type': blob.type }, body: blob })).json()
+    S.lastTranscribe = { ...r, clientMs: Math.round(performance.now() - t0) }
+    if (!r.speech || !r.text) {
+      item.querySelector('.qa__q').textContent = '(nothing heard)'
+      item.querySelector('.qa__body').innerHTML = `<p class="err">I didn't catch that. Hold the mic a little longer, or type it.</p>`
+      setState('idle'); showResume(); return
+    }
+    item.querySelector('.qa__q').textContent = r.text
+    await ask(r.text, item)
+  } catch (e) {
+    item.querySelector('.qa__body').innerHTML = `<p class="err">Transcription failed: ${esc(String(e))}</p>`
+    console.error('ed-u: transcription failed', e)
+    setState('idle'); showResume()
+  }
+}
+$('mic').addEventListener('pointerdown', e => {
+  e.preventDefault()
+  if (S.state === 'listening' && S.mode === 'toggle') return stopRecording()
+  startRecording()
+})
+$('mic').addEventListener('pointerup', release)
+$('mic').addEventListener('pointerleave', () => S.mode === 'hold' && release())
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input, textarea') || e.repeat) return
+  if (e.key === 'q' || e.key === 'Q') { e.preventDefault(); S.state === 'listening' && S.mode === 'toggle' ? stopRecording() : startRecording() }
+  else if (e.key === ' ') { e.preventDefault(); if (!$('resume').hidden) $('resume').click(); else video.paused ? video.play() : video.pause() }
+})
+document.addEventListener('keyup', e => { if (e.key === 'q' || e.key === 'Q') release() })
+$('typed').onsubmit = e => {
+  e.preventDefault()
+  const q = $('text').value.trim()
+  if (!q || S.state !== 'idle') return
+  S.askT = video.currentTime; video.pause(); $('text').value = ''; $('resume').hidden = true; pill('Paused for your question')
+  ask(q, addItem(q))
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+{
+ "effort": "low",
+ "frames": 2,
+ "stt_warmup_s": 1.41,
+ "rows": [
+  {
+   "qid": "q1",
+   "recording": "q1_Daniel_noisy.webm",
+   "audio_s": 5.84,
+   "t": 124.0,
+   "beat": "s2b8",
+   "transcript": "Wait, why is the blue edge the perpendicular bisector of the green one? Where does that come from?",
+   "decode_s": 0.061,
+   "gate_s": 0.0,
+   "stt_s": 0.129,
+   "frames_s": 0.164,
+   "llm_s": 5.04,
+   "total_s": 5.39,
+   "input_tokens": 2,
+   "cache_read": 1099,
+   "cache_write": 6717,
+   "output_tokens": 363,
+   "cost_usd": 0.0612238,
+   "answer": {
+    "answer": "It comes straight from the definition of a Voronoi cell. The blue edge between the cells of $P_3$ and $c$ is where those two cells meet, so every point on it is exactly as close to $P_3$ as to $c$. The set of points equally far from two seeds is the perpendicular bisector of the segment joining them. So the blue edge has to lie along the grey dashed line, which crosses the green edge $P_3c$ at its midpoint at a right angle.",
+    "spoken": "It comes straight from what a Voronoi cell is. The blue edge is where the cells of P three and c meet, so every point on it is equally far from those two seeds. The points equally far from two seeds form the perpendicular bisector of the segment joining them. So the blue edge lies along that grey dashed line, at a right angle to the green edge and through its midpoint.",
+    "see_beat": "s2b8"
+   }
+  },
+  {
+   "qid": "q2",
+   "recording": "q2_Rishi_noisy.webm",
+   "audio_s": 8.49,
+   "t": 199.0,
+   "beat": "s3b8",
+   "transcript": "hold on, d is outside the triangle. So why does that triangle fail? I thought the rule was about points inside the triangle.",
+   "decode_s": 0.064,
+   "gate_s": 0.0,
+   "stt_s": 0.162,
+   "frames_s": 0.164,
+   "llm_s": 8.37,
+   "total_s": 8.76,
+   "input_tokens": 2,
+   "cache_read": 1099,
+   "cache_write": 6884,
+   "output_tokens": 704,
+   "cost_usd": 0.0693798,
+   "answer": {
+    "answer": "The rule is about the red circle, not the triangle. \"Seed inside the triangle\" is a common misreading. The real test is whether any seed lies strictly inside the circumcircle through A, B and C. D sits outside the flat red triangle but inside that huge red circle, so ABC fails. Here's why the circle is what matters: its center is the only point equally far from A, B and C. D is inside the circle, so D is even closer to that center. That means the center lands in D's Voronoi cell, and it can't be a corner where the cells of A, B and C meet.",
+    "spoken": "The rule is about the red circle, not the triangle. D sits outside the flat triangle but inside its huge circumcircle. That circle's center is equally far from A, B and C, and D is even closer to it. So the center belongs to D's cell, and it can't be a corner where the cells of A, B and C meet. That's why the triangle fails.",
+    "see_beat": "s3b4"
+   }
+  },
+  {
+   "qid": "q3",
+   "recording": "q3_Karen_noisy.webm",
+   "audio_s": 6.18,
+   "t": 262.0,
+   "beat": "s4b5",
+   "transcript": "Where do the 143 degree angles come from? How do I know which angles are opposite the shared edge?",
+   "decode_s": 0.058,
+   "gate_s": 0.001,
+   "stt_s": 0.152,
+   "frames_s": 0.156,
+   "llm_s": 7.44,
+   "total_s": 7.81,
+   "input_tokens": 2,
+   "cache_read": 1099,
+   "cache_write": 7145,
+   "output_tokens": 748,
+   "cost_usd": 0.0723478,
+   "answer": {
+    "answer": "The shared edge is A\u2013C, and it belongs to two triangles, ABC and ADC. In each triangle, the opposite angle sits at the one corner that isn't on the shared edge: B in the top triangle and D in the bottom one. Those are the arcs drawn at B and D. For the 143.1\u00b0 value, use the kite's coordinates. From B, the vectors to A and C are $(-3,-1)$ and $(3,-1)$, so $\\cos\\theta = \\frac{-9+1}{10} = -0.8$, which gives $\\theta \\approx 143.1^\\circ$. D gives the same value by symmetry.",
+    "spoken": "The shared edge is A to C, and it belongs to two triangles, A B C and A D C. In each triangle, the opposite angle sits at the one corner that isn't on that edge. That's B on top and D on the bottom. Measure the angle at B between the lines to A and C and you get about one hundred forty-three degrees. D gets the same angle by symmetry.",
+    "see_beat": "s4b5"
+   }
+  }
+ ]
+}

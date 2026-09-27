@@ -1,0 +1,368 @@
+{
+ "i": 4,
+ "request": "Music theory for guitar",
+ "summary": {
+  "action": "new_subject",
+  "topic": "Music theory",
+  "context": "Wants to learn music theory as applied to the guitar",
+  "anchor": "(top level)",
+  "new_root": "Music Theory",
+  "n_created": 36,
+  "moves": [],
+  "links": [
+   "Music Theory > Intervals and Scales > CAGED System -builds_on-> Music Theory > Chords > Open and Barre Chord Shapes  [CAGED shapes are the open chords moved up the neck.]",
+   "Music Theory > Keys and Chord Progressions > Diatonic Chords and Roman Numerals -builds_on-> Music Theory > Intervals and Scales > The Major Scale  [Diatonic chords come from stacking notes of the major scale.]",
+   "Music Theory > Modes and Improvisation > Arpeggios and Target Notes -builds_on-> Music Theory > Chords > Seventh Chords  [Target notes are the chord tones of the underlying chords.]",
+   "Music Theory > Modes and Improvisation > Modes of the Major Scale -related-> Music Theory > Keys and Chord Progressions > Diatonic Chords and Roman Numerals  [Each mode matches one diatonic chord of the key.]",
+   "Music Theory > Modes and Improvisation > Ear Training for Guitarists -builds_on-> Music Theory > Intervals and Scales > Intervals  [Recognizing intervals by ear is where ear training starts.]",
+   "Music Theory > Keys and Chord Progressions > Common Chord Progressions -related-> Music Theory > Intervals and Scales > Pentatonic and Blues Scales  [The 12-bar blues is the classic setting for blues scales.]"
+  ],
+  "confidence": 0.9,
+  "related": [],
+  "alternatives": [
+   {
+    "action": "new_subject",
+    "anchor_id": null,
+    "why_not": "A 'Guitar' subject with music theory as one of its areas would be narrower than what was asked. The request is for music theory, with the guitar as the way to learn it."
+   }
+  ],
+  "rationale": "Nothing in the library covers music, guitar or music theory: the existing subjects are cooking, private equity, 3D printing and US income tax. None of them contains music theory, and music theory doesn't contain any of them, so it becomes a new top-level subject. The 'for guitar' framing is the learner's purpose, so the subject will be tailored to guitar."
+ },
+ "info": {
+  "locate": {
+   "rounds": 1,
+   "prompt_chars": [
+    5868
+   ],
+   "latency_s": 6.5,
+   "expanded": []
+  },
+  "generate": {
+   "fixups": 1,
+   "prompt_chars": 8405,
+   "first_problems": [
+    "fretboard-note-map 'Learning Notes on the Fretboard' duplicates new node notes-and-fretboard"
+   ],
+   "fix_problems": [],
+   "warnings": [],
+   "latency_s": 55.4,
+   "subtree": {
+    "nodes": [
+     {
+      "key": "music-theory",
+      "parent": null,
+      "title": "Music Theory",
+      "summary": "How notes, rhythm, scales, chords and keys work together, learned through the guitar fretboard.",
+      "difficulty": 1
+     },
+     {
+      "key": "notes-and-fretboard",
+      "parent": "music-theory",
+      "title": "Notes and the Fretboard",
+      "summary": "The basic building blocks of pitch and how they are laid out across the guitar neck.",
+      "difficulty": 1
+     },
+     {
+      "key": "musical-alphabet",
+      "parent": "notes-and-fretboard",
+      "title": "Musical Alphabet and Accidentals",
+      "summary": "The seven note names, sharps and flats, and the half and whole steps between the twelve notes.",
+      "difficulty": 1
+     },
+     {
+      "key": "standard-tuning",
+      "parent": "notes-and-fretboard",
+      "title": "Standard Guitar Tuning",
+      "summary": "Why the strings are tuned E-A-D-G-B-E and how the major-third quirk on the B string shapes every pattern.",
+      "difficulty": 1
+     },
+     {
+      "key": "fretboard-note-map",
+      "parent": "notes-and-fretboard",
+      "title": "Octave Shapes and Fret Landmarks",
+      "summary": "Finding any note on any string using fret-marker landmarks, octave shapes and the 12th-fret repeat.",
+      "difficulty": 2
+     },
+     {
+      "key": "tab-and-notation",
+      "parent": "notes-and-fretboard",
+      "title": "Tablature and Standard Notation",
+      "summary": "Reading guitar tab and the treble staff, and what each system shows or leaves out.",
+      "difficulty": 1
+     },
+     {
+      "key": "rhythm-and-meter",
+      "parent": "music-theory",
+      "title": "Rhythm and Meter",
+      "summary": "How music is organized in time, from beats and note values to grooves a guitarist plays.",
+      "difficulty": 1
+     },
+     {
+      "key": "note-values",
+      "parent": "rhythm-and-meter",
+      "title": "Note Values and Rests",
+      "summary": "Whole, half, quarter, eighth and sixteenth notes, dots and ties, and their matching rests.",
+      "difficulty": 1
+     },
+     {
+      "key": "time-signatures",
+      "parent": "rhythm-and-meter",
+      "title": "Time Signatures",
+      "summary": "How beats are grouped into bars in simple and compound meters such as 4/4, 3/4 and 6/8.",
+      "difficulty": 1
+     },
+     {
+      "key": "strumming-subdivision",
+      "parent": "rhythm-and-meter",
+      "title": "Subdivision and Strumming Patterns",
+      "summary": "Counting eighths and sixteenths and using a steady down-up strumming hand to lock in rhythm.",
+      "difficulty": 2
+     },
+     {
+      "key": "syncopation-swing",
+      "parent": "rhythm-and-meter",
+      "title": "Syncopation and Swing",
+      "summary": "Accenting off-beats and playing swung or shuffled feels common in blues, funk and jazz.",
+      "difficulty": 2
+     },
+     {
+      "key": "intervals-and-scales",
+      "parent": "music-theory",
+      "title": "Intervals and Scales",
+      "summary": "The distances between notes and the scales built from them, as shapes under the fingers.",
+      "difficulty": 2
+     },
+     {
+      "key": "intervals",
+      "parent": "intervals-and-scales",
+      "title": "Intervals",
+      "summary": "Naming the distance between two notes, from minor second to octave, and how each one sounds.",
+      "difficulty": 2
+     },
+     {
+      "key": "interval-shapes",
+      "parent": "intervals-and-scales",
+      "title": "Interval Shapes on Guitar",
+      "summary": "The movable fingering shapes each interval makes across adjacent strings.",
+      "difficulty": 2
+     },
+     {
+      "key": "major-scale",
+      "parent": "intervals-and-scales",
+      "title": "The Major Scale",
+      "summary": "The whole-half step formula of the major scale and its one-octave and full-neck fingerings.",
+      "difficulty": 2
+     },
+     {
+      "key": "minor-scales",
+      "parent": "intervals-and-scales",
+      "title": "Minor Scales",
+      "summary": "Natural, harmonic and melodic minor scales and how they differ from major.",
+      "difficulty": 2
+     },
+     {
+      "key": "pentatonic-blues",
+      "parent": "intervals-and-scales",
+      "title": "Pentatonic and Blues Scales",
+      "summary": "The five-note scales and added blue note behind most rock and blues guitar, with their five box positions.",
+      "difficulty": 2
+     },
+     {
+      "key": "caged-system",
+      "parent": "intervals-and-scales",
+      "title": "CAGED System",
+      "summary": "Linking five open-chord shapes into a map that connects chords and scales across the whole neck.",
+      "difficulty": 3
+     },
+     {
+      "key": "chords",
+      "parent": "music-theory",
+      "title": "Chords",
+      "summary": "How chords are built from stacked intervals and played as guitar voicings.",
+      "difficulty": 2
+     },
+     {
+      "key": "triads",
+      "parent": "chords",
+      "title": "Triads",
+      "summary": "Major, minor, diminished and augmented three-note chords and their formulas.",
+      "difficulty": 2
+     },
+     {
+      "key": "open-barre-chords",
+      "parent": "chords",
+      "title": "Open and Barre Chord Shapes",
+      "summary": "Common open-position chords and the E- and A-shape barre chords that move them anywhere on the neck.",
+      "difficulty": 1
+     },
+     {
+      "key": "power-chords",
+      "parent": "chords",
+      "title": "Power Chords",
+      "summary": "Root-and-fifth dyads used in rock and why they work with distortion.",
+      "difficulty": 1
+     },
+     {
+      "key": "seventh-chords",
+      "parent": "chords",
+      "title": "Seventh Chords",
+      "summary": "Major 7, dominant 7, minor 7 and half-diminished chords and their guitar voicings.",
+      "difficulty": 2
+     },
+     {
+      "key": "extended-chords",
+      "parent": "chords",
+      "title": "Extended and Altered Chords",
+      "summary": "Adding 9ths, 11ths, 13ths, suspensions and altered tones for richer harmony.",
+      "difficulty": 3
+     },
+     {
+      "key": "inversions-voicings",
+      "parent": "chords",
+      "title": "Inversions and Chord Voicings",
+      "summary": "Rearranging chord tones across string sets to create smooth voice leading and triad shapes up the neck.",
+      "difficulty": 3
+     },
+     {
+      "key": "keys-and-progressions",
+      "parent": "music-theory",
+      "title": "Keys and Chord Progressions",
+      "summary": "How chords belong to keys and move from one to the next to form songs.",
+      "difficulty": 2
+     },
+     {
+      "key": "circle-of-fifths",
+      "parent": "keys-and-progressions",
+      "title": "Key Signatures and the Circle of Fifths",
+      "summary": "How sharps and flats define keys and how the circle of fifths relates them.",
+      "difficulty": 2
+     },
+     {
+      "key": "diatonic-harmony",
+      "parent": "keys-and-progressions",
+      "title": "Diatonic Chords and Roman Numerals",
+      "summary": "Harmonizing the major scale into seven chords and naming them by function with Roman numerals.",
+      "difficulty": 2
+     },
+     {
+      "key": "common-progressions",
+      "parent": "keys-and-progressions",
+      "title": "Common Chord Progressions",
+      "summary": "Progressions such as I-IV-V, I-V-vi-IV, ii-V-I and the 12-bar blues, and how songs use them.",
+      "difficulty": 2
+     },
+     {
+      "key": "capo-transposing",
+      "parent": "keys-and-progressions",
+      "title": "Capo Use and Transposing",
+      "summary": "Moving songs to new keys by shifting chord numbers or clamping a capo while keeping open shapes.",
+      "difficulty": 2
+     },
+     {
+      "key": "cadences-modulation",
+      "parent": "keys-and-progressions",
+      "title": "Cadences and Modulation",
+      "summary": "How phrases resolve and how songs borrow chords or change key.",
+      "difficulty": 3
+     },
+     {
+      "key": "improvisation",
+      "parent": "music-theory",
+      "title": "Modes and Improvisation",
+      "summary": "Applying scales and chords to create melodies and solos over chord changes.",
+      "difficulty": 3
+     },
+     {
+      "key": "modes",
+      "parent": "improvisation",
+      "title": "Modes of the Major Scale",
+      "summary": "The seven modes from Ionian to Locrian, their characteristic notes and guitar fingerings.",
+      "difficulty": 3
+     },
+     {
+      "key": "chord-scale",
+      "parent": "improvisation",
+      "title": "Chord-Scale Relationships",
+      "summary": "Choosing which scale or mode fits a given chord or progression.",
+      "difficulty": 3
+     },
+     {
+      "key": "arpeggios-target-notes",
+      "parent": "improvisation",
+      "title": "Arpeggios and Target Notes",
+      "summary": "Outlining chord tones in a solo and landing on them to make lines follow the changes.",
+      "difficulty": 3
+     },
+     {
+      "key": "ear-training",
+      "parent": "improvisation",
+      "title": "Ear Training for Guitarists",
+      "summary": "Recognizing intervals, chord qualities and progressions by ear to learn songs and improvise freely.",
+      "difficulty": 2
+     }
+    ],
+    "links": [
+     {
+      "src": "caged-system",
+      "dst": "open-barre-chords",
+      "kind": "builds_on",
+      "why": "CAGED shapes are the open chords moved up the neck."
+     },
+     {
+      "src": "diatonic-harmony",
+      "dst": "major-scale",
+      "kind": "builds_on",
+      "why": "Diatonic chords come from stacking notes of the major scale."
+     },
+     {
+      "src": "arpeggios-target-notes",
+      "dst": "seventh-chords",
+      "kind": "builds_on",
+      "why": "Target notes are the chord tones of the underlying chords."
+     },
+     {
+      "src": "modes",
+      "dst": "diatonic-harmony",
+      "kind": "related",
+      "why": "Each mode matches one diatonic chord of the key."
+     },
+     {
+      "src": "ear-training",
+      "dst": "intervals",
+      "kind": "builds_on",
+      "why": "Recognizing intervals by ear is where ear training starts."
+     },
+     {
+      "src": "common-progressions",
+      "dst": "pentatonic-blues",
+      "kind": "related",
+      "why": "The 12-bar blues is the classic setting for blues scales."
+     }
+    ]
+   }
+  }
+ },
+ "wall_s": 61.9,
+ "calls": [
+  {
+   "label": "locate_full",
+   "duration_s": 6.48,
+   "output_tokens": 490,
+   "prompt_tokens": 5941
+  },
+  {
+   "label": "generate",
+   "duration_s": 32.97,
+   "output_tokens": 3695,
+   "prompt_tokens": 6637
+  },
+  {
+   "label": "generate_fix",
+   "duration_s": 22.28,
+   "output_tokens": 3253,
+   "prompt_tokens": 10605
+  }
+ ],
+ "library_nodes_before": 165,
+ "library_nodes_after": 201
+}

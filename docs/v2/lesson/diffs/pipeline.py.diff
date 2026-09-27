@@ -1,0 +1,204 @@
+--- /private/tmp/claude-501/-Users-luke-Atlas-Projects-ed-u/a75e8904-63bc-4245-9a14-7ac0ff0fd8b8/scratchpad/v2/lesson/orig/edu/pipeline.py	2026-09-25 12:58:41
++++ /private/tmp/claude-501/-Users-luke-Atlas-Projects-ed-u/a75e8904-63bc-4245-9a14-7ac0ff0fd8b8/scratchpad/v2/lesson/src/edu/pipeline.py	2026-09-25 13:28:26
+@@ -15,7 +15,7 @@
+ from collections.abc import Callable
+ from pathlib import Path
+ 
+-from edu import config, llm, tts
++from edu import config, llm, narration
+ from edu.render import media, runner, static_check
+ from edu.schemas import (
+     AnswerKeyEntry,
+@@ -31,7 +31,6 @@
+ log = logging.getLogger(__name__)
+ 
+ PROMPTS = Path(__file__).parent / "prompts"
+-TTS_PARALLEL = 6
+ MAX_REPAIRS = 4
+ FPS = runner.QUALITIES[config.RENDER_QUALITY][2]
+ 
+@@ -56,26 +55,36 @@
+     return json.loads(path.read_text())
+ 
+ 
++LESSON_KINDS = {
++    "concept": "concept (one idea): 5 to 8 minutes, 3 to 5 scenes, 650 to 1050 words of narration",
++    "overview": "overview (a map of its child topics): 2 to 4 minutes, 2 or 3 scenes, 280 to 520 words of narration",
++}
++
++
+ def _context_text(context: dict) -> str:
+     node = context["node"]
+     lines = [
+         f"Node to teach: {node['title']}",
++        f"Lesson kind: {LESSON_KINDS[node['kind']]}",
++        f"Difficulty: {node['difficulty']}",
++        f"Where it sits: {' > '.join([*node.get('path', []), node['title']])}",
+         f"Summary: {node.get('summary') or '(none)'}",
+         "Learning goals:",
+         *[f"- {g}" for g in node.get("learning_goals") or []],
+-        "",
+-        "Prerequisite ancestors (depth 1 = direct prerequisite):",
+     ]
+-    ancestors = context.get("ancestors") or []
+-    for a in ancestors:
++    if context.get("learner_note"):
++        lines += ["", f"What the learner said when adding this subject: {context['learner_note']}"]
++    lines += ["", "Builds on:"]
++    for a in context.get("builds_on") or []:
+         status = "LEARNED" if a.get("state") == "learned" else "not yet learned"
+-        lines.append(f"- [{status}] {a['title']} (depth {a.get('depth', '?')}): {a.get('summary') or ''}")
+-    if not ancestors:
+-        lines.append("- (none)")
+-    dependents = context.get("dependents") or []
+-    lines += ["", "Topics that build on this one next:", *[f"- {d['title']}" for d in dependents]]
+-    if not dependents:
+-        lines.append("- (none yet)")
++        lines.append(f"- [{status}] {a['title']}: {a.get('summary') or ''}")
++    if not context.get("builds_on"):
++        lines.append("- (nothing yet)")
++    if context.get("children"):
++        lines += ["", "Child topics (each has its own lesson; this overview maps them):"]
++        lines += [f"- {c['title']}: {c.get('summary') or ''}" for c in context["children"]]
++    lines += ["", "Sibling topics (their own lessons; do not teach them here):"]
++    lines += [f"- {s['title']}" for s in context.get("siblings") or []] or ["- (none)"]
+     return "\n".join(lines)
+ 
+ 
+@@ -167,31 +176,28 @@
+ 
+ 
+ 
+-async def _tts_stage(lesson_dir: Path, plan: LessonPlan, ev: Callable) -> dict[str, float]:
++async def _tts_stage(lesson_dir: Path, plan: LessonPlan, ev: Callable) -> dict[str, dict]:
++    """Narrate every beat one sentence at a time; write each scene's beats.json and audio/narration.json.
++    Returns {beat_id: {"duration", "sentences": [{"start", "end", "text"}]}}."""
+     audio_dir = lesson_dir / "audio"
+-    beats = [b for s in plan.scenes for b in s.beats]
+-    todo = [b for b in beats if not (audio_dir / f"{b.id}.wav").exists()]
+-    if todo:
+-        ev("tts", "start", f"Narrating {len(todo)} of {len(beats)} beats")
+-    slots = asyncio.Semaphore(TTS_PARALLEL)
+-
+-    async def one(beat) -> float:
+-        wav = audio_dir / f"{beat.id}.wav"
+-        if wav.exists():
+-            return await tts.duration(wav)
+-        async with slots:
+-            return await tts.synthesize(beat.narration, wav)
+-
+-    durations = dict(zip([b.id for b in beats], await asyncio.gather(*(one(b) for b in beats))))
++    done = audio_dir / "narration.json"
++    if done.exists():
++        return _read_json(done)["beats"]
++    beats = [(b.id, b.sentences) for s in plan.scenes for b in s.beats]
++    ev("tts", "start", f"Narrating {sum(len(s) for _, s in beats)} sentences in {len(beats)} beats")
++    timing, stats = await narration.narrate(beats, audio_dir)
+     for scene in plan.scenes:
+         _write_json(lesson_dir / "scenes" / scene.id / "beats.json", {
+             "fps": FPS,
+             "beats": [
+-                {"id": b.id, "audio": f"../../audio/{b.id}.wav", "duration": durations[b.id]} for b in scene.beats
++                {"id": b.id, "audio": f"../../audio/{b.id}.wav", "duration": timing[b.id]["duration"],
++                 "sentences": [{"start": c["start"], "end": c["end"]} for c in timing[b.id]["sentences"]]}
++                for b in scene.beats
+             ],
+         })
+-    ev("tts", "done", f"{sum(durations.values()):.0f} s of narration")
+-    return durations
++    _write_json(done, {"stats": stats, "beats": timing})
++    ev("tts", "done", f"{stats['narration_s']:.0f} s of narration at {stats['narration_wpm']:.0f} words per minute")
++    return timing
+ 
+ 
+ def scene_system() -> str:
+@@ -200,7 +206,7 @@
+     return (PROMPTS / "scene.md").read_text().replace("<<EDSCENE_API>>", doc)
+ 
+ 
+-def _brief(plan: LessonPlan, scene: ScenePlan, durations: dict[str, float], scene_class: str) -> str:
++def _brief(plan: LessonPlan, scene: ScenePlan, timing: dict[str, dict], scene_class: str) -> str:
+     i = plan.scenes.index(scene)
+     pauses: dict[str, Checkpoint] = {c.after_beat: c for c in plan.checkpoints}
+     lines = [
+@@ -218,10 +224,14 @@
+                   plan.shared_setup]
+     lines += ["", "Color roles (use exactly these colors for these things):"]
+     lines += [f"- {r.symbol}: {r.color} ({r.meaning})" for r in plan.color_roles]
+-    total = sum(durations[b.id] for b in scene.beats)
+-    lines += ["", f"Beats, in order ({total:.1f} s of narration):"]
++    total = sum(timing[b.id]["duration"] for b in scene.beats)
++    lines += ["", f"Beats, in order ({total:.1f} s of narration). Times are seconds from the start of the beat:"]
+     for b in scene.beats:
+-        lines += ["", f"{b.id} (d = {durations[b.id]:.2f} s)", f"Narration: {b.narration}", f"Visual: {b.visual}"]
++        t = timing[b.id]
++        lines += ["", f"{b.id} (d = {t['duration']:.2f} s, diagram: {b.diagram})"]
++        lines += [f"  sentence {k} [{c['start']:.2f} to {c['end']:.2f} s]: {c['text']}"
++                  for k, c in enumerate(t["sentences"], 1)]
++        lines.append(f"  Visual: {b.visual}")
+         cp = pauses.get(b.id)
+         if cp and cp.kind == "prediction":
+             lines.append(
+@@ -237,13 +247,13 @@
+     """Codegen, static check, probe, repair, render and frame QA for one scene directory."""
+ 
+     def __init__(self, lesson_dir: Path, lesson_id: str, plan: LessonPlan, scene: ScenePlan,
+-                 durations: dict[str, float], system: str, ev: Callable):
++                 timing: dict[str, dict], system: str, ev: Callable):
+         self.dir = lesson_dir / "scenes" / scene.id
+         self.lesson_id = lesson_id
+         self.scene = scene
+         self.cls = f"{scene.id.upper()}Scene"
+         self.beat_ids = [b.id for b in scene.beats]
+-        self.brief = _brief(plan, scene, durations, self.cls)
++        self.brief = _brief(plan, scene, timing, self.cls)
+         self.system = system
+         self.ev = lambda status, message: ev("scenes", status, message, scene.id)
+         path = self.dir / "attempts.json"
+@@ -375,7 +385,8 @@
+         lines = [f"Scene: {self.scene.title}. Goal: {self.scene.goal}",
+                  "The images are in beat order, one per beat, each taken at the end of its beat."]
+         for n, b in enumerate(self.scene.beats, 1):
+-            lines += ["", f"Image {n}: beat {b.id}", f"Narration: {b.narration}", f"Intended picture: {b.visual}"]
++            lines += ["", f"Image {n}: beat {b.id}", f"Narration: {b.narration}", f"Diagram: {b.diagram}",
++                      f"Intended picture: {b.visual}"]
+         review = await llm.structured(
+             label="frame_qa", system=_FRAME_QA_SYSTEM, prompt="\n".join(lines), schema=FrameReview, images=frames,
+             effort="medium", lesson_id=self.lesson_id,
+@@ -411,10 +422,10 @@
+         await self._frames()
+ 
+ 
+-async def _scenes_stage(lesson_dir: Path, lesson_id: str, plan: LessonPlan, durations: dict[str, float],
++async def _scenes_stage(lesson_dir: Path, lesson_id: str, plan: LessonPlan, timing: dict[str, dict],
+                         ev: Callable) -> None:
+     system = scene_system()
+-    builders = [_SceneBuilder(lesson_dir, lesson_id, plan, s, durations, system, ev) for s in plan.scenes]
++    builders = [_SceneBuilder(lesson_dir, lesson_id, plan, s, timing, system, ev) for s in plan.scenes]
+     todo = [b for b in builders if not b.done()]
+     if not todo:
+         return
+@@ -450,9 +461,10 @@
+         await asyncio.to_thread(media.pad_audio_to_video, sdir / "render.mp4", padded)
+         length = await asyncio.to_thread(media.duration, padded)
+         timings = {b["id"]: b for b in _read_json(sdir / "timings.json")["beats"]}
++        spoken = {b["id"]: b["sentences"] for b in _read_json(sdir / "beats.json")["beats"]}
+         for beat in scene.beats:
+             start, end = offset + timings[beat.id]["start"], offset + timings[beat.id]["end"]
+-            cues += media.caption_cues(start, end, beat.narration)
++            cues += media.sentence_cues(start, end, spoken[beat.id], beat.sentences)
+             beat_end[beat.id] = end
+         scenes.append({"id": scene.id, "title": scene.title, "start": round(offset, 3), "end": round(offset + length, 3)})
+         segments.append(padded)
+@@ -509,9 +521,9 @@
+     try:
+         plan = await _plan_stage(lesson_dir, lesson_id, context, ev)
+         stage = "tts"
+-        durations = await _tts_stage(lesson_dir, plan, ev)
++        timing = await _tts_stage(lesson_dir, plan, ev)
+         stage = "scenes"
+-        await _scenes_stage(lesson_dir, lesson_id, plan, durations, ev)
++        await _scenes_stage(lesson_dir, lesson_id, plan, timing, ev)
+         stage = "assemble"
+         await _assemble(lesson_dir, lesson_id, plan, context, ev)
+     except Exception as e:

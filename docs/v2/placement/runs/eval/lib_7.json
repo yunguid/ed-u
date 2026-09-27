@@ -1,0 +1,3613 @@
+{
+ "next_id": 343,
+ "nodes": [
+  {
+   "id": "n1",
+   "title": "Cooking",
+   "summary": "The craft and science of preparing food with heat, technique and seasoning, from basic kitchen skills to baking and world cuisines.",
+   "parent": null,
+   "difficulty": 1,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n2",
+   "title": "Kitchen Fundamentals",
+   "summary": "The core habits, tools and safety practices every cook needs before tackling recipes.",
+   "parent": "n1",
+   "difficulty": 1,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n3",
+   "title": "Ingredients",
+   "summary": "The main categories of foods cooks work with and how to choose, store and prepare them.",
+   "parent": "n1",
+   "difficulty": 1,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n4",
+   "title": "Cooking Methods",
+   "summary": "The ways heat is applied to food and the results each method produces.",
+   "parent": "n1",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n5",
+   "title": "Flavor and Seasoning",
+   "summary": "Building and balancing flavor so dishes taste complete.",
+   "parent": "n1",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n6",
+   "title": "Stocks, Sauces and Soups",
+   "summary": "Liquid foundations of cooking, from stocks to classic and modern sauces and soups.",
+   "parent": "n1",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n7",
+   "title": "Baking and Pastry",
+   "summary": "Oven-based cooking of breads, cakes and pastries where precision and chemistry matter most.",
+   "parent": "n1",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n8",
+   "title": "Food Science",
+   "summary": "The chemistry and physics explaining why cooking techniques work.",
+   "parent": "n1",
+   "difficulty": 3,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n9",
+   "title": "World Cuisines",
+   "summary": "Signature ingredients, techniques and dishes of major culinary traditions.",
+   "parent": "n1",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n10",
+   "title": "Kitchen Equipment",
+   "summary": "Essential knives, pans, pots and tools, and how materials like cast iron and stainless steel behave.",
+   "parent": "n2",
+   "difficulty": 1,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n11",
+   "title": "Knife Skills",
+   "summary": "Holding, sharpening and using a chef's knife safely, plus standard cuts like dice, julienne and chiffonade.",
+   "parent": "n2",
+   "difficulty": 1,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n12",
+   "title": "Mise en Place",
+   "summary": "Organizing and prepping ingredients before cooking so a dish comes together smoothly.",
+   "parent": "n2",
+   "difficulty": 1,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n13",
+   "title": "Measuring and Reading Recipes",
+   "summary": "Volume versus weight measurement, conversions, and how to interpret and scale a recipe.",
+   "parent": "n2",
+   "difficulty": 1,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n14",
+   "title": "Food Safety and Hygiene",
+   "summary": "Preventing foodborne illness through handwashing, cross-contamination control, safe temperatures and storage.",
+   "parent": "n2",
+   "difficulty": 1,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n15",
+   "title": "Vegetables and Fruit",
+   "summary": "Selecting, storing and preparing produce, and how different vegetables respond to cooking.",
+   "parent": "n3",
+   "difficulty": 1,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n16",
+   "title": "Meat, Poultry and Seafood",
+   "summary": "Cuts, tenderness, doneness and handling of animal proteins and fish.",
+   "parent": "n3",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n17",
+   "title": "Eggs and Dairy",
+   "summary": "How eggs, milk, butter, cream and cheese behave and are used in cooking.",
+   "parent": "n3",
+   "difficulty": 1,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n18",
+   "title": "Grains, Legumes and Pasta",
+   "summary": "Cooking rice, whole grains, beans, lentils and pasta to the right texture.",
+   "parent": "n3",
+   "difficulty": 1,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n19",
+   "title": "Herbs and Spices",
+   "summary": "Fresh and dried herbs, whole and ground spices, and how to toast, bloom and store them.",
+   "parent": "n3",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n20",
+   "title": "Heat Transfer in Cooking",
+   "summary": "How conduction, convection and radiation move heat into food and why it matters for technique.",
+   "parent": "n4",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n21",
+   "title": "Dry-Heat Cooking",
+   "summary": "Saut\u00e9ing, searing, roasting, grilling and broiling for browning and crisp surfaces.",
+   "parent": "n4",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n22",
+   "title": "Moist-Heat Cooking",
+   "summary": "Boiling, simmering, poaching and steaming with water or steam as the cooking medium.",
+   "parent": "n4",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n23",
+   "title": "Braising and Stewing",
+   "summary": "Combination methods that sear then cook slowly in liquid to tenderize tough cuts.",
+   "parent": "n4",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n24",
+   "title": "Frying",
+   "summary": "Shallow and deep frying, oil choice, temperature control and batters and breadings.",
+   "parent": "n4",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n25",
+   "title": "Salt and Seasoning",
+   "summary": "Types of salt, when to salt, brining and seasoning to taste.",
+   "parent": "n5",
+   "difficulty": 1,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n26",
+   "title": "Balancing Acid, Fat and Sweetness",
+   "summary": "Using acidity, richness and sweetness to brighten, round out and balance a dish.",
+   "parent": "n5",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n27",
+   "title": "Umami and Aromatics",
+   "summary": "Savory depth from ingredients like soy, parmesan and mushrooms, and aromatic bases such as mirepoix and soffritto.",
+   "parent": "n5",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n28",
+   "title": "Marinades and Rubs",
+   "summary": "Flavoring foods ahead of cooking with wet marinades, dry rubs and cures.",
+   "parent": "n5",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n29",
+   "title": "Stocks and Broths",
+   "summary": "Making white, brown, fish and vegetable stocks and extracting flavor and gelatin.",
+   "parent": "n6",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n30",
+   "title": "The Mother Sauces",
+   "summary": "B\u00e9chamel, velout\u00e9, espagnole, tomato and hollandaise, and the sauces derived from them.",
+   "parent": "n6",
+   "difficulty": 3,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n31",
+   "title": "Pan Sauces and Reductions",
+   "summary": "Deglazing, reducing and mounting with butter to make quick sauces from cooking juices.",
+   "parent": "n6",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n32",
+   "title": "Soups",
+   "summary": "Clear, pureed and cream soups and chowders, and how to build them from stock.",
+   "parent": "n6",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n33",
+   "title": "Leavening Agents",
+   "summary": "How yeast, baking soda, baking powder and steam make doughs and batters rise.",
+   "parent": "n7",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n34",
+   "title": "Bread Baking",
+   "summary": "Mixing, kneading, proofing, shaping and baking yeast breads, including sourdough.",
+   "parent": "n7",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n35",
+   "title": "Cakes and Cookies",
+   "summary": "Mixing methods like creaming and whisking, and baking tender cakes and cookies.",
+   "parent": "n7",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n36",
+   "title": "Pastry Doughs",
+   "summary": "Shortcrust, puff, choux and laminated doughs and the techniques behind flakiness.",
+   "parent": "n7",
+   "difficulty": 3,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n37",
+   "title": "Maillard Reaction and Caramelization",
+   "summary": "The browning reactions of proteins and sugars that create roasted, savory flavors.",
+   "parent": "n8",
+   "difficulty": 3,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n38",
+   "title": "Protein Denaturation and Coagulation",
+   "summary": "How heat, acid and agitation change proteins in meat, eggs and dairy.",
+   "parent": "n8",
+   "difficulty": 3,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n39",
+   "title": "Starch Gelatinization and Gluten",
+   "summary": "How starches thicken with heat and how gluten networks form in doughs.",
+   "parent": "n8",
+   "difficulty": 3,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n40",
+   "title": "Emulsions",
+   "summary": "Suspending fat in water, as in mayonnaise and vinaigrette, and keeping emulsions stable.",
+   "parent": "n8",
+   "difficulty": 3,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n41",
+   "title": "French Cuisine",
+   "summary": "The classical techniques and regional dishes that underpin Western professional cooking.",
+   "parent": "n9",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n42",
+   "title": "Italian Cuisine",
+   "summary": "Regional Italian cooking built on pasta, olive oil, simple sauces and seasonal produce.",
+   "parent": "n9",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n43",
+   "title": "East Asian Cuisines",
+   "summary": "Chinese, Japanese and Korean cooking, including stir-frying, fermentation and dashi.",
+   "parent": "n9",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n44",
+   "title": "South Asian Cuisines",
+   "summary": "Indian and neighboring cuisines built on spice blends, tempering and slow-cooked curries.",
+   "parent": "n9",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n45",
+   "title": "Latin American Cuisines",
+   "summary": "Mexican and South American cooking with corn, chiles, beans and bright salsas.",
+   "parent": "n9",
+   "difficulty": 2,
+   "context": "",
+   "request": "Cooking"
+  },
+  {
+   "id": "n46",
+   "title": "Private Equity",
+   "summary": "Investing in companies that are not publicly traded, usually through pooled funds that buy, improve and later sell businesses.",
+   "parent": "n282",
+   "difficulty": 1,
+   "context": "",
+   "request": "Private equity"
+  },
+  {
+   "id": "n47",
+   "title": "Private Equity Foundations",
+   "summary": "What private equity is, how its funds are organized and how the people running them are paid.",
+   "parent": "n46",
+   "difficulty": 1,
+   "context": "",
+   "request": "Private equity"
+  },
+  {
+   "id": "n48",
+   "title": "Fundraising and Investors",
+   "summary": "How private equity firms raise capital from institutions and what those investors expect in return.",
+   "parent": "n46",
+   "difficulty": 2,
+   "context": "",
+   "request": "Private equity"
+  },
+  {
+   "id": "n49",
+   "title": "Deal Sourcing and Due Diligence",
+   "summary": "How firms find target companies, test the investment case and decide whether to bid.",
+   "parent": "n46",
+   "difficulty": 2,
+   "context": "",
+   "request": "Private equity"
+  },
+  {
+   "id": "n50",
+   "title": "Valuation and Deal Structuring",
+   "summary": "How firms price a company, finance the purchase and set the terms of the deal.",
+   "parent": "n46",
+   "difficulty": 3,
+   "context": "",
+   "request": "Private equity"
+  },
+  {
+   "id": "n51",
+   "title": "Portfolio Value Creation",
+   "summary": "What private equity owners do during the holding period to grow a company's value.",
+   "parent": "n46",
+   "difficulty": 2,
+   "context": "",
+   "request": "Private equity"
+  },
+  {
+   "id": "n52",
+   "title": "Exits",
+   "summary": "The ways private equity firms sell or partly realize their investments to return cash to investors.",
+   "parent": "n46",
+   "difficulty": 2,
+   "context": "",
+   "request": "Private equity"
+  },
+  {
+   "id": "n53",
+   "title": "Performance Measurement",
+   "summary": "How private equity returns are measured, reported and compared with public markets.",
+   "parent": "n46",
+   "difficulty": 3,
+   "context": "",
+   "request": "Private equity"
+  },
+  {
+   "id": "n54",
+   "title": "Private vs Public Markets",
+   "summary": "How owning private companies differs from buying listed shares in liquidity, control and information.",
+   "parent": "n47",
+   "difficulty": 1,
+   "context": "",
+   "request": "Private equity"
+  },
+  {
+   "id": "n55",
+   "title": "Private Equity Strategies",
+   "summary": "The main styles of private investing: leveraged buyouts, growth equity, venture capital, distressed and special situations.",
+   "parent": "n47",
+   "difficulty": 1,
+   "context": "",
+   "request": "Private equity"
+  },
+  {
+   "id": "n56",
+   "title": "GP and LP Fund Structure",
+   "summary": "How a general partner manages a closed-end limited partnership funded by limited partners over a ten-year life.",
+   "parent": "n47",
+   "difficulty": 2,
+   "context": "",
+   "request": "Private equity"
+  },
+  {
+   "id": "n57",
+   "title": "Management Fees and Carried Interest",
+   "summary": "The classic 2-and-20 pay model, hurdle rates, catch-up provisions and European versus American waterfalls.",
+   "parent": "n47",
+   "difficulty": 2,
+   "context": "",
+   "request": "Private equity"
+  },
+  {
+   "id": "n58",
+   "title": "Limited Partner Investors",
+   "summary": "The pension funds, endowments, sovereign wealth funds and family offices that supply private equity capital, and why they do.",
+   "parent": "n48",
+   "difficulty": 1,
+   "context": "",
+   "request": "Private equity"
+  },
+  {
+   "id": "n59",
+   "title": "Fund Raising Process",
+   "summary": "Track records, placement agents, first and final closes, and capital commitments versus capital calls.",
+   "parent": "n48",
+   "difficulty": 2,
+   "context": "",
+   "request": "Private equity"
+  },
+  {
+   "id": "n60",
+   "title": "Limited Partnership Agreement",
+   "summary": "The key legal terms governing a fund, including investment period, key-person clauses and side letters.",
+   "parent": "n48",
+   "difficulty": 3,
+   "context": "",
+   "request": "Private equity"
+  },
+  {
+   "id": "n61",
+   "title": "Secondaries and Co-Investments",
+   "summary": "How investors trade existing fund stakes, use continuation funds and invest directly alongside a fund.",
+   "parent": "n48",
+   "difficulty": 3,
+   "context": "",
+   "request": "Private equity"
+  },
+  {
+   "id": "n62",
+   "title": "Deal Sourcing",
+   "summary": "Finding targets through investment banks, auctions, proprietary networks and thematic research.",
+   "parent": "n49",
+   "difficulty": 1,
+   "context": "",
+   "request": "Private equity"
+  },
+  {
+   "id": "n63",
+   "title": "Investment Thesis and Screening",
+   "summary": "What makes a good buyout candidate and how an investment thesis is built and presented to an investment committee.",
+   "parent": "n49",
+   "difficulty": 2,
+   "context": "",
+   "request": "Private equity"
+  },
+  {
+   "id": "n64",
+   "title": "Financial Due Diligence",
+   "summary": "Quality-of-earnings analysis, normalized EBITDA, working capital and net debt adjustments.",
+   "parent": "n49",
+   "difficulty": 3,
+   "context": "",
+   "request": "Private equity"
+  },
+  {
+   "id": "n65",
+   "title": "Commercial and Operational Due Diligence",
+   "summary": "Assessing the target's market, competitive position, customers and operations to test the growth plan.",
+   "parent": "n49",
+   "difficulty": 3,
+   "context": "",
+   "request": "Private equity"
+  },
+  {
+   "id": "n66",
+   "title": "Valuing Private Companies",
+   "summary": "Using EBITDA multiples, comparable transactions and discounted cash flow to value a target without a share price.",
+   "parent": "n50",
+   "difficulty": 2,
+   "context": "",
+   "request": "Private equity"
+  },
+  {
+   "id": "n67",
+   "title": "Leveraged Buyout Model",
+   "summary": "Building the LBO model that links purchase price, debt paydown and exit multiple to projected returns.",
+   "parent": "n50",
+   "difficulty": 3,
+   "context": "",
+   "request": "Private equity"
+  },
+  {
+   "id": "n68",
+   "title": "Acquisition Debt Financing",
+   "summary": "Senior loans, high-yield bonds, mezzanine and private credit, plus covenants and leverage levels.",
+   "parent": "n50",
+   "difficulty": 3,
+   "context": "",
+   "request": "Private equity"
+  },
+  {
+   "id": "n69",
+   "title": "Purchase Agreements and Deal Terms",
+   "summary": "Locked-box versus completion accounts, warranties, earn-outs and other terms in the sale agreement.",
+   "parent": "n50",
+   "difficulty": 4,
+   "context": "",
+   "request": "Private equity"
+  },
+  {
+   "id": "n70",
+   "title": "Sources of Buyout Returns",
+   "summary": "Breaking returns into earnings growth, multiple expansion and debt paydown.",
+   "parent": "n51",
+   "difficulty": 2,
+   "context": "",
+   "request": "Private equity"
+  },
+  {
+   "id": "n71",
+   "title": "Operational Improvement",
+   "summary": "The 100-day plan, cost programs, pricing, and operating partners who help management deliver.",
+   "parent": "n51",
+   "difficulty": 2,
+   "context": "",
+   "request": "Private equity"
+  },
+  {
+   "id": "n72",
+   "title": "Buy-and-Build Strategy",
+   "summary": "Growing a platform company through add-on acquisitions and integrating them.",
+   "parent": "n51",
+   "difficulty": 3,
+   "context": "",
+   "request": "Private equity"
+  },
+  {
+   "id": "n73",
+   "title": "Governance and Management Incentives",
+   "summary": "Active boards, management equity plans and sweet equity that align executives with owners.",
+   "parent": "n51",
+   "difficulty": 3,
+   "context": "",
+   "request": "Private equity"
+  },
+  {
+   "id": "n74",
+   "title": "ESG in Private Equity",
+   "summary": "How environmental, social and governance factors shape diligence, ownership and reporting.",
+   "parent": "n51",
+   "difficulty": 2,
+   "context": "",
+   "request": "Private equity"
+  },
+  {
+   "id": "n75",
+   "title": "Trade Sale to a Strategic Buyer",
+   "summary": "Selling the company to a corporation in the same or an adjacent industry.",
+   "parent": "n52",
+   "difficulty": 2,
+   "context": "",
+   "request": "Private equity"
+  },
+  {
+   "id": "n76",
+   "title": "Secondary Buyout",
+   "summary": "Selling a portfolio company to another private equity firm, and the debate over its merits.",
+   "parent": "n52",
+   "difficulty": 2,
+   "context": "",
+   "request": "Private equity"
+  },
+  {
+   "id": "n77",
+   "title": "IPO Exit",
+   "summary": "Listing a portfolio company on a stock exchange and selling down the stake over time.",
+   "parent": "n52",
+   "difficulty": 3,
+   "context": "",
+   "request": "Private equity"
+  },
+  {
+   "id": "n78",
+   "title": "Dividend Recapitalization",
+   "summary": "Borrowing against a portfolio company to pay a dividend and return cash before a full exit.",
+   "parent": "n52",
+   "difficulty": 3,
+   "context": "",
+   "request": "Private equity"
+  },
+  {
+   "id": "n79",
+   "title": "Internal Rate of Return",
+   "summary": "The time-weighted return measure used for funds and deals, and its pitfalls such as subscription lines.",
+   "parent": "n53",
+   "difficulty": 2,
+   "context": "",
+   "request": "Private equity"
+  },
+  {
+   "id": "n80",
+   "title": "MOIC, TVPI and DPI",
+   "summary": "Multiple-based measures of money returned, total value and cash actually distributed.",
+   "parent": "n53",
+   "difficulty": 2,
+   "context": "",
+   "request": "Private equity"
+  },
+  {
+   "id": "n81",
+   "title": "The J-Curve",
+   "summary": "Why fund returns dip early from fees and costs before rising as investments mature and exit.",
+   "parent": "n53",
+   "difficulty": 2,
+   "context": "",
+   "request": "Private equity"
+  },
+  {
+   "id": "n82",
+   "title": "Public Market Equivalent",
+   "summary": "Benchmarking private equity against public indices with PME methods and quartile rankings.",
+   "parent": "n53",
+   "difficulty": 4,
+   "context": "",
+   "request": "Private equity"
+  },
+  {
+   "id": "n83",
+   "title": "3D Printing",
+   "summary": "Building physical objects layer by layer from digital models, focused on desktop filament printing with a Bambu Lab printer.",
+   "parent": null,
+   "difficulty": 1,
+   "context": "Learning 3D printing; owns a Bambu Lab printer",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n84",
+   "title": "Additive Manufacturing Basics",
+   "summary": "The core ideas behind additive manufacturing and how a desktop filament printer turns a model into an object.",
+   "parent": "n83",
+   "difficulty": 1,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n85",
+   "title": "Bambu Lab Printers",
+   "summary": "The features, ecosystem and built-in automation of Bambu Lab's printer family.",
+   "parent": "n83",
+   "difficulty": 1,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n86",
+   "title": "Filament Materials",
+   "summary": "The plastics used in FDM printing, their properties, print settings and ideal uses.",
+   "parent": "n83",
+   "difficulty": 1,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n87",
+   "title": "Slicing",
+   "summary": "Turning a 3D model into printer instructions and choosing the settings that control quality, strength and speed.",
+   "parent": "n83",
+   "difficulty": 2,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n88",
+   "title": "3D Models and Design",
+   "summary": "Finding, creating and preparing 3D models that print well.",
+   "parent": "n83",
+   "difficulty": 2,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n89",
+   "title": "Troubleshooting and Maintenance",
+   "summary": "Diagnosing failed prints and keeping the printer in good working order.",
+   "parent": "n83",
+   "difficulty": 2,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n90",
+   "title": "Post-Processing",
+   "summary": "Finishing printed parts to improve appearance, strength and function.",
+   "parent": "n83",
+   "difficulty": 2,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n91",
+   "title": "Additive Manufacturing Technologies",
+   "summary": "An overview of FDM, resin (SLA/MSLA) and powder (SLS) printing and what each is good for.",
+   "parent": "n84",
+   "difficulty": 1,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n92",
+   "title": "Fused Deposition Modeling",
+   "summary": "How melted plastic is extruded through a nozzle and stacked layer by layer to form a part.",
+   "parent": "n84",
+   "difficulty": 1,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n93",
+   "title": "FDM Printer Anatomy",
+   "summary": "The parts of a filament printer: extruder, hotend, nozzle, build plate, enclosure and motion system.",
+   "parent": "n84",
+   "difficulty": 1,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n94",
+   "title": "Model-to-Print Workflow",
+   "summary": "The end-to-end path from 3D model to slicing, G-code, printing and finishing a part.",
+   "parent": "n84",
+   "difficulty": 1,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n95",
+   "title": "Bambu Lab Printer Lineup",
+   "summary": "How the A1 mini, A1, P1S, X1 Carbon and H2D compare in build volume, enclosure and features.",
+   "parent": "n85",
+   "difficulty": 1,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n96",
+   "title": "Automatic Material System (AMS)",
+   "summary": "Bambu's filament changer: loading spools, RFID filament detection, auto-refill and multicolor feeding.",
+   "parent": "n85",
+   "difficulty": 2,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n97",
+   "title": "Bambu Lab Auto-Calibration",
+   "summary": "What the printer's automatic bed leveling, vibration compensation and flow dynamics calibration do and when to run them.",
+   "parent": "n85",
+   "difficulty": 2,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n98",
+   "title": "Bambu Handy and LAN Mode",
+   "summary": "Monitoring and sending prints via the Bambu Handy app and cloud, versus local LAN-only operation.",
+   "parent": "n85",
+   "difficulty": 2,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n99",
+   "title": "Bambu Lab Firmware Updates",
+   "summary": "Keeping printer and AMS firmware current and understanding what updates change.",
+   "parent": "n85",
+   "difficulty": 2,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n100",
+   "title": "PLA Filament",
+   "summary": "The easiest beginner material: low warping and crisp detail, but limited heat resistance.",
+   "parent": "n86",
+   "difficulty": 1,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n101",
+   "title": "PETG Filament",
+   "summary": "A tougher, more heat- and moisture-resistant material that tends to string and stick hard.",
+   "parent": "n86",
+   "difficulty": 2,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n102",
+   "title": "ABS and ASA Filament",
+   "summary": "Heat- and UV-resistant plastics that need an enclosed printer and ventilation to avoid warping and fumes.",
+   "parent": "n86",
+   "difficulty": 2,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n103",
+   "title": "TPU Flexible Filament",
+   "summary": "Rubber-like filament for flexible parts and why it usually bypasses the AMS.",
+   "parent": "n86",
+   "difficulty": 2,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n104",
+   "title": "Engineering and Composite Filaments",
+   "summary": "Nylon, polycarbonate and carbon-fiber blends, and the hardened nozzles and drying they require.",
+   "parent": "n86",
+   "difficulty": 3,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n105",
+   "title": "Filament Storage and Drying",
+   "summary": "How moisture ruins filament and how to store and dry spools properly.",
+   "parent": "n86",
+   "difficulty": 2,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n106",
+   "title": "Bambu Studio Slicer",
+   "summary": "Navigating Bambu Studio: plates, process and filament presets, object settings and sending prints.",
+   "parent": "n87",
+   "difficulty": 1,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n107",
+   "title": "Layer Height and Print Quality",
+   "summary": "How layer height, line width and speed trade off detail, strength and print time.",
+   "parent": "n87",
+   "difficulty": 2,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n108",
+   "title": "Walls and Infill",
+   "summary": "Choosing wall count, top and bottom layers, infill density and patterns for strength and weight.",
+   "parent": "n87",
+   "difficulty": 2,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n109",
+   "title": "Supports and Overhangs",
+   "summary": "When models need support, normal versus tree supports, and orienting parts to avoid them.",
+   "parent": "n87",
+   "difficulty": 2,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n110",
+   "title": "Build Plates and Bed Adhesion",
+   "summary": "Matching Bambu's textured PEI, smooth PEI, cool and engineering plates to materials, plus brims and glue.",
+   "parent": "n87",
+   "difficulty": 2,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n111",
+   "title": "Multicolor and Multi-Material Printing",
+   "summary": "Painting colors in Bambu Studio, purge towers, flush volumes and combining materials with the AMS.",
+   "parent": "n87",
+   "difficulty": 3,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n112",
+   "title": "Model Repositories and MakerWorld",
+   "summary": "Finding and remixing ready-made models on MakerWorld, Printables and Thingiverse, and licensing basics.",
+   "parent": "n88",
+   "difficulty": 1,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n113",
+   "title": "STL, 3MF and STEP Files",
+   "summary": "What common 3D file formats store and why 3MF project files keep settings with the model.",
+   "parent": "n88",
+   "difficulty": 1,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n114",
+   "title": "CAD for 3D Printing",
+   "summary": "Designing your own parts in tools like Tinkercad, Fusion and Onshape using sketches and extrusions.",
+   "parent": "n88",
+   "difficulty": 2,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n115",
+   "title": "Design for Additive Manufacturing",
+   "summary": "Designing parts around layer lines, overhang limits, orientation and strength anisotropy.",
+   "parent": "n88",
+   "difficulty": 3,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n116",
+   "title": "Tolerances and Fit",
+   "summary": "Sizing holes, clearances, snap fits and threads so printed parts assemble correctly.",
+   "parent": "n88",
+   "difficulty": 3,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n117",
+   "title": "Common Print Defects",
+   "summary": "Recognizing and fixing stringing, warping, layer shifts, under-extrusion and first-layer problems.",
+   "parent": "n89",
+   "difficulty": 2,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n118",
+   "title": "Nozzle Clogs and Hotend Swaps",
+   "summary": "Clearing clogs and swapping Bambu's quick-change hotends and nozzle sizes.",
+   "parent": "n89",
+   "difficulty": 2,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n119",
+   "title": "Routine Printer Maintenance",
+   "summary": "Cleaning plates, lubricating rods and rails, checking belts and following Bambu's maintenance schedule.",
+   "parent": "n89",
+   "difficulty": 2,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n120",
+   "title": "AMS Feeding Problems",
+   "summary": "Fixing filament tangles, cut-tip jams, spool issues and failed loads in the AMS.",
+   "parent": "n89",
+   "difficulty": 3,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n121",
+   "title": "Support Removal and Sanding",
+   "summary": "Cleanly removing supports and sanding away layer lines.",
+   "parent": "n90",
+   "difficulty": 1,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n122",
+   "title": "Priming and Painting Prints",
+   "summary": "Filler primers, paints and coatings for a smooth, finished look.",
+   "parent": "n90",
+   "difficulty": 2,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n123",
+   "title": "Heat-Set Inserts and Assembly",
+   "summary": "Adding threaded inserts, fasteners and adhesives to build functional assemblies.",
+   "parent": "n90",
+   "difficulty": 2,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n124",
+   "title": "Annealing Printed Parts",
+   "summary": "Heat-treating parts to raise strength and heat resistance, and managing shrinkage.",
+   "parent": "n90",
+   "difficulty": 3,
+   "context": "",
+   "request": "I'm learning 3D printing, I have a Bambu Lab printer"
+  },
+  {
+   "id": "n125",
+   "title": "US Personal Income Tax",
+   "summary": "How the United States taxes individuals' income at the federal and state level, from figuring taxable income to filing a return.",
+   "parent": null,
+   "difficulty": 1,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n126",
+   "title": "Income Tax Foundations",
+   "summary": "The basic structure of the federal individual income tax and the rules that frame every return.",
+   "parent": "n125",
+   "difficulty": 1,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n127",
+   "title": "Income and What Is Taxable",
+   "summary": "Which kinds of income are taxed, how they are reported and which are excluded.",
+   "parent": "n125",
+   "difficulty": 2,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n128",
+   "title": "Deductions",
+   "summary": "The subtractions that turn gross income into taxable income.",
+   "parent": "n125",
+   "difficulty": 2,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n129",
+   "title": "Tax Credits",
+   "summary": "Dollar-for-dollar reductions in tax and how the major individual credits work.",
+   "parent": "n125",
+   "difficulty": 2,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n130",
+   "title": "Tax-Advantaged Accounts",
+   "summary": "Accounts that defer or eliminate tax on savings for retirement, health care and education.",
+   "parent": "n125",
+   "difficulty": 2,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n131",
+   "title": "Other Federal Taxes on Individuals",
+   "summary": "Taxes that sit alongside or on top of the regular income tax.",
+   "parent": "n125",
+   "difficulty": 3,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n132",
+   "title": "Filing and Paying Taxes",
+   "summary": "Paying tax during the year, preparing the return and dealing with the IRS afterward.",
+   "parent": "n125",
+   "difficulty": 2,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n133",
+   "title": "State and Local Income Taxes",
+   "summary": "How states and cities tax income on top of the federal system.",
+   "parent": "n125",
+   "difficulty": 2,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n134",
+   "title": "Tax Brackets and Marginal Rates",
+   "summary": "How progressive brackets work and why marginal and effective tax rates differ.",
+   "parent": "n126",
+   "difficulty": 1,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n135",
+   "title": "Filing Status",
+   "summary": "The five filing statuses, from single to qualifying surviving spouse, and how each changes brackets and deductions.",
+   "parent": "n126",
+   "difficulty": 1,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n136",
+   "title": "Dependents and Qualifying Children",
+   "summary": "The tests for claiming a qualifying child or relative and the tax benefits that follow.",
+   "parent": "n126",
+   "difficulty": 2,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n137",
+   "title": "The IRS and the Tax Code",
+   "summary": "Where tax rules come from: the Internal Revenue Code, Treasury regulations, IRS guidance and yearly inflation adjustments.",
+   "parent": "n126",
+   "difficulty": 2,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n138",
+   "title": "Gross Income and Exclusions",
+   "summary": "The broad definition of gross income and common exclusions such as gifts, inheritances and some employer benefits.",
+   "parent": "n127",
+   "difficulty": 2,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n139",
+   "title": "Wages and Form W-2",
+   "summary": "How employee pay, bonuses and fringe benefits are taxed and reported on Form W-2.",
+   "parent": "n127",
+   "difficulty": 1,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n140",
+   "title": "Self-Employment and Gig Income",
+   "summary": "Taxing freelance and small-business income on Schedule C, including business expenses and Form 1099 reporting.",
+   "parent": "n127",
+   "difficulty": 2,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n141",
+   "title": "Interest and Dividend Income",
+   "summary": "How interest and ordinary versus qualified dividends are taxed.",
+   "parent": "n127",
+   "difficulty": 2,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n142",
+   "title": "Capital Gains and Losses",
+   "summary": "Cost basis, short- versus long-term holding periods, preferential rates, loss offsets and the home-sale exclusion.",
+   "parent": "n127",
+   "difficulty": 2,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n143",
+   "title": "Retirement Income and Social Security",
+   "summary": "How pensions, retirement account withdrawals and Social Security benefits are taxed.",
+   "parent": "n127",
+   "difficulty": 3,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n144",
+   "title": "Adjustments to Income",
+   "summary": "Above-the-line deductions such as student loan interest and HSA contributions, and how they set adjusted gross income (AGI).",
+   "parent": "n128",
+   "difficulty": 2,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n145",
+   "title": "Standard Deduction",
+   "summary": "The flat deduction available to most filers and how its amount depends on filing status, age and blindness.",
+   "parent": "n128",
+   "difficulty": 1,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n146",
+   "title": "Itemized Deductions",
+   "summary": "Mortgage interest, state and local taxes (the SALT cap), charitable gifts and medical expenses, and when itemizing beats the standard deduction.",
+   "parent": "n128",
+   "difficulty": 2,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n147",
+   "title": "Qualified Business Income Deduction",
+   "summary": "The Section 199A deduction for owners of sole proprietorships and pass-through businesses.",
+   "parent": "n128",
+   "difficulty": 3,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n148",
+   "title": "Refundable vs Nonrefundable Credits",
+   "summary": "Why some credits can produce a refund beyond the tax owed and others cannot.",
+   "parent": "n129",
+   "difficulty": 2,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n149",
+   "title": "Child Tax Credit",
+   "summary": "The credit for qualifying children, its income phase-outs and its refundable portion.",
+   "parent": "n129",
+   "difficulty": 2,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n150",
+   "title": "Earned Income Tax Credit",
+   "summary": "The refundable credit for low- and moderate-income workers and how it scales with earnings and children.",
+   "parent": "n129",
+   "difficulty": 2,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n151",
+   "title": "Education Tax Credits",
+   "summary": "The American Opportunity and Lifetime Learning credits for college tuition and related costs.",
+   "parent": "n129",
+   "difficulty": 2,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n152",
+   "title": "401(k) and Workplace Retirement Plans",
+   "summary": "Pre-tax and Roth contributions, employer matches, contribution limits and early-withdrawal penalties.",
+   "parent": "n130",
+   "difficulty": 2,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n153",
+   "title": "Traditional and Roth IRAs",
+   "summary": "Deductibility and income limits for IRAs, Roth conversions and required minimum distributions.",
+   "parent": "n130",
+   "difficulty": 2,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n154",
+   "title": "Health Savings Accounts",
+   "summary": "The triple tax advantage of HSAs paired with high-deductible health plans.",
+   "parent": "n130",
+   "difficulty": 2,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n155",
+   "title": "529 Education Savings Plans",
+   "summary": "Tax-free growth for education expenses and the rules for qualified withdrawals.",
+   "parent": "n130",
+   "difficulty": 2,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n156",
+   "title": "Payroll Taxes (FICA)",
+   "summary": "Social Security and Medicare taxes on wages, the wage base and the Additional Medicare Tax.",
+   "parent": "n131",
+   "difficulty": 2,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n157",
+   "title": "Self-Employment Tax",
+   "summary": "How the self-employed pay both halves of Social Security and Medicare tax on Schedule SE.",
+   "parent": "n131",
+   "difficulty": 2,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n158",
+   "title": "Alternative Minimum Tax",
+   "summary": "The parallel tax calculation that limits certain deductions and preferences for higher earners.",
+   "parent": "n131",
+   "difficulty": 3,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n159",
+   "title": "Net Investment Income Tax",
+   "summary": "The 3.8% surtax on investment income above certain income thresholds.",
+   "parent": "n131",
+   "difficulty": 3,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n160",
+   "title": "Withholding and Form W-4",
+   "summary": "How employers withhold tax from paychecks and how to adjust withholding to avoid a surprise bill.",
+   "parent": "n132",
+   "difficulty": 1,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n161",
+   "title": "Estimated Tax Payments",
+   "summary": "Quarterly payments for untaxed income and the safe-harbor rules that avoid underpayment penalties.",
+   "parent": "n132",
+   "difficulty": 2,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n162",
+   "title": "Form 1040 and Its Schedules",
+   "summary": "A walkthrough of the individual return, its schedules, and choosing software, Direct File or a paid preparer.",
+   "parent": "n132",
+   "difficulty": 2,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n163",
+   "title": "Audits, Amendments and IRS Notices",
+   "summary": "Responding to IRS letters and audits, amending with Form 1040-X, and penalties and interest.",
+   "parent": "n132",
+   "difficulty": 3,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n164",
+   "title": "State Income Tax Systems",
+   "summary": "Flat, progressive and no-income-tax states and how state returns start from federal figures.",
+   "parent": "n133",
+   "difficulty": 2,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n165",
+   "title": "Residency and Multistate Filing",
+   "summary": "Resident, part-year and nonresident returns, remote work and credits for taxes paid to other states.",
+   "parent": "n133",
+   "difficulty": 3,
+   "context": "",
+   "request": "Personal income taxes in the US"
+  },
+  {
+   "id": "n166",
+   "title": "Music Theory",
+   "summary": "How notes, rhythm, scales, chords and keys work together, learned through the guitar fretboard.",
+   "parent": null,
+   "difficulty": 1,
+   "context": "Wants to learn music theory as applied to the guitar",
+   "request": "Music theory for guitar"
+  },
+  {
+   "id": "n167",
+   "title": "Notes and the Fretboard",
+   "summary": "The basic building blocks of pitch and how they are laid out across the guitar neck.",
+   "parent": "n166",
+   "difficulty": 1,
+   "context": "",
+   "request": "Music theory for guitar"
+  },
+  {
+   "id": "n168",
+   "title": "Rhythm and Meter",
+   "summary": "How music is organized in time, from beats and note values to grooves a guitarist plays.",
+   "parent": "n166",
+   "difficulty": 1,
+   "context": "",
+   "request": "Music theory for guitar"
+  },
+  {
+   "id": "n169",
+   "title": "Intervals and Scales",
+   "summary": "The distances between notes and the scales built from them, as shapes under the fingers.",
+   "parent": "n166",
+   "difficulty": 2,
+   "context": "",
+   "request": "Music theory for guitar"
+  },
+  {
+   "id": "n170",
+   "title": "Chords",
+   "summary": "How chords are built from stacked intervals and played as guitar voicings.",
+   "parent": "n166",
+   "difficulty": 2,
+   "context": "",
+   "request": "Music theory for guitar"
+  },
+  {
+   "id": "n171",
+   "title": "Keys and Chord Progressions",
+   "summary": "How chords belong to keys and move from one to the next to form songs.",
+   "parent": "n166",
+   "difficulty": 2,
+   "context": "",
+   "request": "Music theory for guitar"
+  },
+  {
+   "id": "n172",
+   "title": "Modes and Improvisation",
+   "summary": "Applying scales and chords to create melodies and solos over chord changes.",
+   "parent": "n166",
+   "difficulty": 3,
+   "context": "",
+   "request": "Music theory for guitar"
+  },
+  {
+   "id": "n173",
+   "title": "Musical Alphabet and Accidentals",
+   "summary": "The seven note names, sharps and flats, and the half and whole steps between the twelve notes.",
+   "parent": "n167",
+   "difficulty": 1,
+   "context": "",
+   "request": "Music theory for guitar"
+  },
+  {
+   "id": "n174",
+   "title": "Standard Guitar Tuning",
+   "summary": "Why the strings are tuned E-A-D-G-B-E and how the major-third quirk on the B string shapes every pattern.",
+   "parent": "n167",
+   "difficulty": 1,
+   "context": "",
+   "request": "Music theory for guitar"
+  },
+  {
+   "id": "n175",
+   "title": "Octave Shapes and Fret Landmarks",
+   "summary": "Finding any note on any string using fret-marker landmarks, octave shapes and the 12th-fret repeat.",
+   "parent": "n167",
+   "difficulty": 2,
+   "context": "",
+   "request": "Music theory for guitar"
+  },
+  {
+   "id": "n176",
+   "title": "Tablature and Standard Notation",
+   "summary": "Reading guitar tab and the treble staff, and what each system shows or leaves out.",
+   "parent": "n167",
+   "difficulty": 1,
+   "context": "",
+   "request": "Music theory for guitar"
+  },
+  {
+   "id": "n177",
+   "title": "Note Values and Rests",
+   "summary": "Whole, half, quarter, eighth and sixteenth notes, dots and ties, and their matching rests.",
+   "parent": "n168",
+   "difficulty": 1,
+   "context": "",
+   "request": "Music theory for guitar"
+  },
+  {
+   "id": "n178",
+   "title": "Time Signatures",
+   "summary": "How beats are grouped into bars in simple and compound meters such as 4/4, 3/4 and 6/8.",
+   "parent": "n168",
+   "difficulty": 1,
+   "context": "",
+   "request": "Music theory for guitar"
+  },
+  {
+   "id": "n179",
+   "title": "Subdivision and Strumming Patterns",
+   "summary": "Counting eighths and sixteenths and using a steady down-up strumming hand to lock in rhythm.",
+   "parent": "n168",
+   "difficulty": 2,
+   "context": "",
+   "request": "Music theory for guitar"
+  },
+  {
+   "id": "n180",
+   "title": "Syncopation and Swing",
+   "summary": "Accenting off-beats and playing swung or shuffled feels common in blues, funk and jazz.",
+   "parent": "n168",
+   "difficulty": 2,
+   "context": "",
+   "request": "Music theory for guitar"
+  },
+  {
+   "id": "n181",
+   "title": "Intervals",
+   "summary": "Naming the distance between two notes, from minor second to octave, and how each one sounds.",
+   "parent": "n169",
+   "difficulty": 2,
+   "context": "",
+   "request": "Music theory for guitar"
+  },
+  {
+   "id": "n182",
+   "title": "Interval Shapes on Guitar",
+   "summary": "The movable fingering shapes each interval makes across adjacent strings.",
+   "parent": "n169",
+   "difficulty": 2,
+   "context": "",
+   "request": "Music theory for guitar"
+  },
+  {
+   "id": "n183",
+   "title": "The Major Scale",
+   "summary": "The whole-half step formula of the major scale and its one-octave and full-neck fingerings.",
+   "parent": "n169",
+   "difficulty": 2,
+   "context": "",
+   "request": "Music theory for guitar"
+  },
+  {
+   "id": "n184",
+   "title": "Minor Scales",
+   "summary": "Natural, harmonic and melodic minor scales and how they differ from major.",
+   "parent": "n169",
+   "difficulty": 2,
+   "context": "",
+   "request": "Music theory for guitar"
+  },
+  {
+   "id": "n185",
+   "title": "Pentatonic and Blues Scales",
+   "summary": "The five-note scales and added blue note behind most rock and blues guitar, with their five box positions.",
+   "parent": "n169",
+   "difficulty": 2,
+   "context": "",
+   "request": "Music theory for guitar"
+  },
+  {
+   "id": "n186",
+   "title": "CAGED System",
+   "summary": "Linking five open-chord shapes into a map that connects chords and scales across the whole neck.",
+   "parent": "n169",
+   "difficulty": 3,
+   "context": "",
+   "request": "Music theory for guitar"
+  },
+  {
+   "id": "n187",
+   "title": "Triads",
+   "summary": "Major, minor, diminished and augmented three-note chords and their formulas.",
+   "parent": "n170",
+   "difficulty": 2,
+   "context": "",
+   "request": "Music theory for guitar"
+  },
+  {
+   "id": "n188",
+   "title": "Open and Barre Chord Shapes",
+   "summary": "Common open-position chords and the E- and A-shape barre chords that move them anywhere on the neck.",
+   "parent": "n170",
+   "difficulty": 1,
+   "context": "",
+   "request": "Music theory for guitar"
+  },
+  {
+   "id": "n189",
+   "title": "Power Chords",
+   "summary": "Root-and-fifth dyads used in rock and why they work with distortion.",
+   "parent": "n170",
+   "difficulty": 1,
+   "context": "",
+   "request": "Music theory for guitar"
+  },
+  {
+   "id": "n190",
+   "title": "Seventh Chords",
+   "summary": "Major 7, dominant 7, minor 7 and half-diminished chords and their guitar voicings.",
+   "parent": "n170",
+   "difficulty": 2,
+   "context": "",
+   "request": "Music theory for guitar"
+  },
+  {
+   "id": "n191",
+   "title": "Extended and Altered Chords",
+   "summary": "Adding 9ths, 11ths, 13ths, suspensions and altered tones for richer harmony.",
+   "parent": "n170",
+   "difficulty": 3,
+   "context": "",
+   "request": "Music theory for guitar"
+  },
+  {
+   "id": "n192",
+   "title": "Inversions and Chord Voicings",
+   "summary": "Rearranging chord tones across string sets to create smooth voice leading and triad shapes up the neck.",
+   "parent": "n170",
+   "difficulty": 3,
+   "context": "",
+   "request": "Music theory for guitar"
+  },
+  {
+   "id": "n193",
+   "title": "Key Signatures and the Circle of Fifths",
+   "summary": "How sharps and flats define keys and how the circle of fifths relates them.",
+   "parent": "n171",
+   "difficulty": 2,
+   "context": "",
+   "request": "Music theory for guitar"
+  },
+  {
+   "id": "n194",
+   "title": "Diatonic Chords and Roman Numerals",
+   "summary": "Harmonizing the major scale into seven chords and naming them by function with Roman numerals.",
+   "parent": "n171",
+   "difficulty": 2,
+   "context": "",
+   "request": "Music theory for guitar"
+  },
+  {
+   "id": "n195",
+   "title": "Common Chord Progressions",
+   "summary": "Progressions such as I-IV-V, I-V-vi-IV, ii-V-I and the 12-bar blues, and how songs use them.",
+   "parent": "n171",
+   "difficulty": 2,
+   "context": "",
+   "request": "Music theory for guitar"
+  },
+  {
+   "id": "n196",
+   "title": "Capo Use and Transposing",
+   "summary": "Moving songs to new keys by shifting chord numbers or clamping a capo while keeping open shapes.",
+   "parent": "n171",
+   "difficulty": 2,
+   "context": "",
+   "request": "Music theory for guitar"
+  },
+  {
+   "id": "n197",
+   "title": "Cadences and Modulation",
+   "summary": "How phrases resolve and how songs borrow chords or change key.",
+   "parent": "n171",
+   "difficulty": 3,
+   "context": "",
+   "request": "Music theory for guitar"
+  },
+  {
+   "id": "n198",
+   "title": "Modes of the Major Scale",
+   "summary": "The seven modes from Ionian to Locrian, their characteristic notes and guitar fingerings.",
+   "parent": "n172",
+   "difficulty": 3,
+   "context": "",
+   "request": "Music theory for guitar"
+  },
+  {
+   "id": "n199",
+   "title": "Chord-Scale Relationships",
+   "summary": "Choosing which scale or mode fits a given chord or progression.",
+   "parent": "n172",
+   "difficulty": 3,
+   "context": "",
+   "request": "Music theory for guitar"
+  },
+  {
+   "id": "n200",
+   "title": "Arpeggios and Target Notes",
+   "summary": "Outlining chord tones in a solo and landing on them to make lines follow the changes.",
+   "parent": "n172",
+   "difficulty": 3,
+   "context": "",
+   "request": "Music theory for guitar"
+  },
+  {
+   "id": "n201",
+   "title": "Ear Training for Guitarists",
+   "summary": "Recognizing intervals, chord qualities and progressions by ear to learn songs and improvise freely.",
+   "parent": "n172",
+   "difficulty": 2,
+   "context": "",
+   "request": "Music theory for guitar"
+  },
+  {
+   "id": "n202",
+   "title": "Wine",
+   "summary": "The fermented juice of grapes: how it is grown, made, tasted, served and paired, and where the world's major styles come from.",
+   "parent": null,
+   "difficulty": 1,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n203",
+   "title": "Wine Essentials",
+   "summary": "The core vocabulary and categories a newcomer needs before exploring grapes, regions and tasting.",
+   "parent": "n202",
+   "difficulty": 1,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n204",
+   "title": "Grape Varieties",
+   "summary": "The wine grapes that define most of the world's bottles and the flavors each typically gives.",
+   "parent": "n202",
+   "difficulty": 1,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n205",
+   "title": "Viticulture",
+   "summary": "Growing grapes for wine, from site and climate to vineyard work and the harvest decision.",
+   "parent": "n202",
+   "difficulty": 2,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n206",
+   "title": "Winemaking",
+   "summary": "The cellar processes that turn harvested grapes into finished red, white, sparkling and fortified wines.",
+   "parent": "n202",
+   "difficulty": 2,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n207",
+   "title": "Wine Tasting",
+   "summary": "Evaluating wine by sight, smell and taste, and describing it with a shared vocabulary.",
+   "parent": "n202",
+   "difficulty": 1,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n208",
+   "title": "Wine Regions of the World",
+   "summary": "The major wine-producing countries and regions, their laws and their signature styles.",
+   "parent": "n202",
+   "difficulty": 2,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n209",
+   "title": "Serving, Storing and Pairing Wine",
+   "summary": "Practical skills for enjoying wine: serving it well, keeping it, and matching it with food.",
+   "parent": "n202",
+   "difficulty": 1,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n210",
+   "title": "What Wine Is Made Of",
+   "summary": "How grape juice becomes wine and what water, alcohol, acids, sugars and phenolics each contribute.",
+   "parent": "n203",
+   "difficulty": 1,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n211",
+   "title": "Wine Styles and Categories",
+   "summary": "The main families of wine: still red, white and ros\u00e9, sparkling, sweet and fortified.",
+   "parent": "n203",
+   "difficulty": 1,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n212",
+   "title": "Reading a Wine Label",
+   "summary": "How to decode producer, grape, region, vintage, alcohol and quality terms on Old and New World labels.",
+   "parent": "n203",
+   "difficulty": 1,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n213",
+   "title": "Red Grape Varieties",
+   "summary": "Major red grapes such as Cabernet Sauvignon, Merlot, Pinot Noir, Syrah, Grenache, Sangiovese, Nebbiolo and Tempranillo.",
+   "parent": "n204",
+   "difficulty": 2,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n214",
+   "title": "White Grape Varieties",
+   "summary": "Major white grapes such as Chardonnay, Sauvignon Blanc, Riesling, Chenin Blanc, Pinot Grigio and aromatic varieties.",
+   "parent": "n204",
+   "difficulty": 2,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n215",
+   "title": "Varietal Wines and Blends",
+   "summary": "Why some wines are made from one grape and others blend several, with classic blends like Bordeaux and GSM.",
+   "parent": "n204",
+   "difficulty": 2,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n216",
+   "title": "Terroir",
+   "summary": "How soil, slope, aspect and local conditions give wines from a particular place their character.",
+   "parent": "n205",
+   "difficulty": 2,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n217",
+   "title": "Climate and Vintage Variation",
+   "summary": "How cool versus warm climates and year-to-year weather shape ripeness, acidity and style.",
+   "parent": "n205",
+   "difficulty": 2,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n218",
+   "title": "Vineyard Management",
+   "summary": "Pruning, canopy management, yields, pests and organic or biodynamic farming in the vineyard.",
+   "parent": "n205",
+   "difficulty": 3,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n219",
+   "title": "Harvest and Grape Ripeness",
+   "summary": "Measuring sugar, acid and phenolic ripeness and choosing when and how to pick.",
+   "parent": "n205",
+   "difficulty": 3,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n220",
+   "title": "Alcoholic Fermentation",
+   "summary": "How yeast converts grape sugar into alcohol and aroma, and how winemakers control it.",
+   "parent": "n206",
+   "difficulty": 2,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n221",
+   "title": "Red Winemaking",
+   "summary": "Crushing, skin maceration, extraction of color and tannin, pressing and malolactic conversion.",
+   "parent": "n206",
+   "difficulty": 2,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n222",
+   "title": "White and Ros\u00e9 Winemaking",
+   "summary": "Gentle pressing, cool fermentation, lees contact and the short skin contact that makes ros\u00e9.",
+   "parent": "n206",
+   "difficulty": 2,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n223",
+   "title": "Oak and Wine Aging",
+   "summary": "How barrels, stainless steel and bottle aging change a wine's flavor, texture and longevity.",
+   "parent": "n206",
+   "difficulty": 3,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n224",
+   "title": "Sparkling Wine Production",
+   "summary": "Traditional method, tank method and other ways of trapping bubbles, from Champagne to Prosecco.",
+   "parent": "n206",
+   "difficulty": 3,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n225",
+   "title": "Sweet and Fortified Wines",
+   "summary": "Making late-harvest, botrytized and ice wines, and fortified styles such as Port and Sherry.",
+   "parent": "n206",
+   "difficulty": 3,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n226",
+   "title": "Systematic Tasting Method",
+   "summary": "A step-by-step approach to appearance, nose, palate and conclusions used by sommeliers and wine courses.",
+   "parent": "n207",
+   "difficulty": 2,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n227",
+   "title": "Acidity, Tannin, Alcohol and Body",
+   "summary": "The structural components of wine, how to perceive each, and how they balance.",
+   "parent": "n207",
+   "difficulty": 2,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n228",
+   "title": "Wine Aromas and Flavors",
+   "summary": "Primary fruit, secondary winemaking and tertiary aging aromas and where each comes from.",
+   "parent": "n207",
+   "difficulty": 2,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n229",
+   "title": "Wine Faults",
+   "summary": "Recognizing cork taint, oxidation, reduction, volatile acidity and Brettanomyces.",
+   "parent": "n207",
+   "difficulty": 3,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n230",
+   "title": "French Wine Regions",
+   "summary": "Bordeaux, Burgundy, Champagne, the Rh\u00f4ne, Loire and Alsace, plus France's appellation system.",
+   "parent": "n208",
+   "difficulty": 2,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n231",
+   "title": "Italian Wine Regions",
+   "summary": "Piedmont, Tuscany, Veneto, southern Italy and the DOC and DOCG classification.",
+   "parent": "n208",
+   "difficulty": 2,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n232",
+   "title": "Spanish and Portuguese Wine",
+   "summary": "Rioja, Ribera del Duero, Sherry country, the Douro and Port, and Iberian quality tiers.",
+   "parent": "n208",
+   "difficulty": 2,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n233",
+   "title": "German and Austrian Wine",
+   "summary": "Riesling and Gr\u00fcner Veltliner country, and the ripeness-based Pr\u00e4dikat labeling system.",
+   "parent": "n208",
+   "difficulty": 3,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n234",
+   "title": "New World Wine Regions",
+   "summary": "Wines of the United States, Australia, New Zealand, South America and South Africa.",
+   "parent": "n208",
+   "difficulty": 2,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n235",
+   "title": "Serving Temperature and Glassware",
+   "summary": "Ideal serving temperatures by style, choosing glasses, and opening still and sparkling bottles.",
+   "parent": "n209",
+   "difficulty": 1,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n236",
+   "title": "Decanting and Aeration",
+   "summary": "When and why to decant young or old wines, and how air changes a wine in the glass.",
+   "parent": "n209",
+   "difficulty": 2,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n237",
+   "title": "Storing and Cellaring Wine",
+   "summary": "Storage conditions, which wines improve with age, and keeping opened bottles fresh.",
+   "parent": "n209",
+   "difficulty": 2,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n238",
+   "title": "Food and Wine Pairing",
+   "summary": "Principles for matching wine to dishes through acidity, sweetness, tannin, weight and flavor intensity.",
+   "parent": "n209",
+   "difficulty": 2,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n239",
+   "title": "Cooking with Wine",
+   "summary": "Using wine in marinades, braises, deglazing and sauces, and choosing which wine to cook with.",
+   "parent": "n209",
+   "difficulty": 2,
+   "context": "",
+   "request": "Wine"
+  },
+  {
+   "id": "n240",
+   "title": "LBO Transaction Assumptions",
+   "summary": "The deal inputs that start an LBO model: purchase price, financing mix and closing costs.",
+   "parent": "n67",
+   "difficulty": 2,
+   "context": "",
+   "request": "LBO modeling in depth"
+  },
+  {
+   "id": "n241",
+   "title": "LBO Operating Projections",
+   "summary": "Forecasting the target's performance over the holding period to show how much cash is available to repay debt.",
+   "parent": "n67",
+   "difficulty": 2,
+   "context": "",
+   "request": "LBO modeling in depth"
+  },
+  {
+   "id": "n242",
+   "title": "Debt Schedule",
+   "summary": "Modeling each debt tranche's balance, interest and repayment year by year through the holding period.",
+   "parent": "n67",
+   "difficulty": 3,
+   "context": "",
+   "request": "LBO modeling in depth"
+  },
+  {
+   "id": "n243",
+   "title": "LBO Exit and Returns Analysis",
+   "summary": "Turning the projected exit into sponsor equity proceeds and the headline return metrics.",
+   "parent": "n67",
+   "difficulty": 2,
+   "context": "",
+   "request": "LBO modeling in depth"
+  },
+  {
+   "id": "n244",
+   "title": "LBO Sensitivity and Scenario Analysis",
+   "summary": "Testing how returns respond to changes in key assumptions to judge a deal's risk and pricing.",
+   "parent": "n67",
+   "difficulty": 3,
+   "context": "",
+   "request": "LBO modeling in depth"
+  },
+  {
+   "id": "n245",
+   "title": "Paper LBO",
+   "summary": "A simplified LBO done by mental math, as in private equity interviews, to estimate returns quickly.",
+   "parent": "n67",
+   "difficulty": 2,
+   "context": "",
+   "request": "LBO modeling in depth"
+  },
+  {
+   "id": "n246",
+   "title": "Sources and Uses of Funds",
+   "summary": "The table that balances what the deal costs against the debt and sponsor equity that pay for it.",
+   "parent": "n240",
+   "difficulty": 2,
+   "context": "",
+   "request": "LBO modeling in depth"
+  },
+  {
+   "id": "n247",
+   "title": "Entry Multiple and Purchase Price",
+   "summary": "How the purchase enterprise value is set from an EBITDA multiple and bridged to the equity price paid to sellers.",
+   "parent": "n240",
+   "difficulty": 2,
+   "context": "",
+   "request": "LBO modeling in depth"
+  },
+  {
+   "id": "n248",
+   "title": "Transaction and Financing Fees",
+   "summary": "How advisory, legal and debt-issuance fees are sized, funded and then expensed or amortized in the model.",
+   "parent": "n240",
+   "difficulty": 3,
+   "context": "",
+   "request": "LBO modeling in depth"
+  },
+  {
+   "id": "n249",
+   "title": "Revenue and EBITDA Forecast",
+   "summary": "Building growth and margin assumptions into a year-by-year projection of revenue and EBITDA, with base, upside and downside cases.",
+   "parent": "n241",
+   "difficulty": 2,
+   "context": "",
+   "request": "LBO modeling in depth"
+  },
+  {
+   "id": "n250",
+   "title": "Free Cash Flow Build",
+   "summary": "Deriving the cash available for debt service from EBITDA after taxes, capital expenditure and working capital changes.",
+   "parent": "n241",
+   "difficulty": 2,
+   "context": "",
+   "request": "LBO modeling in depth"
+  },
+  {
+   "id": "n251",
+   "title": "Mandatory Amortization and Cash Sweep",
+   "summary": "How scheduled repayments and optional prepayments from excess cash are applied to tranches in order of seniority.",
+   "parent": "n242",
+   "difficulty": 3,
+   "context": "",
+   "request": "LBO modeling in depth"
+  },
+  {
+   "id": "n252",
+   "title": "Interest Expense and Circular References",
+   "summary": "Calculating interest on average versus opening balances and handling the resulting spreadsheet circularity safely.",
+   "parent": "n242",
+   "difficulty": 3,
+   "context": "",
+   "request": "LBO modeling in depth"
+  },
+  {
+   "id": "n253",
+   "title": "Revolver Draws and PIK Interest",
+   "summary": "Modeling a revolving credit facility that covers cash shortfalls and payment-in-kind interest that accrues onto principal.",
+   "parent": "n242",
+   "difficulty": 3,
+   "context": "",
+   "request": "LBO modeling in depth"
+  },
+  {
+   "id": "n254",
+   "title": "Exit Multiple and Exit Equity Value",
+   "summary": "Choosing an exit multiple and bridging exit enterprise value to equity by subtracting remaining net debt.",
+   "parent": "n243",
+   "difficulty": 2,
+   "context": "",
+   "request": "LBO modeling in depth"
+  },
+  {
+   "id": "n255",
+   "title": "IRR and MOIC in an LBO Model",
+   "summary": "Computing sponsor IRR and money multiple from entry equity, interim dividends and exit proceeds.",
+   "parent": "n243",
+   "difficulty": 2,
+   "context": "",
+   "request": "LBO modeling in depth"
+  },
+  {
+   "id": "n256",
+   "title": "Management Rollover and Option Dilution",
+   "summary": "How rolled management equity and incentive option pools dilute the sponsor's share of exit proceeds.",
+   "parent": "n243",
+   "difficulty": 3,
+   "context": "",
+   "request": "LBO modeling in depth"
+  },
+  {
+   "id": "n257",
+   "title": "Returns Sensitivity Tables",
+   "summary": "Using two-way data tables to show IRR across ranges of entry multiple, exit multiple, leverage and growth.",
+   "parent": "n244",
+   "difficulty": 3,
+   "context": "",
+   "request": "LBO modeling in depth"
+  },
+  {
+   "id": "n258",
+   "title": "Maximum Price and Debt Capacity",
+   "summary": "Solving backward for the highest price or leverage that still meets the sponsor's target return and lender covenants.",
+   "parent": "n244",
+   "difficulty": 3,
+   "context": "",
+   "request": "LBO modeling in depth"
+  },
+  {
+   "id": "n259",
+   "title": "X1C Calibration and Troubleshooting",
+   "summary": "How to calibrate, diagnose and repair a Bambu Lab X1 Carbon so it prints reliably.",
+   "parent": "n85",
+   "difficulty": 2,
+   "context": "Learning 3D printing on a Bambu Lab X1 Carbon (X1C)",
+   "request": "Bambu X1C calibration and troubleshooting"
+  },
+  {
+   "id": "n260",
+   "title": "X1C Sensors and Self-Checks",
+   "summary": "The sensors the X1 Carbon uses to measure itself and what each one checks at startup.",
+   "parent": "n259",
+   "difficulty": 1,
+   "context": "",
+   "request": "Bambu X1C calibration and troubleshooting"
+  },
+  {
+   "id": "n261",
+   "title": "X1C Filament Calibration",
+   "summary": "Tuning how the X1C extrudes each filament, both automatically and by hand in Bambu Studio.",
+   "parent": "n259",
+   "difficulty": 2,
+   "context": "",
+   "request": "Bambu X1C calibration and troubleshooting"
+  },
+  {
+   "id": "n262",
+   "title": "X1C Errors and Diagnostics",
+   "summary": "Reading the X1C's error messages, camera alerts and logs to find the cause of a problem.",
+   "parent": "n259",
+   "difficulty": 2,
+   "context": "",
+   "request": "Bambu X1C calibration and troubleshooting"
+  },
+  {
+   "id": "n263",
+   "title": "X1C Hardware Faults",
+   "summary": "Diagnosing mechanical, thermal and electronic failures specific to the X1 Carbon.",
+   "parent": "n259",
+   "difficulty": 3,
+   "context": "",
+   "request": "Bambu X1C calibration and troubleshooting"
+  },
+  {
+   "id": "n264",
+   "title": "X1C Maintenance and Part Replacement",
+   "summary": "The X1C's own maintenance schedule and step-by-step replacement of its wear parts.",
+   "parent": "n259",
+   "difficulty": 2,
+   "context": "",
+   "request": "Bambu X1C calibration and troubleshooting"
+  },
+  {
+   "id": "n265",
+   "title": "X1C Micro Lidar",
+   "summary": "How the X1C's lidar scans the first layer and measures extrusion lines, and how to keep it clean and working.",
+   "parent": "n260",
+   "difficulty": 2,
+   "context": "",
+   "request": "Bambu X1C calibration and troubleshooting"
+  },
+  {
+   "id": "n266",
+   "title": "X1C Bed Leveling and Z-Offset",
+   "summary": "How the X1C probes the bed mesh and sets nozzle height, and when to rerun it.",
+   "parent": "n260",
+   "difficulty": 2,
+   "context": "",
+   "request": "Bambu X1C calibration and troubleshooting"
+  },
+  {
+   "id": "n267",
+   "title": "Vibration Compensation and Motor Noise Cancellation",
+   "summary": "How the X1C measures frame resonance and motor noise to reduce ringing and noise at high speed.",
+   "parent": "n260",
+   "difficulty": 2,
+   "context": "",
+   "request": "Bambu X1C calibration and troubleshooting"
+  },
+  {
+   "id": "n268",
+   "title": "Flow Dynamics Calibration",
+   "summary": "Measuring the pressure advance (K) value per filament with the lidar or with printed test patterns.",
+   "parent": "n261",
+   "difficulty": 2,
+   "context": "",
+   "request": "Bambu X1C calibration and troubleshooting"
+  },
+  {
+   "id": "n269",
+   "title": "Flow Rate Calibration",
+   "summary": "Adjusting the flow ratio so walls and top surfaces are neither over- nor under-extruded.",
+   "parent": "n261",
+   "difficulty": 2,
+   "context": "",
+   "request": "Bambu X1C calibration and troubleshooting"
+  },
+  {
+   "id": "n270",
+   "title": "Temperature, Volumetric Speed and Retraction Tests",
+   "summary": "Bambu Studio's calibration prints for finding a filament's best temperature, maximum flow and retraction.",
+   "parent": "n261",
+   "difficulty": 3,
+   "context": "",
+   "request": "Bambu X1C calibration and troubleshooting"
+  },
+  {
+   "id": "n271",
+   "title": "Saving Custom Filament Profiles",
+   "summary": "Storing calibrated values as filament presets and linking them to AMS slots so they are reused.",
+   "parent": "n261",
+   "difficulty": 2,
+   "context": "",
+   "request": "Bambu X1C calibration and troubleshooting"
+  },
+  {
+   "id": "n272",
+   "title": "HMS Error Codes",
+   "summary": "How Bambu's Health Management System codes are structured and how to look up the fix for each one.",
+   "parent": "n262",
+   "difficulty": 2,
+   "context": "",
+   "request": "Bambu X1C calibration and troubleshooting"
+  },
+  {
+   "id": "n273",
+   "title": "Spaghetti and First-Layer Detection",
+   "summary": "How the X1C's camera and lidar spot failed prints and bad first layers, and how to tune their sensitivity.",
+   "parent": "n262",
+   "difficulty": 2,
+   "context": "",
+   "request": "Bambu X1C calibration and troubleshooting"
+  },
+  {
+   "id": "n274",
+   "title": "Exporting Logs for Bambu Support",
+   "summary": "Collecting printer logs and opening a support ticket when a fault can't be fixed at home.",
+   "parent": "n262",
+   "difficulty": 2,
+   "context": "",
+   "request": "Bambu X1C calibration and troubleshooting"
+  },
+  {
+   "id": "n275",
+   "title": "X1C Extruder and Filament Path Problems",
+   "summary": "Fixing grinding, clicking, cutter jams and PTFE tube issues between the AMS and the toolhead.",
+   "parent": "n263",
+   "difficulty": 3,
+   "context": "",
+   "request": "Bambu X1C calibration and troubleshooting"
+  },
+  {
+   "id": "n276",
+   "title": "Heatbed and Hotend Temperature Errors",
+   "summary": "Troubleshooting heating failures, thermistor faults and chamber-temperature warnings.",
+   "parent": "n263",
+   "difficulty": 3,
+   "context": "",
+   "request": "Bambu X1C calibration and troubleshooting"
+  },
+  {
+   "id": "n277",
+   "title": "Motion System and Homing Failures",
+   "summary": "Resolving homing errors, layer shifts, belt problems and carbon rod binding on the CoreXY frame.",
+   "parent": "n263",
+   "difficulty": 3,
+   "context": "",
+   "request": "Bambu X1C calibration and troubleshooting"
+  },
+  {
+   "id": "n278",
+   "title": "Camera and Lidar Faults",
+   "summary": "Fixing a dead chamber camera, lidar calibration errors and dirty or fogged lidar windows.",
+   "parent": "n263",
+   "difficulty": 3,
+   "context": "",
+   "request": "Bambu X1C calibration and troubleshooting"
+  },
+  {
+   "id": "n279",
+   "title": "Carbon Rod Cleaning and Lubrication",
+   "summary": "Cleaning and oiling the X1C's carbon rods and linear rods to keep motion smooth.",
+   "parent": "n264",
+   "difficulty": 2,
+   "context": "",
+   "request": "Bambu X1C calibration and troubleshooting"
+  },
+  {
+   "id": "n280",
+   "title": "X1C Belt Tensioning",
+   "summary": "Checking and restoring belt tension on the X1C's CoreXY belts.",
+   "parent": "n264",
+   "difficulty": 3,
+   "context": "",
+   "request": "Bambu X1C calibration and troubleshooting"
+  },
+  {
+   "id": "n281",
+   "title": "Replacing the X1C Hotend and Nozzle",
+   "summary": "Swapping the X1C's hotend assembly and choosing hardened steel nozzles for abrasive filaments.",
+   "parent": "n264",
+   "difficulty": 3,
+   "context": "",
+   "request": "Bambu X1C calibration and troubleshooting"
+  },
+  {
+   "id": "n282",
+   "title": "Finance",
+   "summary": "The study and practice of managing money, investing capital and pricing risk for individuals, companies and markets.",
+   "parent": null,
+   "difficulty": 1,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n283",
+   "title": "Principles of Finance",
+   "summary": "The core ideas behind all finance: money's time value, compounding, and the trade-off between risk and return.",
+   "parent": "n282",
+   "difficulty": 1,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n284",
+   "title": "Financial Statements and Analysis",
+   "summary": "Reading and analyzing the accounting reports that describe a company's performance and financial position.",
+   "parent": "n282",
+   "difficulty": 2,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n285",
+   "title": "Corporate Finance",
+   "summary": "How companies decide which projects to fund, how to finance them and how to return cash to shareholders.",
+   "parent": "n282",
+   "difficulty": 2,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n286",
+   "title": "Investments and Capital Markets",
+   "summary": "The securities traded in public markets and how investors price them and build portfolios.",
+   "parent": "n282",
+   "difficulty": 2,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n287",
+   "title": "Derivatives and Risk Management",
+   "summary": "Contracts whose value depends on other assets, and how they are used to hedge or speculate on risk.",
+   "parent": "n282",
+   "difficulty": 3,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n288",
+   "title": "Banking and Financial Institutions",
+   "summary": "The banks, central banks and regulators that create credit, move money and keep the system stable.",
+   "parent": "n282",
+   "difficulty": 2,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n289",
+   "title": "Personal Finance",
+   "summary": "Managing an individual's or household's money: budgeting, borrowing, investing and protecting against risk.",
+   "parent": "n282",
+   "difficulty": 1,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n290",
+   "title": "Time Value of Money",
+   "summary": "Why a dollar today is worth more than a dollar later, and how present and future values are calculated.",
+   "parent": "n283",
+   "difficulty": 1,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n291",
+   "title": "Interest Rates and Compounding",
+   "summary": "How simple and compound interest work, and how nominal, effective and real rates differ.",
+   "parent": "n283",
+   "difficulty": 1,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n292",
+   "title": "Risk and Return",
+   "summary": "How expected return, volatility and risk premiums relate, and why investors demand more for bearing risk.",
+   "parent": "n283",
+   "difficulty": 2,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n293",
+   "title": "The Financial System",
+   "summary": "How markets, institutions and instruments channel savings from savers to borrowers and businesses.",
+   "parent": "n283",
+   "difficulty": 1,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n294",
+   "title": "Income Statement",
+   "summary": "How revenue, expenses and profit over a period are reported, from gross margin to net income.",
+   "parent": "n284",
+   "difficulty": 1,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n295",
+   "title": "Balance Sheet",
+   "summary": "How assets, liabilities and shareholders' equity show what a company owns and owes at one point in time.",
+   "parent": "n284",
+   "difficulty": 1,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n296",
+   "title": "Cash Flow Statement",
+   "summary": "How operating, investing and financing cash flows reconcile profit with the actual cash a business generates.",
+   "parent": "n284",
+   "difficulty": 2,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n297",
+   "title": "Financial Ratio Analysis",
+   "summary": "Using profitability, liquidity, leverage and efficiency ratios to compare and assess companies.",
+   "parent": "n284",
+   "difficulty": 2,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n298",
+   "title": "Capital Budgeting and NPV",
+   "summary": "Evaluating investment projects with net present value, payback and related decision rules.",
+   "parent": "n285",
+   "difficulty": 2,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n299",
+   "title": "Cost of Capital and WACC",
+   "summary": "Estimating the return investors require on a company's debt and equity and blending them into a discount rate.",
+   "parent": "n285",
+   "difficulty": 3,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n300",
+   "title": "Capital Structure",
+   "summary": "How the mix of debt and equity affects firm value, from Modigliani-Miller to tax shields and distress costs.",
+   "parent": "n285",
+   "difficulty": 3,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n301",
+   "title": "Dividends and Share Buybacks",
+   "summary": "How and why companies return cash to shareholders and what payout choices signal to markets.",
+   "parent": "n285",
+   "difficulty": 2,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n302",
+   "title": "Discounted Cash Flow Valuation",
+   "summary": "Valuing a business by forecasting free cash flows and discounting them, including terminal value.",
+   "parent": "n285",
+   "difficulty": 3,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n303",
+   "title": "Stocks and Equity Markets",
+   "summary": "What shares represent, how stock exchanges work and what drives equity prices.",
+   "parent": "n286",
+   "difficulty": 1,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n304",
+   "title": "Bonds and Fixed Income",
+   "summary": "How bonds are priced, what yield and duration mean, and how credit ratings reflect default risk.",
+   "parent": "n286",
+   "difficulty": 2,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n305",
+   "title": "Mutual Funds and ETFs",
+   "summary": "How pooled public investment vehicles work, including index funds, fees and passive versus active management.",
+   "parent": "n286",
+   "difficulty": 1,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n306",
+   "title": "Portfolio Theory and Diversification",
+   "summary": "How combining assets reduces risk, the efficient frontier and the Capital Asset Pricing Model.",
+   "parent": "n286",
+   "difficulty": 3,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n307",
+   "title": "Market Efficiency and Behavioral Finance",
+   "summary": "Whether prices reflect all available information, and the psychological biases that cause anomalies.",
+   "parent": "n286",
+   "difficulty": 3,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n308",
+   "title": "Futures and Forwards",
+   "summary": "Agreements to buy or sell an asset at a set future price, and how they are marked and settled.",
+   "parent": "n287",
+   "difficulty": 2,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n309",
+   "title": "Options",
+   "summary": "Calls and puts, payoff diagrams and the basics of option pricing including Black-Scholes.",
+   "parent": "n287",
+   "difficulty": 3,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n310",
+   "title": "Interest Rate and Currency Swaps",
+   "summary": "Exchanging streams of payments to change interest rate or currency exposure.",
+   "parent": "n287",
+   "difficulty": 3,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n311",
+   "title": "Hedging Financial Risk",
+   "summary": "Identifying market, credit and liquidity risks and using derivatives and limits to control them.",
+   "parent": "n287",
+   "difficulty": 3,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n312",
+   "title": "Commercial Banking",
+   "summary": "How banks take deposits, make loans, earn a net interest margin and create money through lending.",
+   "parent": "n288",
+   "difficulty": 1,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n313",
+   "title": "Central Banks and Monetary Policy",
+   "summary": "How institutions like the Federal Reserve set interest rates and manage inflation and liquidity.",
+   "parent": "n288",
+   "difficulty": 2,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n314",
+   "title": "Investment Banking",
+   "summary": "How banks underwrite securities offerings, advise on mergers and acquisitions and trade for clients.",
+   "parent": "n288",
+   "difficulty": 2,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n315",
+   "title": "Financial Regulation",
+   "summary": "The rules and agencies governing banks and markets, from capital requirements to securities disclosure.",
+   "parent": "n288",
+   "difficulty": 3,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n316",
+   "title": "Budgeting and Saving",
+   "summary": "Tracking income and spending, building an emergency fund and setting savings goals.",
+   "parent": "n289",
+   "difficulty": 1,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n317",
+   "title": "Credit, Loans and Debt",
+   "summary": "How credit scores, credit cards, mortgages and student loans work and how to manage debt.",
+   "parent": "n289",
+   "difficulty": 1,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n318",
+   "title": "Retirement Planning",
+   "summary": "Estimating retirement needs, choosing asset allocation and drawing down savings sustainably.",
+   "parent": "n289",
+   "difficulty": 2,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n319",
+   "title": "Insurance and Risk Protection",
+   "summary": "How health, life, property and disability insurance transfer financial risk from households.",
+   "parent": "n289",
+   "difficulty": 1,
+   "context": "",
+   "request": "Finance"
+  },
+  {
+   "id": "n320",
+   "title": "Sourdough Bread",
+   "summary": "Bread leavened by a wild-yeast starter instead of commercial yeast, from building the starter to baking a finished loaf.",
+   "parent": "n34",
+   "difficulty": 2,
+   "context": "",
+   "request": "Sourdough bread"
+  },
+  {
+   "id": "n321",
+   "title": "Sourdough Starter",
+   "summary": "The living culture of flour and water that leavens and flavors sourdough bread.",
+   "parent": "n320",
+   "difficulty": 1,
+   "context": "",
+   "request": "Sourdough bread"
+  },
+  {
+   "id": "n322",
+   "title": "Sourdough Formulas",
+   "summary": "How sourdough recipes are written and adjusted through ingredient ratios and flour choice.",
+   "parent": "n320",
+   "difficulty": 2,
+   "context": "",
+   "request": "Sourdough bread"
+  },
+  {
+   "id": "n323",
+   "title": "Mixing and Bulk Fermentation",
+   "summary": "Combining ingredients, developing gluten and managing the first rise of the dough.",
+   "parent": "n320",
+   "difficulty": 2,
+   "context": "",
+   "request": "Sourdough bread"
+  },
+  {
+   "id": "n324",
+   "title": "Shaping and Proofing",
+   "summary": "Forming the fermented dough into loaves and letting them complete their final rise.",
+   "parent": "n320",
+   "difficulty": 2,
+   "context": "",
+   "request": "Sourdough bread"
+  },
+  {
+   "id": "n325",
+   "title": "Baking Sourdough Loaves",
+   "summary": "Scoring, steaming and baking the loaf, then evaluating the result.",
+   "parent": "n320",
+   "difficulty": 2,
+   "context": "",
+   "request": "Sourdough bread"
+  },
+  {
+   "id": "n326",
+   "title": "Wild Yeast and Lactic Acid Bacteria",
+   "summary": "How wild yeasts and lactic acid bacteria share a starter, producing gas, acids and flavor.",
+   "parent": "n321",
+   "difficulty": 2,
+   "context": "",
+   "request": "Sourdough bread"
+  },
+  {
+   "id": "n327",
+   "title": "Creating a Starter from Scratch",
+   "summary": "The day-by-day process of turning flour and water into an active, stable starter.",
+   "parent": "n321",
+   "difficulty": 1,
+   "context": "",
+   "request": "Sourdough bread"
+  },
+  {
+   "id": "n328",
+   "title": "Feeding and Maintaining a Starter",
+   "summary": "Feeding ratios, schedules, refrigeration and reviving a sluggish or neglected starter.",
+   "parent": "n321",
+   "difficulty": 1,
+   "context": "",
+   "request": "Sourdough bread"
+  },
+  {
+   "id": "n329",
+   "title": "Levain Builds",
+   "summary": "Preparing a dedicated portion of starter, timed to peak activity, for a specific bake.",
+   "parent": "n321",
+   "difficulty": 2,
+   "context": "",
+   "request": "Sourdough bread"
+  },
+  {
+   "id": "n330",
+   "title": "Baker's Percentages",
+   "summary": "Expressing every ingredient as a percentage of total flour weight to scale and compare recipes.",
+   "parent": "n322",
+   "difficulty": 2,
+   "context": "",
+   "request": "Sourdough bread"
+  },
+  {
+   "id": "n331",
+   "title": "Flour for Sourdough",
+   "summary": "How bread flour, whole wheat, rye and other grains change fermentation, strength and flavor.",
+   "parent": "n322",
+   "difficulty": 2,
+   "context": "",
+   "request": "Sourdough bread"
+  },
+  {
+   "id": "n332",
+   "title": "Dough Hydration",
+   "summary": "How the water-to-flour ratio shapes dough handling, open crumb and crust.",
+   "parent": "n322",
+   "difficulty": 2,
+   "context": "",
+   "request": "Sourdough bread"
+  },
+  {
+   "id": "n333",
+   "title": "Autolyse",
+   "summary": "Resting flour and water before adding levain and salt to hydrate flour and begin gluten formation.",
+   "parent": "n323",
+   "difficulty": 2,
+   "context": "",
+   "request": "Sourdough bread"
+  },
+  {
+   "id": "n334",
+   "title": "Stretch and Folds and Coil Folds",
+   "summary": "Gentle folding techniques that build dough strength during bulk fermentation without kneading.",
+   "parent": "n323",
+   "difficulty": 2,
+   "context": "",
+   "request": "Sourdough bread"
+  },
+  {
+   "id": "n335",
+   "title": "Reading Bulk Fermentation",
+   "summary": "Judging when bulk is done by volume rise, bubbles, jiggle and dough temperature rather than the clock.",
+   "parent": "n323",
+   "difficulty": 3,
+   "context": "",
+   "request": "Sourdough bread"
+  },
+  {
+   "id": "n336",
+   "title": "Controlling Sourdough Sourness",
+   "summary": "Using temperature, hydration, starter ratio and timing to make bread milder or more tangy.",
+   "parent": "n323",
+   "difficulty": 3,
+   "context": "",
+   "request": "Sourdough bread"
+  },
+  {
+   "id": "n337",
+   "title": "Preshaping and Final Shaping",
+   "summary": "Building surface tension to form boules and batards that hold their shape in the oven.",
+   "parent": "n324",
+   "difficulty": 2,
+   "context": "",
+   "request": "Sourdough bread"
+  },
+  {
+   "id": "n338",
+   "title": "Cold Retarding",
+   "summary": "Proofing shaped loaves overnight in the refrigerator for flavor, scheduling and easier scoring.",
+   "parent": "n324",
+   "difficulty": 2,
+   "context": "",
+   "request": "Sourdough bread"
+  },
+  {
+   "id": "n339",
+   "title": "Judging Proof",
+   "summary": "Recognizing underproofed and overproofed dough with the poke test and other cues.",
+   "parent": "n324",
+   "difficulty": 3,
+   "context": "",
+   "request": "Sourdough bread"
+  },
+  {
+   "id": "n340",
+   "title": "Scoring and Ear Formation",
+   "summary": "Cutting the loaf's surface with a lame to control oven spring and create an ear.",
+   "parent": "n325",
+   "difficulty": 2,
+   "context": "",
+   "request": "Sourdough bread"
+  },
+  {
+   "id": "n341",
+   "title": "Dutch Oven and Steam Baking",
+   "summary": "Trapping steam in a covered pot or oven for maximum oven spring and a blistered crust.",
+   "parent": "n325",
+   "difficulty": 2,
+   "context": "",
+   "request": "Sourdough bread"
+  },
+  {
+   "id": "n342",
+   "title": "Reading the Crumb",
+   "summary": "Diagnosing fermentation and shaping problems from a loaf's crumb structure and crust.",
+   "parent": "n325",
+   "difficulty": 3,
+   "context": "",
+   "request": "Sourdough bread"
+  }
+ ],
+ "links": [
+  {
+   "src": "n21",
+   "dst": "n37",
+   "kind": "builds_on",
+   "why": "Browning in searing and roasting is the Maillard reaction."
+  },
+  {
+   "src": "n16",
+   "dst": "n38",
+   "kind": "related",
+   "why": "Explains why meat firms up and dries out as it cooks."
+  },
+  {
+   "src": "n30",
+   "dst": "n40",
+   "kind": "builds_on",
+   "why": "Hollandaise is an emulsion that can break."
+  },
+  {
+   "src": "n30",
+   "dst": "n39",
+   "kind": "builds_on",
+   "why": "Roux-thickened sauces rely on starch gelatinization."
+  },
+  {
+   "src": "n34",
+   "dst": "n39",
+   "kind": "builds_on",
+   "why": "Gluten development determines bread structure."
+  },
+  {
+   "src": "n23",
+   "dst": "n16",
+   "kind": "related",
+   "why": "Braising suits tough, collagen-rich cuts."
+  },
+  {
+   "src": "n19",
+   "dst": "n44",
+   "kind": "related",
+   "why": "Tempering and spice blends are central to South Asian cooking."
+  },
+  {
+   "src": "n30",
+   "dst": "n41",
+   "kind": "related",
+   "why": "The mother sauces were codified in French cuisine."
+  },
+  {
+   "src": "n14",
+   "dst": "n16",
+   "kind": "related",
+   "why": "Raw animal proteins carry the highest contamination risk."
+  },
+  {
+   "src": "n31",
+   "dst": "n21",
+   "kind": "builds_on",
+   "why": "Pan sauces use the browned bits left from searing."
+  },
+  {
+   "src": "n70",
+   "dst": "n67",
+   "kind": "builds_on",
+   "why": "The LBO model shows where each return driver comes from."
+  },
+  {
+   "src": "n80",
+   "dst": "n57",
+   "kind": "related",
+   "why": "Fees and carry create the gap between gross and net returns."
+  },
+  {
+   "src": "n81",
+   "dst": "n56",
+   "kind": "builds_on",
+   "why": "The J-curve follows the fund's capital-call and exit lifecycle."
+  },
+  {
+   "src": "n78",
+   "dst": "n68",
+   "kind": "builds_on",
+   "why": "Recaps rely on the same leveraged loan markets."
+  },
+  {
+   "src": "n66",
+   "dst": "n64",
+   "kind": "builds_on",
+   "why": "Valuation multiples apply to diligence-adjusted EBITDA."
+  },
+  {
+   "src": "n76",
+   "dst": "n61",
+   "kind": "related",
+   "why": "Both are secondary markets, one for companies, one for fund stakes."
+  },
+  {
+   "src": "n111",
+   "dst": "n96",
+   "kind": "builds_on",
+   "why": "Multicolor prints depend on the AMS feeding filaments."
+  },
+  {
+   "src": "n104",
+   "dst": "n105",
+   "kind": "builds_on",
+   "why": "Nylon and PC absorb moisture fast and need drying."
+  },
+  {
+   "src": "n115",
+   "dst": "n109",
+   "kind": "related",
+   "why": "Good design avoids the supports slicing would add."
+  },
+  {
+   "src": "n117",
+   "dst": "n110",
+   "kind": "related",
+   "why": "Warping and first-layer failures often come from adhesion."
+  },
+  {
+   "src": "n117",
+   "dst": "n105",
+   "kind": "related",
+   "why": "Wet filament causes stringing and rough surfaces."
+  },
+  {
+   "src": "n124",
+   "dst": "n104",
+   "kind": "related",
+   "why": "Annealing matters most for heat-resistant material choices."
+  },
+  {
+   "src": "n102",
+   "dst": "n95",
+   "kind": "related",
+   "why": "ABS and ASA need an enclosed model like P1S or X1C."
+  },
+  {
+   "src": "n142",
+   "dst": "n57",
+   "kind": "related",
+   "why": "Carried interest is taxed as long-term capital gain."
+  },
+  {
+   "src": "n157",
+   "dst": "n140",
+   "kind": "builds_on",
+   "why": "SE tax is computed from Schedule C net profit."
+  },
+  {
+   "src": "n161",
+   "dst": "n140",
+   "kind": "related",
+   "why": "Freelancers usually must pay quarterly estimates."
+  },
+  {
+   "src": "n159",
+   "dst": "n142",
+   "kind": "builds_on",
+   "why": "Capital gains are a main part of net investment income."
+  },
+  {
+   "src": "n146",
+   "dst": "n164",
+   "kind": "related",
+   "why": "State income taxes feed the capped SALT deduction."
+  },
+  {
+   "src": "n153",
+   "dst": "n143",
+   "kind": "related",
+   "why": "IRA withdrawals become taxable retirement income."
+  },
+  {
+   "src": "n160",
+   "dst": "n156",
+   "kind": "related",
+   "why": "Paychecks withhold income tax and FICA side by side."
+  },
+  {
+   "src": "n186",
+   "dst": "n188",
+   "kind": "builds_on",
+   "why": "CAGED shapes are the open chords moved up the neck."
+  },
+  {
+   "src": "n194",
+   "dst": "n183",
+   "kind": "builds_on",
+   "why": "Diatonic chords come from stacking notes of the major scale."
+  },
+  {
+   "src": "n200",
+   "dst": "n190",
+   "kind": "builds_on",
+   "why": "Target notes are the chord tones of the underlying chords."
+  },
+  {
+   "src": "n198",
+   "dst": "n194",
+   "kind": "related",
+   "why": "Each mode matches one diatonic chord of the key."
+  },
+  {
+   "src": "n201",
+   "dst": "n181",
+   "kind": "builds_on",
+   "why": "Recognizing intervals by ear is where ear training starts."
+  },
+  {
+   "src": "n195",
+   "dst": "n185",
+   "kind": "related",
+   "why": "The 12-bar blues is the classic setting for blues scales."
+  },
+  {
+   "src": "n238",
+   "dst": "n26",
+   "kind": "builds_on",
+   "why": "Pairing relies on balancing acid, fat and sweetness in food."
+  },
+  {
+   "src": "n227",
+   "dst": "n26",
+   "kind": "related",
+   "why": "Same taste balance, seen from the glass instead of the plate."
+  },
+  {
+   "src": "n230",
+   "dst": "n41",
+   "kind": "related",
+   "why": "French regional wines and dishes grew up together."
+  },
+  {
+   "src": "n231",
+   "dst": "n42",
+   "kind": "related",
+   "why": "Italian regional wines are made to match regional food."
+  },
+  {
+   "src": "n239",
+   "dst": "n31",
+   "kind": "related",
+   "why": "Deglazing with wine is the heart of many pan sauces."
+  },
+  {
+   "src": "n239",
+   "dst": "n23",
+   "kind": "related",
+   "why": "Wine is a classic braising liquid, as in coq au vin."
+  },
+  {
+   "src": "n220",
+   "dst": "n33",
+   "kind": "related",
+   "why": "The same yeast that ferments wine also leavens bread."
+  },
+  {
+   "src": "n238",
+   "dst": "n27",
+   "kind": "related",
+   "why": "Umami-rich foods make wine taste harsher and more bitter."
+  },
+  {
+   "src": "n228",
+   "dst": "n223",
+   "kind": "related",
+   "why": "Oak and aging create many secondary and tertiary aromas."
+  },
+  {
+   "src": "n234",
+   "dst": "n217",
+   "kind": "builds_on",
+   "why": "Warm New World climates explain their riper, fruitier styles."
+  },
+  {
+   "src": "n246",
+   "dst": "n68",
+   "kind": "builds_on",
+   "why": "Debt tranches in the sources come from acquisition financing."
+  },
+  {
+   "src": "n242",
+   "dst": "n68",
+   "kind": "builds_on",
+   "why": "Tranche terms, pricing and seniority drive the schedule."
+  },
+  {
+   "src": "n247",
+   "dst": "n66",
+   "kind": "builds_on",
+   "why": "Entry multiples rest on private company valuation methods."
+  },
+  {
+   "src": "n255",
+   "dst": "n79",
+   "kind": "builds_on",
+   "why": "Explains the IRR math used for sponsor returns."
+  },
+  {
+   "src": "n255",
+   "dst": "n80",
+   "kind": "builds_on",
+   "why": "MOIC in the model mirrors fund-level multiples."
+  },
+  {
+   "src": "n243",
+   "dst": "n70",
+   "kind": "related",
+   "why": "Breaks returns into deleveraging, growth and multiple expansion."
+  },
+  {
+   "src": "n251",
+   "dst": "n78",
+   "kind": "related",
+   "why": "Recaps re-lever the balance sheet the sweep pays down."
+  },
+  {
+   "src": "n256",
+   "dst": "n73",
+   "kind": "related",
+   "why": "Management incentive design sets the option pool size."
+  },
+  {
+   "src": "n250",
+   "dst": "n64",
+   "kind": "related",
+   "why": "Diligenced quality of earnings feeds the cash flow forecast."
+  },
+  {
+   "src": "n254",
+   "dst": "n75",
+   "kind": "related",
+   "why": "Exit route influences the multiple a buyer will pay."
+  },
+  {
+   "src": "n260",
+   "dst": "n97",
+   "kind": "related",
+   "why": "General overview of Bambu's automatic calibration features"
+  },
+  {
+   "src": "n266",
+   "dst": "n110",
+   "kind": "related",
+   "why": "Plate choice and cleanliness affect leveling and adhesion"
+  },
+  {
+   "src": "n268",
+   "dst": "n106",
+   "kind": "builds_on",
+   "why": "Calibration runs are started from Bambu Studio"
+  },
+  {
+   "src": "n271",
+   "dst": "n96",
+   "kind": "related",
+   "why": "Profiles are assigned to AMS slots"
+  },
+  {
+   "src": "n272",
+   "dst": "n99",
+   "kind": "related",
+   "why": "Firmware updates often fix or change HMS errors"
+  },
+  {
+   "src": "n273",
+   "dst": "n117",
+   "kind": "related",
+   "why": "Detected failures map to common print defects"
+  },
+  {
+   "src": "n275",
+   "dst": "n120",
+   "kind": "related",
+   "why": "Many feed jams start in the AMS"
+  },
+  {
+   "src": "n275",
+   "dst": "n118",
+   "kind": "related",
+   "why": "Clogs cause the same clicking and under-extrusion symptoms"
+  },
+  {
+   "src": "n281",
+   "dst": "n118",
+   "kind": "builds_on",
+   "why": "General hotend swap and clog-clearing basics"
+  },
+  {
+   "src": "n281",
+   "dst": "n104",
+   "kind": "related",
+   "why": "Abrasive composites require hardened steel nozzles"
+  },
+  {
+   "src": "n279",
+   "dst": "n119",
+   "kind": "builds_on",
+   "why": "Fits into the general routine maintenance schedule"
+  },
+  {
+   "src": "n277",
+   "dst": "n280",
+   "kind": "related",
+   "why": "Loose belts are a common cause of layer shifts"
+  },
+  {
+   "src": "n79",
+   "dst": "n290",
+   "kind": "builds_on",
+   "why": "IRR is the discount rate that sets NPV to zero."
+  },
+  {
+   "src": "n298",
+   "dst": "n79",
+   "kind": "related",
+   "why": "IRR is a key alternative decision rule to NPV."
+  },
+  {
+   "src": "n302",
+   "dst": "n66",
+   "kind": "related",
+   "why": "Private company valuation adapts DCF to illiquid businesses."
+  },
+  {
+   "src": "n296",
+   "dst": "n250",
+   "kind": "related",
+   "why": "LBO free cash flow is built from cash flow statement items."
+  },
+  {
+   "src": "n297",
+   "dst": "n64",
+   "kind": "related",
+   "why": "Due diligence applies ratio analysis to target companies."
+  },
+  {
+   "src": "n300",
+   "dst": "n68",
+   "kind": "related",
+   "why": "Buyouts push capital structure theory to high leverage."
+  },
+  {
+   "src": "n314",
+   "dst": "n77",
+   "kind": "related",
+   "why": "Investment banks underwrite IPO exits for PE-backed companies."
+  },
+  {
+   "src": "n318",
+   "dst": "n130",
+   "kind": "related",
+   "why": "Tax-advantaged accounts are the main retirement savings vehicles."
+  },
+  {
+   "src": "n303",
+   "dst": "n142",
+   "kind": "related",
+   "why": "Selling stocks at a profit creates taxable capital gains."
+  },
+  {
+   "src": "n305",
+   "dst": "n54",
+   "kind": "related",
+   "why": "Contrasts public pooled funds with private market funds."
+  },
+  {
+   "src": "n299",
+   "dst": "n292",
+   "kind": "builds_on",
+   "why": "Required returns come from the risk-return trade-off."
+  },
+  {
+   "src": "n321",
+   "dst": "n33",
+   "kind": "related",
+   "why": "Compares wild-yeast leavening with commercial yeast and chemical leaveners."
+  },
+  {
+   "src": "n326",
+   "dst": "n220",
+   "kind": "related",
+   "why": "Same yeast fermentation turning sugar into CO2 and alcohol."
+  },
+  {
+   "src": "n333",
+   "dst": "n39",
+   "kind": "builds_on",
+   "why": "Autolyse relies on flour hydration and gluten formation."
+  },
+  {
+   "src": "n334",
+   "dst": "n39",
+   "kind": "builds_on",
+   "why": "Folding works by aligning and strengthening the gluten network."
+  },
+  {
+   "src": "n331",
+   "dst": "n18",
+   "kind": "related",
+   "why": "Background on the grains that become bread flours."
+  },
+  {
+   "src": "n330",
+   "dst": "n13",
+   "kind": "builds_on",
+   "why": "Weighing and recipe reading underlie percentage formulas."
+  },
+  {
+   "src": "n341",
+   "dst": "n37",
+   "kind": "related",
+   "why": "Crust color and flavor come from Maillard browning."
+  },
+  {
+   "src": "n341",
+   "dst": "n20",
+   "kind": "builds_on",
+   "why": "Steam and cast iron change how heat reaches the loaf."
+  },
+  {
+   "src": "n336",
+   "dst": "n26",
+   "kind": "related",
+   "why": "Acidity in bread as part of overall flavor balance."
+  }
+ ]
+}

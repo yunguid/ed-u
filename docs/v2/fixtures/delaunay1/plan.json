@@ -1,0 +1,414 @@
+{
+ "title": "Delaunay Triangulation: The Triangles Hidden in Voronoi",
+ "hook": "You can join seven seed points into triangles in many different ways, but exactly one of those ways is hidden inside their Voronoi diagram. Which one is it, and why does a cloth simulator want that one?",
+ "learning_goals": [
+  "State the empty-circumcircle property: no seed lies strictly inside the circumcircle of any Delaunay triangle. Use it to test whether a given triangle is Delaunay.",
+  "Build the Delaunay triangulation from a Voronoi diagram by joining seeds whose cells share an edge. Build the Voronoi diagram back from it by joining the circumcenters of neighboring triangles.",
+  "Use the opposite-angle test to decide whether an edge should be flipped",
+  "Explain why Delaunay triangles avoid thin slivers, since they have the largest possible smallest angle, and why slivers are bad for a cloth simulation mesh"
+ ],
+ "misconceptions": [
+  "Any triangulation of the same seeds is as good as any other for a simulation mesh, because triangles are just triangles.",
+  "The empty-circle rule only forbids seeds inside the triangle itself, so a seed that lies outside the triangle but inside its circumcircle is fine.",
+  "The Voronoi vertex for a Delaunay triangle sits at the triangle's middle, like the centroid, so it is always inside the triangle.",
+  "The Delaunay triangulation guarantees that every triangle is well shaped, no matter where the seeds are."
+ ],
+ "color_roles": [
+  {
+   "symbol": "seed points",
+   "color": "YELLOW",
+   "meaning": "The given points: cloth pins or Voronoi seeds, labeled A, B, C, D or unlabeled"
+  },
+  {
+   "symbol": "Voronoi edges",
+   "color": "BLUE",
+   "meaning": "Voronoi cell boundaries, which are the cloth's tear lines"
+  },
+  {
+   "symbol": "Delaunay edges",
+   "color": "GREEN",
+   "meaning": "Edges and triangles of the Delaunay triangulation, which become springs later"
+  },
+  {
+   "symbol": "circumcircles and circumcenters",
+   "color": "ORANGE",
+   "meaning": "The circle through a Delaunay triangle's three corners and its center, which is also the Voronoi vertex"
+  },
+  {
+   "symbol": "slivers and violations",
+   "color": "RED",
+   "meaning": "Thin triangles, non-Delaunay edges, circumcircles of failing triangles, and seeds that break the empty-circle rule"
+  },
+  {
+   "symbol": "scaffolding",
+   "color": "GREY_B",
+   "meaning": "Neutral labels, outlines, angle readouts, candidate edges not chosen yet, and dimmed context"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Many Ways to Triangulate",
+   "goal": "The learner sees that the same points can be triangulated in different ways, and that some ways produce thin, splinter-like triangles.",
+   "beats": [
+    {
+     "id": "s1b1",
+     "narration": "Here are seven pins stuck into a sheet of cloth. To simulate the cloth, we must join the pins into triangles, and there are many ways to do it.",
+     "visual": "Black background. Title band: short WHITE text 'Which triangles?'. Center stage: seven YELLOW dots fade in one by one at hand-picked coordinates. Center c = (0.2, 0.1), and hull points P1 = (4.0, 1.0), P2 = (1.2, 2.7), P3 = (-2.4, 2.2), P4 = (-3.6, -0.3), P5 = (-1.6, -2.7), P6 = (2.6, -2.3). If they crowd the title band, scale them uniformly by 0.9 about the origin. In numpy, assert that every interior edge of scipy.spatial.Delaunay has an opposite-angle sum of 155 degrees or less, and that every finite Voronoi edge is at least 0.6 units long. Hand checks give a maximum of about 149 degrees and a minimum of about 1.05 units, and all six Delaunay triangles are acute. The Delaunay triangulation is the wheel: c is joined to all six hull points, plus the hull edges. Version 1: GREY_B segments Create this Delaunay triangulation. Version 2: Transform it by flipping spoke c-P2 to P1-P3 and spoke c-P5 to P4-P6. Version 3: flip spoke c-P3 to P1-P4. This leaves a very flat triangle c, P1, P4 whose angle at c is about 173 degrees. Each version stays on screen for about one second. Keep version 3's edge list for s4b6 and s4b9."
+    },
+    {
+     "id": "s1b2",
+     "narration": "Of all these ways, exactly one is hidden inside the seeds' Voronoi diagram. Which one is it, and why would a cloth simulator want that one?",
+     "visual": "The GREY_B edges fade out. The Voronoi diagram of the seven seeds fades in as BLUE line segments. Compute it with scipy.spatial.Voronoi and clip it to a box from x equal to -6.5 to 6.5 and y equal to -3.6 to 3.6. Its center cell is a hexagon around c. A GREY_B question mark appears in the caption band. Then the BLUE diagram dims to 30 percent opacity."
+    },
+    {
+     "id": "s1b3",
+     "narration": "Let's shrink the problem down to four seeds, A, B, C and D, arranged like a flat kite. With four seeds, the only real question is which diagonal to draw.",
+     "visual": "Everything from the seven-seed scene fades out. Center stage: four YELLOW dots labeled A at (-3,1), B at (0,2), C at (3,1) and D at (0,0). Solid GREY_B segments draw the kite outline A-B, B-C, C-D, D-A. Two GREY_B dashed candidate diagonals appear: A to C, and B to D."
+    },
+    {
+     "id": "s1b4",
+     "narration": "If we draw the long diagonal from A to C, we get two flat, splinter-like triangles. Their smallest angles are only about eighteen degrees.",
+     "visual": "The dashed A-C diagonal becomes solid GREY_B, and the B-D dashed line fades. Triangles ABC and ADC fill with RED at 25 percent opacity. Small GREY_B angle arcs appear at A and C inside triangle ABC, with the label '18.4\u00b0' next to one of them. A GREY_B readout in the right half says 'smallest angle: 18.4\u00b0'."
+    },
+    {
+     "id": "s1b5",
+     "narration": "If we draw the short diagonal from B to D instead, the smallest angle doubles to about thirty-seven degrees. Same four points, very different triangles.",
+     "visual": "A small copy of the flat A-C version shrinks and moves to the left half for comparison. In the main kite, Transform the A-C diagonal into a B-D diagonal. The RED fills transform into GREY_B fills at 25 percent opacity over triangles ABD and CBD. An angle arc at A in triangle ABD is labeled '36.9\u00b0'. The readout changes to 'smallest angle: 36.9\u00b0'."
+    },
+    {
+     "id": "s1b6",
+     "narration": "It's tempting to think any triangulation is as good as another, since triangles are just triangles. But thin triangles, called slivers, cause real trouble in simulations, as we'll see.",
+     "visual": "The small RED flat-kite copy in the left half gets the GREY_B label 'sliver' underneath. In the caption band, a GREY_B caption 'any triangulation works' appears and a GREY_B strike-through line crosses it out. The thin RED triangle pulses."
+    },
+    {
+     "id": "s1b7",
+     "narration": "So which diagonal should we draw? The Voronoi diagram you already know gives a rule that decides.",
+     "visual": "The left-half copy and the readout fade out. The kite stays center stage, with the fills removed and both diagonals back to GREY_B dashed lines. The title band text changes to 'Voronoi to triangles'."
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "From Voronoi Cells to Triangles",
+   "goal": "The learner can build the Delaunay triangulation from a Voronoi diagram by joining seeds whose cells share an edge.",
+   "beats": [
+    {
+     "id": "s2b1",
+     "narration": "Here's the rule, named after the mathematician Boris Delaunay, who described it in nineteen thirty-four. Connect two seeds exactly when their Voronoi cells share an edge.",
+     "visual": "Title band: WHITE text 'Delaunay triangulation'. Caption band: short GREY_B text 'join seeds whose cells share an edge'. The kite seeds A, B, C, D stay center stage in YELLOW, with the GREY_B outline and both GREY_B dashed diagonals."
+    },
+    {
+     "id": "s2b2",
+     "narration": "Remember, each Voronoi cell holds the locations closest to its seed. Before we draw the cells, predict: do the cells of A and C share an edge, or the cells of B and D?",
+     "visual": "Only the kite seeds, the outline and the two dashed diagonals are on screen, with no cells drawn yet. Small GREY_B labels 'A and C?' near the A-C diagonal and 'B and D?' near the B-D diagonal. Nothing blue is on screen."
+    },
+    {
+     "id": "s2b3",
+     "narration": "Here are the cells: the cell of B and the cell of D meet along this horizontal blue segment, while the cells of A and C never touch.",
+     "visual": "The question labels fade. Draw the Voronoi diagram of the kite in BLUE. It has a horizontal segment from (-4/3, 1) to (4/3, 1). From the left endpoint, rays go in directions (-1, 3) and (-1, -3). From the right endpoint, rays go in directions (1, 3) and (1, -3). Clip all rays to the frame. Lightly shade the four cells in YELLOW at 10 percent opacity. The horizontal BLUE segment pulses."
+    },
+    {
+     "id": "s2b4",
+     "narration": "So the rule draws the short diagonal from B to D, which gives the fat triangles, the same choice our angle measurements preferred.",
+     "visual": "The dashed B-D becomes a solid GREEN segment, and the dashed A-C fades out. The kite outline edges turn GREEN, since each outer pair of cells also shares an edge. GREEN fills at 20 percent opacity appear on triangles ABD and CBD."
+    },
+    {
+     "id": "s2b5",
+     "narration": "Look at the two ends of that shared blue segment. At each end, three cells meet, and each meeting point gives us one triangle: A, B, D on the left, and C, B, D on the right.",
+     "visual": "Two ORANGE dots appear at (-4/3, 1) and (4/3, 1). The left ORANGE dot and triangle ABD pulse together, then the right ORANGE dot and triangle CBD pulse together. A GREY_B label 'three cells meet' appears next to the left dot."
+    },
+    {
+     "id": "s2b6",
+     "narration": "Could all four cells meet at a single point? Only if all four seeds lie on one circle, a rare tie we'll assume never happens.",
+     "visual": "A small inset in the right half shows four YELLOW dots forming a square on a GREY_B circle. Its Voronoi edges are two BLUE perpendicular lines crossing at the circle's center. GREY_B label 'tie: four on a circle'. The inset fades out after two seconds."
+    },
+    {
+     "id": "s2b7",
+     "narration": "Now back to all seven seeds. Walk along every blue boundary, and draw a green edge between the two seeds it separates.",
+     "visual": "The kite fades out. The seven YELLOW seeds from s1b1 and their clipped BLUE Voronoi diagram return at full opacity. Loop over all 12 ridges from scipy.spatial.Voronoi, the 6 finite ones and the 6 infinite ones. For each ridge, briefly highlight it, then Create a GREEN segment between its two seeds, about three per second."
+    },
+    {
+     "id": "s2b8",
+     "narration": "Out comes a complete triangulation. Each green edge pairs up with exactly one blue edge, and that blue edge lies along the perpendicular bisector of the green one.",
+     "visual": "The full GREEN Delaunay wheel is shown. Pick the interior GREEN edge c-P3 and its matching BLUE ridge, which is about 1.9 units long. Draw a GREY_B dashed perpendicular bisector line that extends the BLUE ridge. Add a small GREY_B right-angle marker where the bisector meets the GREEN edge's midpoint."
+    },
+    {
+     "id": "s2b9",
+     "narration": "And every blue corner, where three cells meet, matches exactly one green triangle. Edges pair with edges, and corners pair with triangles.",
+     "visual": "ORANGE dots appear at all six finite Voronoi vertices. Each lies inside its triangle, since all six triangles are acute, and they are well separated. One by one, each ORANGE dot pulses together with its GREEN triangle, shaded at 20 percent opacity. Caption band: GREY_B 'edge \u2194 edge, corner \u2194 triangle'."
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The Empty Circle Property",
+   "goal": "The learner can state the empty-circumcircle property, explain why it follows from the Voronoi diagram, and rebuild the Voronoi diagram from Delaunay triangles.",
+   "beats": [
+    {
+     "id": "s3b1",
+     "narration": "Why are these triangles so well shaped? Let's zoom in on one blue corner, the point where the cells of A, B and D meet.",
+     "visual": "Return to the kite: YELLOW seeds A, B, C, D, the BLUE Voronoi edges from s2b3, and GREEN triangles ABD and CBD. The ORANGE dot at (-4/3, 1) is highlighted, and everything else dims to 40 percent."
+    },
+    {
+     "id": "s3b2",
+     "narration": "This orange point lies on the boundary of all three cells, so it's equally far from A, B and D. That means one circle centered here passes through all three.",
+     "visual": "Three GREY_B segments run from the ORANGE point to A, B and D, each labeled 'r'. Then an ORANGE circle is created with center (-4/3, 1) and radius 5/3. It passes through A, B and D."
+    },
+    {
+     "id": "s3b3",
+     "narration": "This is the triangle's circumcircle, the only circle through its three corners, and its center is called the circumcenter. So Voronoi corners are circumcenters.",
+     "visual": "GREY_B labels: 'circumcircle' next to the ORANGE circle and 'circumcenter' next to the ORANGE dot. The three radius segments fade."
+    },
+    {
+     "id": "s3b4",
+     "narration": "Now the key step: suppose another seed hid inside this circle. Then it would be closer to the orange point than A, B and D are.",
+     "visual": "A hypothetical RED dot labeled 'X?' fades in inside the ORANGE circle at (-1.8, 0.5). A short RED segment runs from the ORANGE center to X. A GREY_B radius segment of length 5/3 is drawn beside it, so the RED segment is visibly shorter."
+    },
+    {
+     "id": "s3b5",
+     "narration": "But then the orange point would be closer to that seed than to A, B and D, so it couldn't be their shared corner. That's a contradiction, so the circle must be empty.",
+     "visual": "A GREY_B label 'closer to X' appears near the ORANGE point. Next to it, a GREY_B label 'corner of A, B, D' gets a GREY_B cross mark through it. Then the RED dot, the RED segment and both labels fade out, leaving the empty ORANGE circle."
+    },
+    {
+     "id": "s3b6",
+     "narration": "That's the empty circumcircle property. No seed lies strictly inside the circumcircle of any Delaunay triangle, and when no four seeds share a circle, only Delaunay triangles pass this test.",
+     "visual": "Title band: WHITE text 'Empty circumcircle property'. Also draw the ORANGE circle for triangle CBD, with center (4/3, 1) and radius 5/3. Both circles are shown empty of other seeds. The caption band reads 'no seed inside any circumcircle'."
+    },
+    {
+     "id": "s3b7",
+     "narration": "Now test the flat triangle A, B, C from before. Its circumcircle is huge, centered far below, and seed D sits inside it.",
+     "visual": "The ORANGE circles dim. A GREY_B dashed A-C diagonal returns, and triangle ABC is shaded RED at 25 percent. A RED circle with center (0, -3) and radius 5 is drawn. It passes through A, B and C and runs off the bottom of the frame. Seed D at (0,0) pulses RED inside it."
+    },
+    {
+     "id": "s3b8",
+     "narration": "Here's the trap: D is outside the flat triangle itself, yet it's inside the circle. The rule is about the circle, not the triangle, so the flat triangle fails.",
+     "visual": "GREY_B labels 'outside triangle' and 'inside circle' appear, each with a short GREY_B arrow pointing to D. The region between triangle ABC and the RED circle around D pulses. Then the RED triangle, the RED circle and the labels fade out."
+    },
+    {
+     "id": "s3b9",
+     "narration": "The pairing also runs backward. Start from Delaunay triangles, mark each circumcenter, and join the circumcenters of triangles that share an edge.",
+     "visual": "Switch to the seven-seed GREEN wheel triangulation with the BLUE diagram hidden. ORANGE dots appear at the six triangles' circumcenters, computed with numpy. For each of the six interior GREEN spokes, a BLUE segment grows between the two neighboring circumcenters, forming a hexagon around c."
+    },
+    {
+     "id": "s3b10",
+     "narration": "For each outer edge, send a blue ray outward along its perpendicular bisector. The Voronoi diagram reappears, exactly as before.",
+     "visual": "For each of the six hull edges, a BLUE ray grows from the circumcenter of the triangle on that edge. It runs outward along the edge's perpendicular bisector until it is clipped at the frame. The full BLUE Voronoi diagram is now visible over the GREEN triangulation, matching s1b2."
+    },
+    {
+     "id": "s3b11",
+     "narration": "One caution: a circumcenter isn't the middle of the triangle. For an obtuse triangle like this one, the circumcenter, and so the Voronoi corner, falls outside the triangle.",
+     "visual": "The seven-seed picture dims. Right-half inset: a GREEN obtuse triangle with corners (-1,0), (1,0) and (0,0.4), scaled by 1.5 about the inset origin. Its ORANGE circumcenter is at (0,-1.05) before scaling, clearly below the triangle, with its ORANGE circumcircle. A GREY_B dot labeled 'centroid' sits inside the triangle, and the ORANGE dot is labeled 'circumcenter'."
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "No Slivers, Better Cloth",
+   "goal": "The learner can apply the edge-flip angle test and explain why Delaunay avoids slivers and why that matters for a cloth mesh.",
+   "beats": [
+    {
+     "id": "s4b1",
+     "narration": "Now the payoff: why slivers are rare. A flat sliver's three corners almost line up, so the circle through them has to be huge.",
+     "visual": "Clear the stage. Center stage: a RED thin triangle with corners (-3,0), (3,0) and (0,0.4). Its RED circumcircle has center (0,-11.05) and radius about 11.45, so it extends far below the frame and its top arc hugs the sliver. GREY_B label 'nearly in a line'."
+    },
+    {
+     "id": "s4b2",
+     "narration": "Roughly speaking, a huge circle is likely to swallow some neighboring seed. Then the empty circle test fails, and the sliver can't be Delaunay.",
+     "visual": "Add two YELLOW neighbor seeds. The seed at (0,-1.2) lies inside the RED circle and pulses RED. The seed at (-2,1.2) lies above the arc, outside the circle, and gets the GREY_B label 'outside'. Caption band: GREY_B 'big circle, likely not empty'."
+    },
+    {
+     "id": "s4b4",
+     "narration": "When two triangles fail, swap their shared diagonal for the other one, an edge flip. To decide, check the two angles opposite the shared edge: if they add to more than one hundred eighty degrees, flip.",
+     "visual": "Clear the stage and return to the kite: YELLOW A, B, C, D with a GREY_B outline and a solid GREY_B diagonal A-C, and triangles ABC and ADC lightly shaded GREY_B. GREY_B angle arcs appear at B and at D, the corners opposite edge A-C. Caption band: 'opposite angles sum > 180\u00b0 \u2192 flip'."
+    },
+    {
+     "id": "s4b5",
+     "narration": "For the diagonal A to C, the angles at B and D are about one hundred forty-three degrees each, so we flip. For B to D, the angles at A and C add to only about seventy-four.",
+     "visual": "Labels '143.1\u00b0' appear at B and D, with a RED readout '286\u00b0 > 180\u00b0' in the right half. The A-C diagonal flashes RED and Uncreates. A GREEN segment B-D is created, and the fills turn GREEN over triangles ABD and CBD. New angle arcs at A and C are labeled '36.9\u00b0', and a GREEN readout '73.7\u00b0 < 180\u00b0' replaces the RED one."
+    },
+    {
+     "id": "s4b6",
+     "narration": "Keep flipping until no edge fails, and you land on the Delaunay triangulation. Of all the ways to triangulate the seeds, it has the largest possible smallest angle.",
+     "visual": "Start from the seven seeds with the third, most-flipped GREY_B triangulation from s1b1. Run a Lawson loop in numpy: repeatedly find an interior edge whose opposite-angle sum is more than 180 degrees and flip it. Animate each flip as a RED flash on the old edge, then the new edge drawn in GREEN. Stop when no edge fails, which here takes three flips. Assert that the result matches scipy.spatial.Delaunay, then turn all edges GREEN. Title band: 'maximizes the minimum angle'."
+    },
+    {
+     "id": "s4b7",
+     "narration": "Largest possible doesn't mean guaranteed large, though. If three seeds nearly line up, or two seeds sit very close together, even Delaunay has to use a thin triangle.",
+     "visual": "The seven-seed mesh dims. Right-half inset: four YELLOW seeds at (-2,0), (0,0.15), (2,0) and (0,2). Their only triangulation is drawn in GREEN, and the unavoidable thin bottom triangle with corners (-2,0), (0,0.15) and (2,0) is outlined in RED. GREY_B label 'unavoidable here'."
+    },
+    {
+     "id": "s4b8",
+     "narration": "Why does the cloth care? Every edge will become a spring, and if you push a sliver's tip toward its long base, its springs barely change length, so it can collapse and flip inside out.",
+     "visual": "The inset fades. Center stage: the RED thin triangle from s4b1 drawn as a spring mesh, with each edge a GREY_B zigzag. Animate the top vertex moving straight down through the base to (0,-0.4). The two short zigzags change length by only about one percent, and the triangle inverts. A GREY_B label 'barely resists' appears."
+    },
+    {
+     "id": "s4b9",
+     "narration": "People who build meshes find that thin triangles hurt both the accuracy and the stability of simulations. That's why Delaunay is a standard starting mesh.",
+     "visual": "Side by side. Left half: a small copy of the third, most-flipped seven-seed triangulation from s1b1 in RED, with the flat triangle c, P1, P4 visible. Right half: the GREEN Delaunay wheel. GREY_B labels 'slivers' and 'Delaunay' underneath."
+    },
+    {
+     "id": "s4b10",
+     "narration": "So here's the answer to our puzzle. The hidden triangulation is the Delaunay one: seeds joined when their cells share an edge, every circumcircle empty, and the largest smallest angle these seeds allow.",
+     "visual": "Full seven-seed picture: YELLOW seeds, the BLUE Voronoi diagram and the GREEN Delaunay triangulation. A few ORANGE circumcircles fade in and out, each empty of other seeds. Three short GREY_B captions stack in the right margin: 'shared cell edge', 'empty circle', 'max smallest angle'."
+    },
+    {
+     "id": "s4b11",
+     "narration": "And for cloth, each green spring edge matches exactly one blue tear line. Next, we give those springs some physics.",
+     "visual": "The ORANGE circles and captions fade out. One GREEN edge and its matching BLUE edge pulse together, then a second pair pulses. Title band: 'Next: Mass-Spring Cloth'."
+    }
+   ]
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "c1",
+   "kind": "prediction",
+   "after_beat": "s2b2",
+   "question": "For the kite with $A=(-3,1)$, $B=(0,2)$, $C=(3,1)$, $D=(0,0)$: of the two diagonal pairs, A and C or B and D, which pair's Voronoi cells share an edge, and so which diagonal does the rule draw?",
+   "options": [
+    {
+     "text": "A and C: their cells share an edge",
+     "correct": false,
+     "feedback": "It's natural to guess this, since A and C span the kite's long axis. But the cells of B and D meet in between and keep the cells of A and C apart."
+    },
+    {
+     "text": "B and D: their cells share an edge",
+     "correct": true,
+     "feedback": "Right. B and D are close to each other, so their cells meet along a horizontal segment, and the rule draws the short diagonal from B to D."
+    },
+    {
+     "text": "Neither pair: all four cells meet at one point",
+     "correct": false,
+     "feedback": "All four cells meet at one point only if the four seeds lie on one circle. This kite's seeds don't, so exactly one diagonal pair shares a cell edge."
+    }
+   ],
+   "rewatch_scene": "s2"
+  },
+  {
+   "id": "c2",
+   "kind": "check",
+   "after_beat": "s2b9",
+   "question": "Seeds $S$ and $Q$ are 5 units apart, and their Voronoi cells share an edge. Seed $R$ is only 2 units from $S$, but the cells of $S$ and $R$ don't touch. Which pairs get a Delaunay edge?",
+   "options": [
+    {
+     "text": "Only the pair S and Q",
+     "correct": true,
+     "feedback": "The rule looks only at shared cell edges, not at distance. The cells of S and Q share an edge, so S and Q are joined, and S and R are not."
+    },
+    {
+     "text": "Only the pair S and R",
+     "correct": false,
+     "feedback": "This assumes Delaunay joins the closest seeds. R is close, but some other seed's cell sits between the cells of S and R, so they don't share an edge."
+    },
+    {
+     "text": "Both S and Q, and S and R",
+     "correct": false,
+     "feedback": "S and Q are joined because their cells share an edge. R is close to S, but its cell doesn't share an edge with the cell of S, so there is no edge from S to R."
+    }
+   ],
+   "rewatch_scene": "s2"
+  },
+  {
+   "id": "c3",
+   "kind": "check",
+   "after_beat": "s3b11",
+   "question": "Triangle $PQR$ has circumcenter $O$. Another seed $S$ lies outside triangle $PQR$, but the distance from $S$ to $O$ is less than the distance from $P$ to $O$. Can $PQR$ be a Delaunay triangle?",
+   "options": [
+    {
+     "text": "No: S is inside the circumcircle of PQR",
+     "correct": true,
+     "feedback": "Being closer to $O$ than $P$ means $S$ lies inside the circumcircle. That breaks the empty-circle property, so $O$ can't be a corner shared by the cells of $P$, $Q$ and $R$."
+    },
+    {
+     "text": "Yes: S lies outside the triangle PQR itself",
+     "correct": false,
+     "feedback": "This confuses the triangle with its circle. The rule forbids seeds inside the circumcircle, and a seed can be outside the triangle but still inside that circle."
+    },
+    {
+     "text": "Only if its circumcenter O is inside PQR",
+     "correct": false,
+     "feedback": "Whether the circumcenter lands inside the triangle depends only on its angles, and obtuse triangles have it outside. What decides Delaunay is whether the circle is empty."
+    }
+   ],
+   "rewatch_scene": "s3"
+  },
+  {
+   "id": "c4",
+   "kind": "check",
+   "after_beat": "s4b11",
+   "question": "Two triangles share an edge. The two angles opposite that shared edge measure $110^\\circ$ and $95^\\circ$. What does the Delaunay angle test say?",
+   "options": [
+    {
+     "text": "Flip it: the angles sum past $180^\\circ$",
+     "correct": true,
+     "feedback": "The two angles add up to $205^\\circ$, which is more than $180^\\circ$, so the edge isn't Delaunay. Flipping to the other diagonal fixes this pair."
+    },
+    {
+     "text": "Keep it: each angle is under $180^\\circ$",
+     "correct": false,
+     "feedback": "The test applies to the sum of the two opposite angles, not to each angle alone. Here the sum is $205^\\circ$, so the edge fails."
+    },
+    {
+     "text": "Keep it: no angle here is below $20^\\circ$",
+     "correct": false,
+     "feedback": "The test doesn't look for a tiny angle directly. It compares the sum of the opposite angles with $180^\\circ$, and the flip it calls for raises the smallest angle of the pair."
+    }
+   ],
+   "rewatch_scene": "s4"
+  }
+ ],
+ "final_question": {
+  "question": "A programmer triangulates some cloth seeds by hand. One thin triangle PQR shares its edge PQ with a neighboring triangle PQS. Seed S lies outside triangle PQR but inside the circle through P, Q and R. Explain why triangle PQR can't appear in the Delaunay triangulation, using the Voronoi diagram in your reasoning. Then say what single change repairs this pair of triangles, and why the repair matters for the cloth simulation.",
+  "reference_answer": "Triangle PQR isn't Delaunay because seed S lies inside its circumcircle, and it doesn't matter that S is outside the triangle itself. In Voronoi terms, the circumcenter of PQR is equally far from P, Q and R, but S is closer to it. So that point can't be a corner shared by the cells of P, Q and R, and no Voronoi vertex produces this triangle. The repair is an edge flip: delete the shared edge PQ and draw RS instead, giving triangles PRS and QRS. The two angles opposite PQ add up to more than 180 degrees, and flipping raises the smallest angle, which is exactly what Delaunay maximizes. In the cloth, every edge becomes a spring, and a thin triangle barely resists being squashed and can flip inside out, which hurts the accuracy and stability of the simulation.",
+  "criteria": [
+   {
+    "id": "k1",
+    "kind": "required",
+    "description": "The answer states that PQR fails because seed S lies inside its circumcircle, so the empty-circumcircle property is violated.",
+    "weight": 3.0,
+    "critical": true
+   },
+   {
+    "id": "k2",
+    "kind": "required",
+    "description": "The answer explains, using the Voronoi diagram, that the circumcenter of PQR is closer to S than to P, Q and R, so it isn't a Voronoi vertex shared by the cells of P, Q and R.",
+    "weight": 2.0,
+    "critical": false
+   },
+   {
+    "id": "k3",
+    "kind": "required",
+    "description": "The answer states that the repair is an edge flip that replaces the shared edge PQ with the edge RS.",
+    "weight": 2.0,
+    "critical": true
+   },
+   {
+    "id": "k4",
+    "kind": "required",
+    "description": "The answer states that thin triangles are bad for the cloth simulation, for example because they barely resist being squashed, can invert, or reduce accuracy or stability.",
+    "weight": 2.0,
+    "critical": false
+   },
+   {
+    "id": "k5",
+    "kind": "misconception",
+    "description": "The answer claims that triangle PQR is acceptable or Delaunay because S lies outside the triangle itself.",
+    "weight": 2.0,
+    "critical": false
+   },
+   {
+    "id": "k6",
+    "kind": "misconception",
+    "description": "The answer claims that the choice of triangulation doesn't matter for the simulation, because any triangulation of the seeds works equally well.",
+    "weight": 1.0,
+    "critical": false
+   }
+  ]
+ },
+ "sources": [
+  "https://en.wikipedia.org/wiki/Delaunay_triangulation",
+  "https://www.cs.umd.edu/class/spring2020/cmsc754/Lects/lect12-delaun-prop.pdf",
+  "https://www.csun.edu/~ctoth/Handbook/chap29.pdf"
+ ]
+}

@@ -1,0 +1,16 @@
+[
+ {
+  "kind": "spreadsheet",
+  "file": "f1.txt",
+  "text_file": "f1.txt",
+  "media_type": "text/plain",
+  "text_chars": 1307,
+  "sheets": 1,
+  "cells": 53,
+  "formulas": 24,
+  "formulas_without_cached_value": 0,
+  "seconds": 0.17,
+  "file_id": "f1",
+  "display_name": "harbor_model.xlsx"
+ }
+]

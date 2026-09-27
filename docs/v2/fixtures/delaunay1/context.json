@@ -1,0 +1,27 @@
+{
+ "node": {
+  "id": 3,
+  "title": "Delaunay Triangulation",
+  "summary": "The Delaunay triangulation connects seeds whose Voronoi cells share an edge, which gives well-shaped triangles with no point inside any triangle's circumcircle. It is the dual of the Voronoi diagram and a standard way to build a cloth mesh.",
+  "learning_goals": [
+   "State the empty-circumcircle property of a Delaunay triangulation",
+   "Build the Delaunay triangulation from a Voronoi diagram, and the Voronoi diagram from a Delaunay triangulation",
+   "Explain why Delaunay triangles avoid thin slivers and why that matters for a simulation mesh"
+  ]
+ },
+ "ancestors": [
+  {
+   "id": 1,
+   "title": "Voronoi Diagrams",
+   "summary": "A Voronoi diagram splits the plane into cells, one per seed point, where each cell holds every location closer to that seed than to any other. Its cell boundaries are the lines a cloth will tear along.",
+   "state": "learned",
+   "depth": 1
+  }
+ ],
+ "dependents": [
+  {
+   "id": 5,
+   "title": "Mass-Spring Cloth Model"
+  }
+ ]
+}

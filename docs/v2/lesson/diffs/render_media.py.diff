@@ -1,0 +1,16 @@
+--- /private/tmp/claude-501/-Users-luke-Atlas-Projects-ed-u/a75e8904-63bc-4245-9a14-7ac0ff0fd8b8/scratchpad/v2/lesson/orig/edu/render/media.py	2026-09-25 12:58:41
++++ /private/tmp/claude-501/-Users-luke-Atlas-Projects-ed-u/a75e8904-63bc-4245-9a14-7ac0ff0fd8b8/scratchpad/v2/lesson/src/edu/render/media.py	2026-09-25 13:24:47
+@@ -172,6 +172,13 @@
+     return cues
+ 
+ 
++def sentence_cues(start: float, end: float, spoken: list[dict], sentences: list[str]) -> list[tuple[float, float, str]]:
++    """One cue per sentence of a beat that runs from start to end in the video: each shows from its first word
++    (start + its offset in the beat's narration) until the next sentence starts; the last one lasts until end."""
++    starts = [start + s["start"] for s in spoken]
++    return [(a, b, text) for a, b, text in zip(starts, [*starts[1:], end], sentences)]
++
++
+ def _pack(words: list[str], limit: int) -> list[str]:
+     """Greedy line fill: consecutive words joined into pieces of at most `limit` characters."""
+     pieces: list[str] = []

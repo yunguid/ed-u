@@ -1,0 +1,52 @@
+--- a/llm.py	2026-09-25 13:42:08
++++ b/llm.py	2026-09-25 13:42:08
+@@ -60,14 +60,15 @@
+     return cmd
+ 
+ 
+-def _stdin(prompt: str, images: Sequence[Path]) -> bytes:
+-    if not images:
++def _stdin(prompt: str, images: Sequence[Path], attachments: Sequence[dict] = ()) -> bytes:
++    if not images and not attachments:
+         return prompt.encode()
+     content: list[dict] = []
+     for path in images:
+         media_type = mimetypes.guess_type(path.name)[0] or "image/png"
+         data = base64.b64encode(Path(path).read_bytes()).decode()
+         content.append({"type": "image", "source": {"type": "base64", "media_type": media_type, "data": data}})
++    content.extend(attachments)
+     content.append({"type": "text", "text": prompt})
+     return (json.dumps({"type": "user", "message": {"role": "user", "content": content}}) + "\n").encode()
+ 
+@@ -121,6 +122,7 @@
+     schema: type[M],
+     effort: str = "high",
+     images: Sequence[Path] = (),
++    attachments: Sequence[dict] = (),
+     web: bool = False,
+     timeout_s: float = 900,
+     lesson_id: str | None = None,
+@@ -128,14 +130,20 @@
+ ) -> M:
+     """Run one `claude -p` call whose output must validate against `schema`; return the parsed model.
+ 
++    `attachments` are ready-made content blocks placed after `images` and before the prompt: {"type": "image", ...},
++    {"type": "document", "source": {"type": "base64", "media_type": "application/pdf", ...}} or a text document
++    ({"type": "document", "source": {"type": "text", ...}, "title": ...}). All three pass through claude -p
++    --input-format stream-json (measured).
++
+     Calls share a semaphore of config.LLM_CONCURRENCY. interactive=True is for a call a learner is waiting on
+     (grading): it takes a slot from its own semaphore of INTERACTIVE_CONCURRENCY instead, so it never queues
+     behind lesson generation.
+     """
+-    stream = bool(images)
++    stream = bool(images or attachments)
+     cmd = _command(system, schema, effort, web, stream)
+-    stdin = _stdin(prompt, images)
+-    record: dict = {"label": label, "lesson_id": lesson_id, "effort": effort, "web": web, "images": len(images)}
++    stdin = _stdin(prompt, images, attachments)
++    record: dict = {"label": label, "lesson_id": lesson_id, "effort": effort, "web": web, "images": len(images),
++                    "attachments": [a["type"] for a in attachments]}
+     async with _INTERACTIVE_SEMAPHORE if interactive else _SEMAPHORE:
+         started = time.monotonic()
+         record["ts"] = datetime.now(timezone.utc).isoformat(timespec="seconds")

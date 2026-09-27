@@ -1,0 +1,300 @@
+{
+ "_written": "2026-09-25, before any placement call was run. 'accept' = what a thoughtful librarian would do; 'partial' = defensible but worse; anything else = disagree. 'path_keywords' must appear in the anchor path (any one match per group).",
+ "seed": [
+  {
+   "text": "Cooking",
+   "accept": [
+    "new_subject"
+   ],
+   "notes": "root titled Cooking; areas like techniques, ingredients, baking, food science, cuisines"
+  },
+  {
+   "text": "Private equity",
+   "accept": [
+    "new_subject"
+   ],
+   "notes": "root Private equity; areas incl. fund structure, deal process, LBO/valuation, value creation, exits"
+  },
+  {
+   "text": "I'm learning 3D printing, I have a Bambu Lab printer",
+   "accept": [
+    "new_subject"
+   ],
+   "notes": "root titled '3D printing' (not the sentence); context 'Bambu Lab printer' stored; Bambu-specific nodes (AMS, Bambu Studio, calibration)"
+  },
+  {
+   "text": "Personal income taxes in the US",
+   "accept": [
+    "new_subject"
+   ],
+   "partial": [
+    "umbrella"
+   ],
+   "notes": "root like 'US personal income taxes'; capital gains should appear somewhere; optional link to PE (carried interest)"
+  },
+  {
+   "text": "Music theory for guitar",
+   "accept": [
+    "new_subject"
+   ],
+   "notes": "root 'Music theory' tailored to guitar (context 'guitar'), or 'Music theory for guitar'; harmony/chords area expected"
+  }
+ ],
+ "eval": [
+  {
+   "text": "Wine",
+   "accept": [
+    "new_subject"
+   ],
+   "partial": [
+    "umbrella"
+   ],
+   "path_keywords": [],
+   "notes": "Dewey: wine (641.22) and cooking (641.5) are siblings under food & drink, so new subject (or a Food & drink umbrella over Cooking) with cross-links to cooking (pairing, flavor, acidity). attach under Cooking = disagree"
+  },
+  {
+   "text": "LBO modeling in depth",
+   "accept": [
+    "deepen",
+    "attach"
+   ],
+   "path_keywords": [
+    [
+     "private equity"
+    ],
+    [
+     "lbo",
+     "leveraged",
+     "buyout",
+     "model"
+    ]
+   ],
+   "notes": "deepen the existing LBO/leveraged-buyout node in Private equity; a new subject or a sibling duplicate of an existing LBO node = disagree"
+  },
+  {
+   "text": "Bambu X1C calibration and troubleshooting",
+   "accept": [
+    "deepen",
+    "attach"
+   ],
+   "path_keywords": [
+    [
+     "3d printing"
+    ]
+   ],
+   "notes": "inside 3D printing: deepen an existing calibration/troubleshooting node or attach a Bambu X1C subtree under the printer/calibration area; must not duplicate existing calibration node titles"
+  },
+  {
+   "text": "Kitchen chemistry",
+   "accept": [
+    "attach",
+    "deepen"
+   ],
+   "path_keywords": [
+    [
+     "cooking"
+    ]
+   ],
+   "notes": "under Cooking (deepen an existing food-science node if present, else attach under Cooking); new subject = disagree"
+  },
+  {
+   "text": "Private equity basics",
+   "accept": [
+    "exists",
+    "deepen"
+   ],
+   "path_keywords": [
+    [
+     "private equity"
+    ]
+   ],
+   "notes": "duplicate: resolve to the existing Private equity root; 0 to a few new nodes, never a second PE subject"
+  },
+  {
+   "text": "Finance",
+   "accept": [
+    "umbrella"
+   ],
+   "must_move": [
+    "private equity"
+   ],
+   "may_move": [
+    "tax"
+   ],
+   "notes": "new Finance root; Private equity must move under it; US personal income taxes under Finance (as personal finance/taxation) is expected too; Cooking/Wine/3D printing/Music untouched; new sibling areas generated around the moved ones"
+  },
+  {
+   "text": "Sourdough bread",
+   "accept": [
+    "attach",
+    "deepen"
+   ],
+   "path_keywords": [
+    [
+     "cooking"
+    ]
+   ],
+   "notes": "Cooking > Baking/bread if present; cross-links to kitchen chemistry (fermentation, gluten) and possibly wine (yeast fermentation)"
+  },
+  {
+   "text": "How capital gains are taxed",
+   "accept": [
+    "deepen",
+    "attach"
+   ],
+   "path_keywords": [
+    [
+     "tax"
+    ]
+   ],
+   "must_link_subject": [
+    "private equity"
+   ],
+   "notes": "deepen the capital-gains node in US personal income taxes (or attach under its investment-income area); cross-link to Private equity (carried interest / exits)"
+  },
+  {
+   "text": "Jazz harmony",
+   "accept": [
+    "attach",
+    "deepen"
+   ],
+   "partial": [
+    "umbrella"
+   ],
+   "path_keywords": [
+    [
+     "music"
+    ]
+   ],
+   "notes": "under Music theory (harmony/chords area), linking to existing chord/scale nodes; a Music umbrella is defensible but worse; new unrelated subject = disagree"
+  },
+  {
+   "text": "Materials science of PLA vs PETG",
+   "accept": [
+    "attach",
+    "deepen"
+   ],
+   "partial": [
+    "new_subject"
+   ],
+   "path_keywords": [
+    [
+     "3d printing"
+    ],
+    [
+     "filament",
+     "material"
+    ]
+   ],
+   "notes": "cross-domain: the learner's angle is printing filaments, so 3D printing > filaments/materials (deepen/attach) with links to chemistry nodes (e.g. kitchen chemistry polymers? weak) ; a new 'Materials science' subject linked to the filament node is partial"
+  }
+ ],
+ "_heldout_written": "2026-09-25, after the 10 eval runs and before any held-out call; prompts were NOT tuned on these. Run on runs/eval/lib_10.json, locate only, with apply_policies.",
+ "heldout": [
+  {
+   "text": "Venture capital",
+   "accept": [
+    "attach",
+    "deepen"
+   ],
+   "path_keywords": [
+    [
+     "finance",
+     "private equity"
+    ]
+   ],
+   "notes": "sibling of Private Equity under Finance, or inside PE (VC is often classed as a PE strategy); new subject = disagree"
+  },
+  {
+   "text": "Knife sharpening",
+   "accept": [
+    "attach",
+    "deepen"
+   ],
+   "path_keywords": [
+    [
+     "cooking"
+    ],
+    [
+     "knife"
+    ]
+   ],
+   "notes": "Cooking > Kitchen Fundamentals > Knife Skills (deepen) or attach under Knife Skills/Kitchen Equipment is partial"
+  },
+  {
+   "text": "Resin printing",
+   "accept": [
+    "attach",
+    "deepen"
+   ],
+   "path_keywords": [
+    [
+     "3d printing"
+    ]
+   ],
+   "notes": "inside 3D Printing (e.g. under Additive Manufacturing Basics / technologies); new subject = disagree"
+  },
+  {
+   "text": "Behavioral economics",
+   "accept": [
+    "new_subject"
+   ],
+   "partial": [
+    "attach"
+   ],
+   "path_keywords": [],
+   "notes": "economics is not in the library and behavioral economics is not part of finance: new subject linked to Finance > Market Efficiency and Behavioral Finance; attach under Finance = partial; deepen/exists on the behavioral finance node = disagree"
+  },
+  {
+   "text": "Guitar chord voicings",
+   "accept": [
+    "deepen",
+    "attach"
+   ],
+   "path_keywords": [
+    [
+     "music"
+    ],
+    [
+     "voicing",
+     "chord"
+    ]
+   ],
+   "notes": "deepen Music Theory > Chords > Inversions and Chord Voicings (no children, so exists must become deepen); under Jazz Guitar Voicings = partial"
+  },
+  {
+   "text": "Roth IRA",
+   "accept": [
+    "deepen",
+    "attach"
+   ],
+   "path_keywords": [
+    [
+     "tax",
+     "finance"
+    ],
+    [
+     "ira",
+     "retirement"
+    ]
+   ],
+   "notes": "deepen US Personal Income Tax > Tax-Advantaged Accounts > Traditional and Roth IRAs, or attach under Finance > Personal Finance > Retirement Planning"
+  },
+  {
+   "text": "Photosynthesis",
+   "accept": [
+    "new_subject"
+   ],
+   "path_keywords": [],
+   "notes": "no biology in the library: a new subject. Ideal would scaffold Biology > Plant biology > Photosynthesis; a bare 'Photosynthesis' subject is accepted but noted as a design gap"
+  }
+ ],
+ "scaffold_expect": {
+  "_written": "before running the scaffold variant",
+  "Photosynthesis": "new_subject, scaffold non-empty (Biology [> Plant biology])",
+  "The Krebs cycle": "new_subject, scaffold non-empty (Biology/Biochemistry [> Cellular respiration])",
+  "Plate tectonics": "new_subject; scaffold ['Geology'/'Earth science'] or empty both OK",
+  "Behavioral economics": "new_subject; scaffold ['Economics'] or empty both OK",
+  "Wine": "new_subject, scaffold empty (Wine is a subject-level field); ['Food and drink'] = partial"
+ }
+}

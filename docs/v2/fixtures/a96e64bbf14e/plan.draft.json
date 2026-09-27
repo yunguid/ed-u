@@ -1,0 +1,413 @@
+{
+ "title": "Perpendicular Bisectors: The Line of Fair Ties",
+ "hook": "Two fire stations stand at points A and B, and every house calls whichever station is nearer. Where exactly is the border between their territories, and how can you tell which side of it a house is on?",
+ "learning_goals": [
+  "Construct the perpendicular bisector of two given points, either from the midpoint and a quarter-turned direction or with two equal compass circles",
+  "Explain with two mirror-image right triangles why every point on the perpendicular bisector is equally far from both points",
+  "Decide which of the two points a given location is closer to by checking which side of the bisector it lies on, and justify it with the detour argument"
+ ],
+ "misconceptions": [
+  "Only the midpoint of the segment is equally far from both points.",
+  "Any line through the midpoint is equally far from both points; the right angle does not matter.",
+  "You can tell which point is closer by checking whether you are left or right of the midpoint, that is, by comparing a single coordinate."
+ ],
+ "color_roles": [
+  {
+   "symbol": "site A and everything measured to A (distances to A, A's circle, A's half-plane)",
+   "color": "BLUE",
+   "meaning": "belongs to station A"
+  },
+  {
+   "symbol": "site B and everything measured to B (distances to B, B's circle, B's half-plane)",
+   "color": "GOLD",
+   "meaning": "belongs to station B"
+  },
+  {
+   "symbol": "perpendicular bisector line y = -2x",
+   "color": "TEAL",
+   "meaning": "the border of equal distance"
+  },
+  {
+   "symbol": "midpoint M and right-angle markers",
+   "color": "PURPLE",
+   "meaning": "the halfway point and the right angle there"
+  },
+  {
+   "symbol": "wrong candidate border (vertical line x = 0)",
+   "color": "RED",
+   "meaning": "a tempting line that fails"
+  },
+  {
+   "symbol": "test point currently examined (P, Q, R, W and the tie dots)",
+   "color": "YELLOW",
+   "meaning": "the point under inspection and highlights"
+  }
+ ],
+ "shared_setup": "Coordinate system: a faint NumberPlane (lines GREY_B at low opacity, about 0.25) covering x from -7 to 7 and y from -4 to 4, one Manim unit per coordinate unit, origin at screen center. The title band at the top and the caption band at the bottom have a black BackgroundRectangle behind their text so grid lines do not cross the words. Sites: A = (-2, -1) as a BLUE Dot with label \"A\"; B = (2, 1) as a GOLD Dot with label \"B\". Segment AB is drawn GREY_B. Midpoint M = (0, 0), PURPLE Dot with label \"M\". |AB| = sqrt(20) \u2248 4.47, MA = MB = sqrt(5) \u2248 2.24. Perpendicular bisector: the line y = -2x, i.e. 2x + y = 0, direction (-1, 2), drawn TEAL from (-1.95, 3.9) to (1.95, -3.9). Right angle at M between segment MB and the bisector: PURPLE RightAngle marker (size about 0.25). Test points (all YELLOW dots when examined): P = (1, -2), on the bisector, PA = PB = sqrt(10) \u2248 3.16, PM = sqrt(5). P' = (-1, 2), on the bisector, also sqrt(10) from A and B. Extra tie dots on the bisector: (-1.5, 3), (-0.5, 1), (0.5, -1), (1.5, -3). Q = (2, -1): QA = 4, QB = 2, closer to B. X = (0.5, -1): where segment QA (horizontal line y = -1) crosses the bisector; XA = XB = 2.5, QX = 1.5; X is a WHITE dot. Wrong line: vertical line x = 0 drawn RED from (0, -3.9) to (0, 3.9). W = (0, 2) on the red line: WA = sqrt(13) \u2248 3.61, WB = sqrt(5) \u2248 2.24. R = (0.5, -2.5): right of the midpoint but on A's side; RA = sqrt(8.5) \u2248 2.92, RB = sqrt(14.5) \u2248 3.81. Side test: points with 2x + y < 0 are on A's side, points with 2x + y > 0 are on B's side. Compass circles: radius sqrt(10) \u2248 3.162 centered at A (BLUE, stroke only) and at B (GOLD, stroke only); they intersect exactly at P = (1, -2) and P' = (-1, 2). Too-small radius demo: 1.5. Distance segments drawn from a test point: to A in BLUE, to B in GOLD, with a small numeric label near the segment middle. Half-plane shading: A's side a BLUE polygon at fill opacity 0.15 with vertices (-1.95, 3.9), (-7, 3.9), (-7, -4), (1.95, -3.9) adjusted to frame; B's side a GOLD polygon at fill opacity 0.15 with vertices (-1.95, 3.9), (7, 3.9), (7, -4), (1.95, -3.9). Third site for the preview only: C3 = (3, -2) as a WHITE dot; bisector of B and C3 passes through (2.5, -0.5) with direction (3, 1); bisector of A and C3 passes through (0.5, -1.5) with direction (1, 5); both drawn as dashed GREY_B lines.",
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "Two stations, one border",
+   "goal": "The learner sees that the points equally far from A and B are not just the midpoint but a whole straight line meeting AB at a right angle through its midpoint.",
+   "beats": [
+    {
+     "id": "s1b1",
+     "narration": "Two fire stations stand at the blue point A and the gold point B. Every house calls whichever station is nearer. So where exactly is the border between their territories?",
+     "visual": "Fade in the faint NumberPlane. Create BLUE dot A at (-2, -1) with label 'A' and GOLD dot B at (2, 1) with label 'B'. Title band: 'Where is the border?' in WHITE."
+    },
+    {
+     "id": "s1b2",
+     "narration": "Test one house, the yellow point at two, minus one. Its distance to A is four, and its distance to B is only two, so this house belongs to B.",
+     "visual": "YELLOW dot Q at (2, -1) with label 'Q'. Create BLUE segment Q to A with label '4' and GOLD segment Q to B with label '2'. Indicate the gold segment."
+    },
+    {
+     "id": "s1b3",
+     "narration": "Houses near A call A, and houses near B call B. Somewhere between them the answer switches, and right at the switch the two distances are exactly equal.",
+     "visual": "Fade out Q and its segments. Fade in small BLUE dots at (-3, -2), (-3, 0), (-1, -2) and small GOLD dots at (3, 2), (3, 0), (1, 2). Caption band: 'switch: distances equal'."
+    },
+    {
+     "id": "s1b4",
+     "narration": "The obvious tie is the midpoint M, halfway along the segment from A to B. It sits at the origin, the square root of five, about two point two four, from each station.",
+     "visual": "Fade out the small dots. Create GREY_B segment AB, then PURPLE dot M at (0, 0) with label 'M'. Recolor the half M to A BLUE and the half M to B GOLD, each with label 'about 2.24'."
+    },
+    {
+     "id": "s1b5",
+     "narration": "Here is the question. Is the midpoint the only place that is equally far from A and B? And if there are others, what shape do all of them make together?",
+     "visual": "Keep A, B, M and segment AB. Place a WHITE '?' next to M. Caption band: 'All equal-distance points: what shape?'"
+    },
+    {
+     "id": "s1b6",
+     "narration": "Try the yellow point at one, minus two. Its distance to A is the square root of ten, and its distance to B is also the square root of ten. A perfect tie, nowhere near the midpoint.",
+     "visual": "Remove the '?'. YELLOW dot P at (1, -2) with label 'P'. Create BLUE segment P to A and GOLD segment P to B, each labeled 'about 3.16'. Flash both labels together."
+    },
+    {
+     "id": "s1b7",
+     "narration": "Keep hunting for ties and mark every one you find. They do not scatter around the midpoint; they all fall onto one straight line.",
+     "visual": "Fade out P's segments but keep P. One by one, YELLOW dots appear at (-1.5, 3), (-1, 2), (-0.5, 1), (0.5, -1), (1.5, -3), each briefly showing a BLUE segment to A and a GOLD segment to B that fade out. Then Create the TEAL line from (-1.95, 3.9) to (1.95, -3.9) through all the dots."
+    },
+    {
+     "id": "s1b8",
+     "narration": "This teal line passes through the midpoint and crosses segment AB at a right angle. It is called the perpendicular bisector: bisector because it cuts AB in half, perpendicular because of that right angle.",
+     "visual": "Create the PURPLE RightAngle marker at M between MB and the teal line. Indicate the two equal halves of AB with tick marks. Title band changes to 'perpendicular bisector'."
+    },
+    {
+     "id": "s1b9",
+     "narration": "So the midpoint is not alone. The ties form an entire line that runs forever in both directions, no matter how far from the stations you go.",
+     "visual": "Fade out the yellow tie dots except P. Add small TEAL arrow tips at both ends of the teal line to suggest it continues past the frame. Caption band: 'the line of ties'."
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Why every point ties",
+   "goal": "The learner can explain, using two mirror-image right triangles, why every point on the perpendicular bisector is equally far from A and B, and why a slanted line through the midpoint fails.",
+   "beats": [
+    {
+     "id": "s2b1",
+     "narration": "Why should every point on the teal line tie? Take the yellow point P at one, minus two, and join it to the midpoint M.",
+     "visual": "Plane with A, B, M, segment AB, TEAL bisector and PURPLE right-angle marker. YELLOW dot P at (1, -2). Create WHITE segment P to M."
+    },
+    {
+     "id": "s2b2",
+     "narration": "Look at the triangle P, M, A. It has a right angle at M, because the teal line meets the segment square on. Its two short sides are P to M and M to A.",
+     "visual": "Fill triangle P, M, A with BLUE at opacity 0.2, edge PA in BLUE. Show a PURPLE RightAngle marker at M between MA and MP."
+    },
+    {
+     "id": "s2b3",
+     "narration": "Now the triangle P, M, B. It also has a right angle at M, and its short sides are P to M and M to B.",
+     "visual": "Fill triangle P, M, B with GOLD at opacity 0.2, edge PB in GOLD. PURPLE RightAngle marker at M between MB and MP."
+    },
+    {
+     "id": "s2b4",
+     "narration": "The two triangles share the side P to M, and M to A equals M to B because M is the midpoint. Same short sides, same right angle.",
+     "visual": "Indicate segment PM in YELLOW. Put matching tick marks on MA and MB. Caption band: 'shared side, equal halves'."
+    },
+    {
+     "id": "s2b5",
+     "narration": "So Pythagoras forces the long sides to match. P to A squared is five plus five, which is ten, and P to B squared is also five plus five.",
+     "visual": "In the right half, Write MathTex 'PA^2 = PM^2 + MA^2 = 5 + 5 = 10' in BLUE-tinted PA, then below it 'PB^2 = PM^2 + MB^2 = 5 + 5 = 10' with PB in GOLD. Then Write 'PA = PB' and Indicate it."
+    },
+    {
+     "id": "s2b6",
+     "narration": "Nothing depended on which point we picked. Slide P along the teal line: the two triangles stretch, but stay mirror twins, so the blue and gold lengths stay equal.",
+     "visual": "Fade out the formulas. Move P smoothly along the teal line from (1, -2) to (-1.5, 3) and back to (1, -2); triangles update continuously; two DecimalNumbers near the edges, BLUE for PA and GOLD for PB, update live and always show the same value."
+    },
+    {
+     "id": "s2b7",
+     "narration": "Another way to see it: fold the plane along the teal line. A lands exactly on B, while every point on the fold stays put, so its distances to A and B must match.",
+     "visual": "Fade out the triangles. Show a BLUE copy of A moving along a short arc to B's position, reflecting across the teal line, landing on B. Caption band: 'fold swaps A and B'."
+    },
+    {
+     "id": "s2b8",
+     "narration": "Here is a tempting shortcut. Any line through the midpoint cuts the segment in half, so maybe any such line works, like this red vertical one.",
+     "visual": "Fade out the copy. Create the RED vertical line x = 0 from (0, -3.9) to (0, 3.9) through M. Dim the teal line to 30 percent opacity."
+    },
+    {
+     "id": "s2b9",
+     "narration": "Test the yellow point W at zero, two on the red line. It is about three point six from A but only about two point two from B. No tie, so the right angle is essential.",
+     "visual": "YELLOW dot W at (0, 2) with label 'W'. BLUE segment W to A labeled 'about 3.61', GOLD segment W to B labeled 'about 2.24'. Briefly flash a RED cross next to the red line. Then restore the teal line to full opacity."
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Building the bisector",
+   "goal": "The learner can construct the perpendicular bisector of two points either from the midpoint plus a quarter-turned direction or with two equal compass circles.",
+   "beats": [
+    {
+     "id": "s3b1",
+     "narration": "Now let's build the line ourselves, two ways. First recipe: find the midpoint by averaging coordinates. The x values minus two and two average to zero, and so do the y values.",
+     "visual": "Plane with only BLUE A at (-2, -1), GOLD B at (2, 1) and GREY_B segment AB. In the title band, Write MathTex 'M = \\left(\\tfrac{-2+2}{2}, \\tfrac{-1+1}{2}\\right) = (0, 0)'. PURPLE dot M appears at the origin."
+    },
+    {
+     "id": "s3b2",
+     "narration": "Next, the direction of the segment. Going from A to B you move four to the right and two up.",
+     "visual": "Create a WHITE arrow from A to B. Label it with MathTex '(4, 2)' near its middle. Show faint dashed GREY_B helper legs: 4 units right from A to (2, -1) then 2 units up to B."
+    },
+    {
+     "id": "s3b3",
+     "narration": "To turn a direction a quarter turn, swap its two numbers and flip the sign of one. Four, two becomes minus two, four.",
+     "visual": "Fade out the helper legs. In the right half, Write MathTex '(4, 2)' then TransformMatchingTex into '(-2, 4)'. Copy the white arrow, move the copy so it starts at M, then Rotate it 90 degrees counterclockwise about M so it points from (0, 0) to (-2, 4); recolor it TEAL."
+    },
+    {
+     "id": "s3b4",
+     "narration": "The line through M in that turned direction is the perpendicular bisector, the same teal line we found by hunting for ties.",
+     "visual": "Create the TEAL bisector line from (-1.95, 3.9) to (1.95, -3.9) along the teal arrow. Add the PURPLE RightAngle marker at M. Fade out the arrows and the direction formulas."
+    },
+    {
+     "id": "s3b5",
+     "narration": "The second recipe needs no coordinates, just a compass. Open it wider than half the segment; here we use the square root of ten, about three point one six, and circle around A.",
+     "visual": "Fade the teal line to 20 percent opacity. Create a BLUE circle of radius sqrt(10) centered at A, drawn with a moving radius segment. Caption band: 'radius about 3.16'."
+    },
+    {
+     "id": "s3b6",
+     "narration": "Keep the same opening and circle around B. The two circles cross at exactly two points, at one, minus two and at minus one, two.",
+     "visual": "Create a GOLD circle of radius sqrt(10) centered at B. YELLOW dots appear at (1, -2) and (-1, 2), the two intersections, and pulse once."
+    },
+    {
+     "id": "s3b7",
+     "narration": "Each crossing is one radius from A and one radius from B, so each is a tie. Two points fix a line, and the line through them is our bisector.",
+     "visual": "From each yellow crossing show a BLUE radius to A and a GOLD radius to B, then fade them. Draw a line through the two yellow dots and restore it to the full TEAL bisector at full opacity."
+    },
+    {
+     "id": "s3b8",
+     "narration": "Why wider than half the segment? With a radius of only one point five, the circles never reach each other, so there are no crossings to draw through.",
+     "visual": "Animate both circles shrinking to radius 1.5; the yellow crossing dots fade out and a visible gap remains between the circles near M. Caption band: 'too small: no crossing'. Then fade the small circles out, leaving A, B, M and the teal line."
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Which side is closer?",
+   "goal": "The learner can decide which point a location is closer to by the side of the bisector it lies on, justify it with the detour argument, and see the answer to the fire-station hook.",
+   "beats": [
+    {
+     "id": "s4b1",
+     "narration": "Back to the houses. The teal line splits the plane into two halves. Which half belongs to which station? Bring back the yellow house Q.",
+     "visual": "Plane with BLUE A, GOLD B, PURPLE M, TEAL bisector. YELLOW dot Q at (2, -1) with label 'Q', lying to the right of the teal line."
+    },
+    {
+     "id": "s4b2",
+     "narration": "Q sits on B's side. Its straight path to A has to cross the teal line somewhere; call that crossing X, at one half, minus one.",
+     "visual": "Create BLUE segment from Q to A along y equals minus one. WHITE dot X at (0.5, -1) where it crosses the teal line, label 'X'."
+    },
+    {
+     "id": "s4b3",
+     "narration": "X lies on the bisector, so it is equally far from both stations: two and a half from A and two and a half from B.",
+     "visual": "Highlight the BLUE piece X to A with label '2.5'. Create GOLD segment X to B with label '2.5'."
+    },
+    {
+     "id": "s4b4",
+     "narration": "So the trip from Q to A has the same length as going from Q to X and then on to B: one and a half plus two and a half, which is four.",
+     "visual": "Highlight path Q to X with label '1.5' and the gold X to B together as one bent path in YELLOW. Caption band MathTex: 'QA = QX + XB = 1.5 + 2.5 = 4'."
+    },
+    {
+     "id": "s4b5",
+     "narration": "But that bent path is a detour. Going straight from Q to B is shorter, just two. So Q really is closer to B.",
+     "visual": "Create a GOLD straight segment Q to B with label '2'. Caption band transforms to MathTex 'QB = 2 < 4 = QA'. Indicate the straight segment."
+    },
+    {
+     "id": "s4b6",
+     "narration": "This works for every house on B's side: its path to A must cross the line, and a detour through the line beats nothing straight to B. Each point is closer to the station on its own side.",
+     "visual": "Fade out Q, X and segments. Fade in the BLUE half-plane shading on A's side and the GOLD shading on B's side at opacity 0.15. Caption band: 'closer to the site on your side'."
+    },
+    {
+     "id": "s4b7",
+     "narration": "Here is another tempting shortcut: just check whether a house is left or right of the midpoint, as if the red vertical line were the border.",
+     "visual": "Create the RED vertical line x = 0 through M. Caption band: 'left or right of M?'"
+    },
+    {
+     "id": "s4b8",
+     "narration": "The yellow house R at one half, minus two and a half is right of the midpoint, yet it lies on A's side of the teal line. Measure: about two point nine to A, about three point eight to B. A wins.",
+     "visual": "YELLOW dot R at (0.5, -2.5), inside the blue shading but right of the red line. BLUE segment R to A labeled 'about 2.92', GOLD segment R to B labeled 'about 3.81'. Flash a RED cross on the red line, then fade the red line out."
+    },
+    {
+     "id": "s4b9",
+     "narration": "So here is the answer to our puzzle. The border between the two fire stations is the perpendicular bisector, and every house belongs to the station on its side.",
+     "visual": "Fade out R and its segments. Indicate the TEAL line. Title band: 'The border is the bisector'."
+    },
+    {
+     "id": "s4b10",
+     "narration": "To recap: go through the midpoint at a right angle. Points on that line tie, by mirror-twin triangles, and every other point is closer to the station on its side.",
+     "visual": "Right half shows three short WHITE lines, written one by one: 'midpoint + right angle', 'on the line: tie', 'off the line: your side wins'."
+    },
+    {
+     "id": "s4b11",
+     "narration": "Next time we add more stations. Each pair gets its own bisector, and pieces of those lines become the borders of a Voronoi diagram.",
+     "visual": "Fade out the recap text and shading. Add WHITE dot at (3, -2). Draw two dashed GREY_B lines: through (2.5, -0.5) with direction (3, 1), and through (0.5, -1.5) with direction (1, 5). Title band: 'Next: Voronoi diagrams'."
+    }
+   ]
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "c1",
+   "kind": "prediction",
+   "after_beat": "s1b5",
+   "question": "The midpoint of $AB$ is equally far from $A$ and $B$. What do all the points that are equally far from $A$ and $B$ form?",
+   "options": [
+    {
+     "text": "A straight line crossing $AB$ at a right angle",
+     "correct": true,
+     "feedback": "Yes. Every tie point lands on one line through the midpoint that meets $AB$ square on, the perpendicular bisector."
+    },
+    {
+     "text": "A circle centered on the midpoint of $AB$",
+     "correct": false,
+     "feedback": "Circles around the midpoint feel symmetric, but a point on such a circle near $A$ is clearly closer to $A$. The ties lie on a straight line instead."
+    },
+    {
+     "text": "Only the midpoint; no other point ties",
+     "correct": false,
+     "feedback": "It is tempting because the midpoint is the obvious tie, but the point $(1, -2)$ is $\\sqrt{10}$ from both $A$ and $B$ too."
+    }
+   ],
+   "rewatch_scene": "s1"
+  },
+  {
+   "id": "c2",
+   "kind": "check",
+   "after_beat": "s2b9",
+   "question": "Take $A = (0, 0)$ and $B = (6, 0)$, so the midpoint is $(3, 0)$. Which point is exactly as far from $A$ as from $B$?",
+   "options": [
+    {
+     "text": "$(4, 2)$",
+     "correct": false,
+     "feedback": "This point sits on a slanted line through the midpoint, but slant breaks the tie: it is $\\sqrt{20}$ from $A$ and only $\\sqrt{8}$ from $B$."
+    },
+    {
+     "text": "$(3, 5)$",
+     "correct": true,
+     "feedback": "Right. It is straight above the midpoint, on the line $x = 3$ perpendicular to $AB$, so it is $\\sqrt{34}$ from both."
+    },
+    {
+     "text": "$(6, 3)$",
+     "correct": false,
+     "feedback": "This point is on a line perpendicular to $AB$, but that line passes through $B$, not the midpoint. It is $3$ from $B$ and $\\sqrt{45}$ from $A$."
+    }
+   ],
+   "rewatch_scene": "s2"
+  },
+  {
+   "id": "c3",
+   "kind": "check",
+   "after_beat": "s3b8",
+   "question": "Let $A = (1, 1)$ and $B = (5, 3)$. Which line is the perpendicular bisector of $A$ and $B$?",
+   "options": [
+    {
+     "text": "Through $(3, 2)$, direction $(2, 1)$",
+     "correct": false,
+     "feedback": "This passes through the midpoint but runs along $AB$ itself, since $(4, 2)$ points the same way. It needs a quarter turn."
+    },
+    {
+     "text": "Through $(0, 0)$, direction $(-1, 2)$",
+     "correct": false,
+     "feedback": "The direction is correctly turned, but the line must pass through the midpoint $(3, 2)$, not the origin."
+    },
+    {
+     "text": "Through $(3, 2)$, direction $(-1, 2)$",
+     "correct": true,
+     "feedback": "Yes. Averaging gives the midpoint $(3, 2)$, and turning $(4, 2)$ a quarter turn gives $(-2, 4)$, which points the same way as $(-1, 2)$."
+    }
+   ],
+   "rewatch_scene": "s3"
+  },
+  {
+   "id": "c4",
+   "kind": "check",
+   "after_beat": "s4b8",
+   "question": "A house $H$ is on $B$'s side of the bisector of $A$ and $B$. Its straight path to $A$ crosses the bisector at $X$, with $HX = 2$ and $XA = 5$. What can you say about $HB$?",
+   "options": [
+    {
+     "text": "$HB$ is exactly $7$",
+     "correct": false,
+     "feedback": "$7$ is the length of the bent path from $H$ through $X$ to $B$, since $XB = XA = 5$. The straight path to $B$ is shorter than that detour."
+    },
+    {
+     "text": "$HB$ is less than $7$",
+     "correct": true,
+     "feedback": "Right. $HA = 2 + 5 = 7$, and since $XB = XA = 5$, going straight to $B$ beats the detour, so $H$ is closer to $B$."
+    },
+    {
+     "text": "$HB$ is more than $7$",
+     "correct": false,
+     "feedback": "That would make $H$ closer to $A$, but $H$ is on $B$'s side. The detour through $X$ is already $7$, and the straight path to $B$ is shorter."
+    }
+   ],
+   "rewatch_scene": "s4"
+  }
+ ],
+ "final_question": {
+  "question": "Two cell towers stand at $C = (0, 0)$ and $D = (6, 2)$, and every phone connects to the nearer tower. Describe the boundary between the two service areas: say where it passes and which direction it runs. A phone sits at $T = (4, -3)$, which is to the right of the midpoint of $CD$. Which tower does it connect to? Justify your answer; don't just rely on a picture.",
+  "reference_answer": "The boundary is the perpendicular bisector of $C$ and $D$, because exactly those points are equally far from both towers. It passes through the midpoint $(3, 1)$, and since $CD$ has direction $(6, 2)$, or $(3, 1)$, a quarter turn gives the bisector direction $(-1, 3)$. So the line goes through $(3, 1)$ and $(2, 4)$, and it can be written as $3x + y = 10$. Tower $C$ gives $3x + y = 0$, which is less than 10, and $T$ gives $12 - 3 = 9$, also less than 10, so $T$ is on $C$'s side and connects to $C$. Checking directly, $TC = \\sqrt{16 + 9} = 5$, while $TD = \\sqrt{4 + 25} = \\sqrt{29} \\approx 5.39$. Being to the right of the midpoint doesn't matter, because the boundary is tilted, not vertical.",
+  "criteria": [
+   {
+    "id": "k1",
+    "kind": "required",
+    "description": "The answer states that the boundary is the perpendicular bisector of $C$ and $D$ and that it passes through the midpoint $(3, 1)$.",
+    "weight": 3.0,
+    "critical": true
+   },
+   {
+    "id": "k2",
+    "kind": "required",
+    "description": "The answer states that the boundary meets $CD$ at a right angle, for example by giving the direction $(-1, 3)$, a slope of $-3$, or the equation $3x + y = 10$.",
+    "weight": 2.0,
+    "critical": false
+   },
+   {
+    "id": "k3",
+    "kind": "required",
+    "description": "The answer states that the phone at $T$ connects to tower $C$.",
+    "weight": 3.0,
+    "critical": true
+   },
+   {
+    "id": "k4",
+    "kind": "required",
+    "description": "The answer justifies the choice either by showing $T$ is on the same side of the bisector as $C$ or by comparing the distances $TC = 5$ and $TD = \\sqrt{29}$.",
+    "weight": 2.0,
+    "critical": false
+   },
+   {
+    "id": "k5",
+    "kind": "misconception",
+    "description": "The answer claims that $T$ connects to $D$ because $T$ is to the right of the midpoint, or otherwise decides by comparing a single coordinate.",
+    "weight": 2.0,
+    "critical": false
+   },
+   {
+    "id": "k6",
+    "kind": "misconception",
+    "description": "The answer claims that the boundary is a line through the midpoint that is not perpendicular to $CD$, such as the vertical line $x = 3$, or that the midpoint is the only point where the towers tie.",
+    "weight": 1.0,
+    "critical": false
+   }
+  ]
+ },
+ "sources": [
+  "https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/04:_Triangles/4.20:_Perpendicular_Bisectors",
+  "https://www.mathopenref.com/constbisectline.html",
+  "https://en.wikipedia.org/wiki/Voronoi_diagram"
+ ]
+}

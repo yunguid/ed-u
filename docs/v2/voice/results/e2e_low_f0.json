@@ -1,0 +1,79 @@
+{
+ "effort": "low",
+ "frames": 0,
+ "stt_warmup_s": 1.51,
+ "rows": [
+  {
+   "qid": "q1",
+   "recording": "q1_Daniel_noisy.webm",
+   "audio_s": 5.84,
+   "t": 124.0,
+   "beat": "s2b8",
+   "transcript": "Wait, why is the blue edge the perpendicular bisector of the green one? Where does that come from?",
+   "decode_s": 0.062,
+   "gate_s": 0.0,
+   "stt_s": 0.135,
+   "frames_s": 0.163,
+   "llm_s": 5.46,
+   "total_s": 5.82,
+   "input_tokens": 2,
+   "cache_read": 1099,
+   "cache_write": 4295,
+   "output_tokens": 322,
+   "cost_usd": 0.0410278,
+   "answer": {
+    "answer": "It comes from how Voronoi cells are defined. The blue edge between two cells is made of points that are exactly as close to one seed as to the other, since that's where one cell stops and the next begins. The set of all points equally far from two seeds is the perpendicular bisector of the segment joining them. That segment is the green edge, so the blue edge has to lie along its perpendicular bisector.",
+    "spoken": "It comes from the definition of the cells. The blue edge is where one cell ends and the next begins, so every point on it is equally far from the two seeds. The points equally far from two seeds form the perpendicular bisector of the segment between them. That segment is the green edge, so the blue edge lies along its perpendicular bisector.",
+    "see_beat": "s2b8"
+   }
+  },
+  {
+   "qid": "q2",
+   "recording": "q2_Rishi_noisy.webm",
+   "audio_s": 8.49,
+   "t": 199.0,
+   "beat": "s3b8",
+   "transcript": "hold on, d is outside the triangle. So why does that triangle fail? I thought the rule was about points inside the triangle.",
+   "decode_s": 0.064,
+   "gate_s": 0.0,
+   "stt_s": 0.173,
+   "frames_s": 0.164,
+   "llm_s": 6.13,
+   "total_s": 6.53,
+   "input_tokens": 2,
+   "cache_read": 1099,
+   "cache_write": 4434,
+   "output_tokens": 434,
+   "cost_usd": 0.0443798,
+   "answer": {
+    "answer": "The rule is about the circle, not the triangle. A seed can be outside the triangle and still break the rule. The center of the red circle would have to be the Voronoi corner where the cells of A, B and C meet, and it's the same distance from all three. D is inside that circle, so D is closer to that center than A, B and C are. That means the point actually belongs to D's cell, so A, B and C never share a corner and the flat triangle fails.",
+    "spoken": "The rule is about the circle, not the triangle. The center of that red circle would have to be where the cells of A, B and C meet, the same distance from all three. D is inside the circle, so D is closer to that center. That point really belongs to D's cell, so A, B and C never share a corner. That's why the flat triangle fails.",
+    "see_beat": "s3b4"
+   }
+  },
+  {
+   "qid": "q3",
+   "recording": "q3_Karen_noisy.webm",
+   "audio_s": 6.18,
+   "t": 262.0,
+   "beat": "s4b5",
+   "transcript": "Where do the 143 degree angles come from? How do I know which angles are opposite the shared edge?",
+   "decode_s": 0.065,
+   "gate_s": 0.0,
+   "stt_s": 0.149,
+   "frames_s": 0.157,
+   "llm_s": 7.77,
+   "total_s": 8.14,
+   "input_tokens": 2,
+   "cache_read": 1099,
+   "cache_write": 4655,
+   "output_tokens": 766,
+   "cost_usd": 0.0527878,
+   "answer": {
+    "answer": "The shared edge here is the diagonal A\u2013C, and it belongs to two triangles, ABC and ADC. In each triangle, the opposite angle is at the one corner that isn't on the shared edge: B in ABC and D in ADC. Measure the angle at B between the lines to A and C. With $A=(-3,1)$, $B=(0,2)$, $C=(3,1)$, the vectors are $(-3,-1)$ and $(3,-1)$, which give $\\cos\\theta = -8/10$. So $\\theta \\approx 143.1^\\circ$. D gives the same by symmetry.",
+    "spoken": "The shared edge is the diagonal from A to C, and it belongs to two triangles. In each one, the opposite angle is at the one corner that isn't on that edge, so B in one triangle and D in the other. Measure the angle at B between its lines to A and C. Its cosine works out to minus four fifths, which is about one hundred forty-three degrees. D gives the same by symmetry.",
+    "see_beat": "s4b4"
+   }
+  }
+ ]
+}

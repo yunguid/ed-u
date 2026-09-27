@@ -1,0 +1,52 @@
+{
+ "issues": [
+  {
+   "severity": "must_fix",
+   "where": "s1b3",
+   "problem": "\"Debt is borrowed money that lenders get back with interest, whatever happens\" is false, and the lesson itself contradicts it. In s4b5 and the Federated case, the company cannot pay, which means lenders may not get all their money back. A later lesson would have to un-teach this line.",
+   "fix": "Replace with: \"Debt is borrowed money that must be repaid with interest on a fixed schedule.\" Keep the next sentence, \"Equity is the owner's stake, and owners get whatever is left.\""
+  },
+  {
+   "severity": "must_fix",
+   "where": "c3",
+   "problem": "The hook and s1b2 already tell the learner that the firm walks away with $90 million. So the prediction \"What is the firm's original 30 million stake worth?\" is answered before the pause, and the learner can pick \"About 90 million\" without reasoning about debt.",
+   "fix": "Ask about a sale price the lesson has not revealed, so learners must apply price minus debt themselves. Stem: \"Suppose a new buyer paid 115 million instead, and the debt is still 40 million. What would the firm's 30 million stake be worth?\" Options: \"About 34.5 million, up 15% like the company\" (wrong: the debt does not grow, so all 15 million of new value goes to the owner); \"About 52 million, as lenders share the growth\" (wrong: lenders get a fixed 40 million); \"About 75 million, the price minus the debt\" (correct: 115 minus 40). Then s3b3 and s3b4 reveal the $130M case as planned."
+  },
+  {
+   "severity": "must_fix",
+   "where": "c1",
+   "problem": "The stem says the buyout firm \"borrows 140 million\". If the firm borrowed, the distractor \"The buyout firm, from its own fund's cash\" becomes defensible, so the item is ambiguous. Also, the seller distractor is implausible because no learner would think the seller repays the buyer's loan. That leaves only two real options.",
+   "fix": "Stem: \"A buyout firm buys a restaurant chain for 200 million dollars, using 140 million of borrowed money and 60 million of its own. Who repays the 140 million?\" Replace the seller option with \"The buyout firm, but only if the chain's cash runs short\". Feedback for it: \"No. The loan sits with the chain, not the firm. If the chain cannot pay, the lenders go after the chain, and the firm loses its equity rather than covering the debt.\""
+  },
+  {
+   "severity": "must_fix",
+   "where": "final_question.k6",
+   "problem": "k6 joins two separate misconceptions with \"or\": that the firm repays the loan from its own money, and that lenders absorb losses before the owner. That makes it non-atomic, and a grader cannot tell which error was made.",
+   "fix": "Split it in two. k6 (misconception, weight 1.0): \"The answer claims that Buyer B repays the loan from its own money rather than from the company's cash.\" k7 (misconception, weight 1.0): \"The answer claims that lenders absorb losses before B, for example that B's stake keeps some value in case 2.\""
+  },
+  {
+   "severity": "nice_to_have",
+   "where": "s3b7",
+   "problem": "The learner is told the all-cash buyer \"gets the same $60 million of gains\", but nothing says where its $30 million beyond growth comes from, since it has no debt to pay down. A beginner may not follow this.",
+   "fix": "Add a sentence after \"Compare a buyer who paid all $100 million in cash.\": \"Its company keeps the $30 million of spare cash instead of repaying debt.\" In the visual, show a small GOLD '+$30M cash' chunk on the all-cash side."
+  },
+  {
+   "severity": "nice_to_have",
+   "where": "final_question.criteria",
+   "problem": "The question asks \"What risk does B take on that A does not?\", but no criterion checks the specific risk: the company must keep paying interest and repaying debt from its own cash, and can lose control to lenders. k4 only covers magnified losses.",
+   "fix": "Add a required criterion (weight 1.0): \"The answer states that B's company must keep paying interest and repaying the loan from its own cash, so if it cannot pay, B can lose everything and lenders can take control.\""
+  },
+  {
+   "severity": "nice_to_have",
+   "where": "s4b5",
+   "problem": "In the visual, 'Lenders take control' appears as soon as the pointer drops below $70M. That suggests a fall in value alone hands control to lenders, but the sentence correctly ties it to the company being unable to pay.",
+   "fix": "Show 'Lenders take control' only on the second sentence, as a separate step labeled 'If it cannot pay: lenders take control', and do not tie it to the pointer's position."
+  },
+  {
+   "severity": "nice_to_have",
+   "where": "s3b6",
+   "problem": "The ghost bar is described as both \"dashed GREY_B\" and \"TEAL-outline\", which gives the renderer two different colors for it.",
+   "fix": "Make it \"a dashed GREY_B outline bar of height 1.17 labeled '$39M?' in GREY_B\"."
+  }
+ ]
+}

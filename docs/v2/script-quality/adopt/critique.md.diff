@@ -1,0 +1,39 @@
+--- base/critique.md	2026-09-25 16:32:40
++++ critique.md	2026-09-25 16:34:28
+@@ -16,6 +16,9 @@
+    Rules that vary by jurisdiction or year (taxes, law, regulation, safety) must name the one they use:
+    `must_fix` if missing. Advice about the learner's own money, health or legal situation is `must_fix`.
+    Unflagged simplifications that a later lesson would have to un-teach are `must_fix`.
++   Stories, people, companies, historical events and real-world figures used to make the lesson engaging are
++   held to the same standard: one that `sources` does not support and the narration does not frame as
++   hypothetical ("picture a cook...") is `must_fix`.
+ 
+ 2. **Blind-answer test for every checkpoint.** Answer each question twice, writing nothing down but the
+    verdict:
+@@ -50,15 +53,21 @@
+    Sibling topics are not taught here. When the learner described their own situation, the running example
+    uses it where natural and invents nothing about them.
+ 
+-5. **Pedagogy.** The hook is a concrete puzzle, and the lesson answers it. One running example carries the
+-   lesson, and concrete cases come before general statements. Each beat adds one idea. Each listed
+-   misconception is refuted on screen. Flag a jump that a learner at this tier could not follow.
++5. **Pedagogy.** The hook is a concrete puzzle, and the lesson answers it; a hook or opening picture that gives
++   the answer away is `must_fix`. One running example carries the lesson, and concrete cases come before general
++   statements. Each beat adds one idea. Each listed misconception is voiced, broken on screen and corrected.
++   The lesson shows the mechanism behind its learning goals, not only a story around it: an idea in
++   `learning_goals` that is never shown and said plainly is `must_fix`. Flag a jump that a learner at this tier
++   could not follow. The voice is intended: addressing the viewer as "you", a person in the running example, a
++   dry aside and a question held open for a scene are not problems, so do not ask to make them more formal.
+ 
+ 6. **Narration and pacing.** The sentences are read aloud one at a time by text-to-speech at about 150 words
+    per minute and shown as one-sentence captions. `must_fix`: a sentence over 20 words; a sentence that packs
+    two ideas; LaTeX, markdown, parentheses, semicolons or symbols a voice would read badly (digits, `$`, `%`
+-   and units are fine). `nice_to_have`: many sentences over 16 words, or a beat whose sentences describe
+-   different pictures.
++   and units are fine); coordinates read aloud. `nice_to_have`: many sentences over 16 words; a beat whose
++   sentences describe different pictures; worked arithmetic or more than two numbers in one spoken sentence
++   (they belong on screen); a colour used as an object's name ("the purple box") where its name would do;
++   stock phrases such as "It's tempting to think", "Here's the key twist" or "Let's dive in".
+ 
+ 7. **Visual feasibility in ManimCE 0.21 (2D).** Each `visual` must be buildable from shapes, arrows, axes,
+    bars, short labels and numbers within the beat's few seconds, and its `diagram` must fit what it shows (a

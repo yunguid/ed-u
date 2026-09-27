@@ -1,0 +1,105 @@
+{
+ "title": "Draw the Fire-Station Border on Paper and Check It with a Ruler",
+ "level": "project",
+ "task": "You will build a small fire-station map on one sheet of paper, construct the border between the two territories with your compass, and then test it with your ruler.\n\n**Set up the map (1 cm = 1 unit).** Hold a plain sheet (A4 or Letter) upright, in portrait. The **bottom edge is the x-axis** and the **left edge is the y-axis**, so the bottom-left corner is $(0,0)$. Measure carefully with your ruler and mark these four points with a small dot and a label:\n\n| Point | Meaning | (x, y) in cm |\n|---|---|---|\n| A | Fire station A | (4, 6) |\n| B | Fire station B | (14, 10) |\n| H1 | House 1 | (11, 1) |\n| H2 | House 2 | (7, 13) |\n\n**Part 1: Construct the border.** Draw segment AB lightly. Set your compass to a radius clearly more than half of AB (7 or 8 cm works well). Draw a big arc centred at A and a big arc with the **same** radius centred at B, so that they cross at two points, one on each side of AB. Rule a long line through the two crossing points and extend it to the edges of the page. Label it **border**. Mark the point where it crosses AB as **M**. Do not erase your arcs.\n\n**Part 2: Measure and calculate.**\n1. The border meets the bottom edge of the page ($y = 0$). Measure how far that point is from the left edge, in cm.\n2. Using the coordinates, work out the **slope** of the border (change in y divided by change in x).\n3. With your ruler, measure H1\u2192A and H1\u2192B, and check them with the distance formula. Enter the values from the formula, to 2 decimals.\n4. Measure H2\u2192A, and check it with the distance formula too.\n\n**Part 3: Test the houses.**\n- H2 should lie on (or very near) your border. Draw segments H2A, H2B and H2M. Use the two right triangles you now see to explain why H2 is exactly as far from A as from B, even though it is nowhere near the midpoint.\n- H1 is to the **right** of M ($11 > 9$). Someone says: \"H1 is right of the midpoint, so it is on B's side.\" Decide which station actually serves H1. Draw segment H1B, mark the point **P** where it crosses the border, and use P to explain your answer (the detour argument).\n\n**Photograph** the whole sheet from directly above, in good light, so that all labels (A, B, M, H1, H2, P, border), both compass arcs and all the segments you drew are readable.",
+ "why_it_matters": "Every nearest-facility map (fire stations, cell towers, school catchments) is built from perpendicular bisectors. The slip that happens in real life is judging \"nearer\" from one coordinate. Here you will see a house that is right of the midpoint and still belongs to the left-hand station, and you will be able to prove it.",
+ "estimated_minutes": 50,
+ "materials": [
+  "One sheet of plain paper (A4 or Letter)",
+  "Pencil",
+  "Ruler (at least 20 cm)",
+  "Compass that opens to about 8 cm",
+  "Phone camera"
+ ],
+ "data": [
+  {
+   "name": "ax",
+   "label": "Station A x-coordinate",
+   "value": 4.0,
+   "unit": "cm"
+  },
+  {
+   "name": "ay",
+   "label": "Station A y-coordinate",
+   "value": 6.0,
+   "unit": "cm"
+  },
+  {
+   "name": "bx",
+   "label": "Station B x-coordinate",
+   "value": 14.0,
+   "unit": "cm"
+  },
+  {
+   "name": "by",
+   "label": "Station B y-coordinate",
+   "value": 10.0,
+   "unit": "cm"
+  },
+  {
+   "name": "h1x",
+   "label": "House 1 x-coordinate",
+   "value": 11.0,
+   "unit": "cm"
+  },
+  {
+   "name": "h1y",
+   "label": "House 1 y-coordinate",
+   "value": 1.0,
+   "unit": "cm"
+  },
+  {
+   "name": "h2x",
+   "label": "House 2 x-coordinate",
+   "value": 7.0,
+   "unit": "cm"
+  },
+  {
+   "name": "h2y",
+   "label": "House 2 y-coordinate",
+   "value": 13.0,
+   "unit": "cm"
+  }
+ ],
+ "provided_files": [],
+ "numeric_fields": [
+  {
+   "id": "x_bottom",
+   "label": "Distance from the left edge where your border meets the bottom edge",
+   "unit": "cm"
+  },
+  {
+   "id": "slope",
+   "label": "Slope of the border",
+   "unit": ""
+  },
+  {
+   "id": "h1a",
+   "label": "Distance H1 to A (distance formula)",
+   "unit": "cm"
+  },
+  {
+   "id": "h1b",
+   "label": "Distance H1 to B (distance formula)",
+   "unit": "cm"
+  },
+  {
+   "id": "h2a",
+   "label": "Distance H2 to A (distance formula)",
+   "unit": "cm"
+  }
+ ],
+ "text_prompt": "In 6 to 10 sentences: (1) use the two right triangles H2-M-A and H2-M-B to explain why H2 is equally far from both stations, and say which facts about M and the border make the triangles mirror images; (2) say which station serves H1 and justify it with the detour through P, not only with your measurements; (3) say what is wrong with the claim \"H1 is right of the midpoint, so B is nearer.\"",
+ "text_required": true,
+ "uploads": [
+  {
+   "id": "construction_photo",
+   "label": "Photo of the whole sheet from above: A, B, M, H1, H2, P, both compass arcs, the border line and segments H2A, H2B, H2M, H1B, all labelled",
+   "kinds": [
+    "image"
+   ],
+   "required": true,
+   "max_files": 2
+  }
+ ]
+}

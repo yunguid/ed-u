@@ -1,0 +1,10 @@
+{
+ "issues": [
+  {
+   "beat_id": "s2b6",
+   "severity": "nice_to_have",
+   "problem": "At the end of the beat the kite diagram is shrunk into the left half and the right half is completely empty. The inset with four seeds on a circle and their Voronoi edges meeting at one point has already faded out. The narration is still about whether all four cells can meet at one point, but the final picture has nothing to show it.",
+   "fix": "Keep the inset (square of YELLOW seeds on the GREY_B circle, the two BLUE perpendicular lines and the 'tie: four on a circle' label) until the beat's narration ends, and fade it out at the start of s2b7 together with the kite."
+  }
+ ]
+}

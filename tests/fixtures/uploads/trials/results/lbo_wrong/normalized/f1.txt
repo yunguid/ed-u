@@ -1,0 +1,18 @@
+## Sheet "Harbor LBO" (A1:G19)
+A1: '($m)' | B1: 'Y0' | C1: 'Y1' | D1: 'Y2' | E1: 'Y3' | F1: 'Y4' | G1: 'Y5'
+A2: 'EBITDA' | B2: 50 | C2: =B2*(1+$B$10) -> 53.5 | D2: =C2*(1+$B$10) -> 57.245000000000005 | E2: =D2*(1+$B$10) -> 61.25215000000001 | F2: =E2*(1+$B$10) -> 65.53980050000001 | G2: =F2*(1+$B$10) -> 70.12758653500002
+A3: 'FCF to paydown (40%)'
+A4: 'Closing debt' | B4: =B6*B9 -> 300.0 | C4: =B4 -> 300.0 | D4: =C4 -> 300.0 | E4: =D4 -> 300.0 | F4: =E4 -> 300.0 | G4: =F4 -> 300.0
+A6: 'Entry EV' | B6: =B2*B8 -> 500.0
+A7: 'Entry equity' | B7: =B6-B4 -> 200.0
+A8: 'Entry multiple' | B8: 10
+A9: 'Debt % of EV' | B9: 0.6
+A10: 'EBITDA growth' | B10: 0.07
+A11: 'FCF conversion' | B11: 0.4
+A12: 'Exit multiple' | B12: 10
+A14: 'Exit EV' | B14: =G2*B12 -> 701.2758653500002
+A15: 'Exit equity' | B15: =B14-G4 -> 401.27586535000023
+A16: 'MOIC' | B16: =B15/B7 -> 2.006379326750001
+A17: 'IRR' | B17: =(B16-1)/5 -> 0.20127586535000025
+A18: 'Value from EBITDA growth' | B18: =(G2-B2)*B8 -> 201.2758653500002
+A19: 'Deleveraging share' | B19: =(B4-G4)/(B15-B7) -> 0.0

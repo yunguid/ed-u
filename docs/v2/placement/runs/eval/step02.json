@@ -1,0 +1,346 @@
+{
+ "i": 2,
+ "request": "Bambu X1C calibration and troubleshooting",
+ "summary": {
+  "action": "attach",
+  "topic": "Bambu Lab X1C Calibration and Troubleshooting",
+  "context": "Learning 3D printing on a Bambu Lab X1 Carbon (X1C)",
+  "anchor": "3D Printing > Bambu Lab Printers",
+  "new_root": "3D Printing > Bambu Lab Printers > X1C Calibration and Troubleshooting",
+  "n_created": 23,
+  "moves": [],
+  "links": [
+   "3D Printing > Bambu Lab Printers > X1C Calibration and Troubleshooting > X1C Sensors and Self-Checks -related-> 3D Printing > Bambu Lab Printers > Bambu Lab Auto-Calibration  [General overview of Bambu's automatic calibration features]",
+   "3D Printing > Bambu Lab Printers > X1C Calibration and Troubleshooting > X1C Sensors and Self-Checks > X1C Bed Leveling and Z-Offset -related-> 3D Printing > Slicing > Build Plates and Bed Adhesion  [Plate choice and cleanliness affect leveling and adhesion]",
+   "3D Printing > Bambu Lab Printers > X1C Calibration and Troubleshooting > X1C Filament Calibration > Flow Dynamics Calibration -builds_on-> 3D Printing > Slicing > Bambu Studio Slicer  [Calibration runs are started from Bambu Studio]",
+   "3D Printing > Bambu Lab Printers > X1C Calibration and Troubleshooting > X1C Filament Calibration > Saving Custom Filament Profiles -related-> 3D Printing > Bambu Lab Printers > Automatic Material System (AMS)  [Profiles are assigned to AMS slots]",
+   "3D Printing > Bambu Lab Printers > X1C Calibration and Troubleshooting > X1C Errors and Diagnostics > HMS Error Codes -related-> 3D Printing > Bambu Lab Printers > Bambu Lab Firmware Updates  [Firmware updates often fix or change HMS errors]",
+   "3D Printing > Bambu Lab Printers > X1C Calibration and Troubleshooting > X1C Errors and Diagnostics > Spaghetti and First-Layer Detection -related-> 3D Printing > Troubleshooting and Maintenance > Common Print Defects  [Detected failures map to common print defects]",
+   "3D Printing > Bambu Lab Printers > X1C Calibration and Troubleshooting > X1C Hardware Faults > X1C Extruder and Filament Path Problems -related-> 3D Printing > Troubleshooting and Maintenance > AMS Feeding Problems  [Many feed jams start in the AMS]",
+   "3D Printing > Bambu Lab Printers > X1C Calibration and Troubleshooting > X1C Hardware Faults > X1C Extruder and Filament Path Problems -related-> 3D Printing > Troubleshooting and Maintenance > Nozzle Clogs and Hotend Swaps  [Clogs cause the same clicking and under-extrusion symptoms]",
+   "3D Printing > Bambu Lab Printers > X1C Calibration and Troubleshooting > X1C Maintenance and Part Replacement > Replacing the X1C Hotend and Nozzle -builds_on-> 3D Printing > Troubleshooting and Maintenance > Nozzle Clogs and Hotend Swaps  [General hotend swap and clog-clearing basics]",
+   "3D Printing > Bambu Lab Printers > X1C Calibration and Troubleshooting > X1C Maintenance and Part Replacement > Replacing the X1C Hotend and Nozzle -related-> 3D Printing > Filament Materials > Engineering and Composite Filaments  [Abrasive composites require hardened steel nozzles]",
+   "3D Printing > Bambu Lab Printers > X1C Calibration and Troubleshooting > X1C Maintenance and Part Replacement > Carbon Rod Cleaning and Lubrication -builds_on-> 3D Printing > Troubleshooting and Maintenance > Routine Printer Maintenance  [Fits into the general routine maintenance schedule]",
+   "3D Printing > Bambu Lab Printers > X1C Calibration and Troubleshooting > X1C Hardware Faults > Motion System and Homing Failures -related-> 3D Printing > Bambu Lab Printers > X1C Calibration and Troubleshooting > X1C Maintenance and Part Replacement > X1C Belt Tensioning  [Loose belts are a common cause of layer shifts]"
+  ],
+  "confidence": 0.55,
+  "related": [
+   "3D Printing > Troubleshooting and Maintenance",
+   "3D Printing > Troubleshooting and Maintenance > Common Print Defects",
+   "3D Printing > Troubleshooting and Maintenance > Nozzle Clogs and Hotend Swaps",
+   "3D Printing > Troubleshooting and Maintenance > Routine Printer Maintenance",
+   "3D Printing > Troubleshooting and Maintenance > AMS Feeding Problems",
+   "3D Printing > Slicing > Build Plates and Bed Adhesion",
+   "3D Printing > Slicing > Bambu Studio Slicer"
+  ],
+  "alternatives": [
+   {
+    "action": "deepen",
+    "anchor_id": "n97",
+    "why_not": "Auto-Calibration only covers calibration. The request also asks for troubleshooting specific to the X1C."
+   },
+   {
+    "action": "deepen",
+    "anchor_id": "n89",
+    "why_not": "This is general troubleshooting for all printers. The request is about one Bambu model and also covers calibration."
+   },
+   {
+    "action": "deepen",
+    "anchor_id": "n95",
+    "why_not": "The lineup node is an overview of models, not a place for how to calibrate and fix one model."
+   }
+  ],
+  "rationale": "The request is about one Bambu Lab printer, the X1C, and asks for both calibration and troubleshooting. A book on it would sit in the Bambu Lab Printers section (n85), next to the lineup, auto-calibration and firmware topics. No existing node covers the X1C by itself, so it gets a new branch there, with cross-links to the general troubleshooting topics."
+ },
+ "info": {
+  "locate": {
+   "rounds": 1,
+   "prompt_chars": [
+    9888
+   ],
+   "latency_s": 12.8,
+   "expanded": []
+  },
+  "generate": {
+   "fixups": 0,
+   "prompt_chars": 14647,
+   "first_problems": [],
+   "warnings": [],
+   "latency_s": 31.1,
+   "subtree": {
+    "nodes": [
+     {
+      "key": "x1c-calibration-troubleshooting",
+      "parent": "n85",
+      "title": "X1C Calibration and Troubleshooting",
+      "summary": "How to calibrate, diagnose and repair a Bambu Lab X1 Carbon so it prints reliably.",
+      "difficulty": 2
+     },
+     {
+      "key": "x1c-sensors",
+      "parent": "x1c-calibration-troubleshooting",
+      "title": "X1C Sensors and Self-Checks",
+      "summary": "The sensors the X1 Carbon uses to measure itself and what each one checks at startup.",
+      "difficulty": 1
+     },
+     {
+      "key": "x1c-micro-lidar",
+      "parent": "x1c-sensors",
+      "title": "X1C Micro Lidar",
+      "summary": "How the X1C's lidar scans the first layer and measures extrusion lines, and how to keep it clean and working.",
+      "difficulty": 2
+     },
+     {
+      "key": "x1c-bed-leveling",
+      "parent": "x1c-sensors",
+      "title": "X1C Bed Leveling and Z-Offset",
+      "summary": "How the X1C probes the bed mesh and sets nozzle height, and when to rerun it.",
+      "difficulty": 2
+     },
+     {
+      "key": "x1c-vibration-compensation",
+      "parent": "x1c-sensors",
+      "title": "Vibration Compensation and Motor Noise Cancellation",
+      "summary": "How the X1C measures frame resonance and motor noise to reduce ringing and noise at high speed.",
+      "difficulty": 2
+     },
+     {
+      "key": "x1c-calibration-routines",
+      "parent": "x1c-calibration-troubleshooting",
+      "title": "X1C Filament Calibration",
+      "summary": "Tuning how the X1C extrudes each filament, both automatically and by hand in Bambu Studio.",
+      "difficulty": 2
+     },
+     {
+      "key": "x1c-flow-dynamics",
+      "parent": "x1c-calibration-routines",
+      "title": "Flow Dynamics Calibration",
+      "summary": "Measuring the pressure advance (K) value per filament with the lidar or with printed test patterns.",
+      "difficulty": 2
+     },
+     {
+      "key": "x1c-flow-rate",
+      "parent": "x1c-calibration-routines",
+      "title": "Flow Rate Calibration",
+      "summary": "Adjusting the flow ratio so walls and top surfaces are neither over- nor under-extruded.",
+      "difficulty": 2
+     },
+     {
+      "key": "x1c-manual-tests",
+      "parent": "x1c-calibration-routines",
+      "title": "Temperature, Volumetric Speed and Retraction Tests",
+      "summary": "Bambu Studio's calibration prints for finding a filament's best temperature, maximum flow and retraction.",
+      "difficulty": 3
+     },
+     {
+      "key": "x1c-filament-profiles",
+      "parent": "x1c-calibration-routines",
+      "title": "Saving Custom Filament Profiles",
+      "summary": "Storing calibrated values as filament presets and linking them to AMS slots so they are reused.",
+      "difficulty": 2
+     },
+     {
+      "key": "x1c-diagnostics",
+      "parent": "x1c-calibration-troubleshooting",
+      "title": "X1C Errors and Diagnostics",
+      "summary": "Reading the X1C's error messages, camera alerts and logs to find the cause of a problem.",
+      "difficulty": 2
+     },
+     {
+      "key": "x1c-hms-codes",
+      "parent": "x1c-diagnostics",
+      "title": "HMS Error Codes",
+      "summary": "How Bambu's Health Management System codes are structured and how to look up the fix for each one.",
+      "difficulty": 2
+     },
+     {
+      "key": "x1c-ai-failure-detection",
+      "parent": "x1c-diagnostics",
+      "title": "Spaghetti and First-Layer Detection",
+      "summary": "How the X1C's camera and lidar spot failed prints and bad first layers, and how to tune their sensitivity.",
+      "difficulty": 2
+     },
+     {
+      "key": "x1c-logs-support",
+      "parent": "x1c-diagnostics",
+      "title": "Exporting Logs for Bambu Support",
+      "summary": "Collecting printer logs and opening a support ticket when a fault can't be fixed at home.",
+      "difficulty": 2
+     },
+     {
+      "key": "x1c-hardware-faults",
+      "parent": "x1c-calibration-troubleshooting",
+      "title": "X1C Hardware Faults",
+      "summary": "Diagnosing mechanical, thermal and electronic failures specific to the X1 Carbon.",
+      "difficulty": 3
+     },
+     {
+      "key": "x1c-extruder-problems",
+      "parent": "x1c-hardware-faults",
+      "title": "X1C Extruder and Filament Path Problems",
+      "summary": "Fixing grinding, clicking, cutter jams and PTFE tube issues between the AMS and the toolhead.",
+      "difficulty": 3
+     },
+     {
+      "key": "x1c-thermal-errors",
+      "parent": "x1c-hardware-faults",
+      "title": "Heatbed and Hotend Temperature Errors",
+      "summary": "Troubleshooting heating failures, thermistor faults and chamber-temperature warnings.",
+      "difficulty": 3
+     },
+     {
+      "key": "x1c-motion-faults",
+      "parent": "x1c-hardware-faults",
+      "title": "Motion System and Homing Failures",
+      "summary": "Resolving homing errors, layer shifts, belt problems and carbon rod binding on the CoreXY frame.",
+      "difficulty": 3
+     },
+     {
+      "key": "x1c-camera-lidar-faults",
+      "parent": "x1c-hardware-faults",
+      "title": "Camera and Lidar Faults",
+      "summary": "Fixing a dead chamber camera, lidar calibration errors and dirty or fogged lidar windows.",
+      "difficulty": 3
+     },
+     {
+      "key": "x1c-maintenance",
+      "parent": "x1c-calibration-troubleshooting",
+      "title": "X1C Maintenance and Part Replacement",
+      "summary": "The X1C's own maintenance schedule and step-by-step replacement of its wear parts.",
+      "difficulty": 2
+     },
+     {
+      "key": "x1c-carbon-rod-care",
+      "parent": "x1c-maintenance",
+      "title": "Carbon Rod Cleaning and Lubrication",
+      "summary": "Cleaning and oiling the X1C's carbon rods and linear rods to keep motion smooth.",
+      "difficulty": 2
+     },
+     {
+      "key": "x1c-belt-tension",
+      "parent": "x1c-maintenance",
+      "title": "X1C Belt Tensioning",
+      "summary": "Checking and restoring belt tension on the X1C's CoreXY belts.",
+      "difficulty": 3
+     },
+     {
+      "key": "x1c-hotend-replacement",
+      "parent": "x1c-maintenance",
+      "title": "Replacing the X1C Hotend and Nozzle",
+      "summary": "Swapping the X1C's hotend assembly and choosing hardened steel nozzles for abrasive filaments.",
+      "difficulty": 3
+     }
+    ],
+    "links": [
+     {
+      "src": "x1c-sensors",
+      "dst": "n97",
+      "kind": "related",
+      "why": "General overview of Bambu's automatic calibration features"
+     },
+     {
+      "src": "x1c-bed-leveling",
+      "dst": "n110",
+      "kind": "related",
+      "why": "Plate choice and cleanliness affect leveling and adhesion"
+     },
+     {
+      "src": "x1c-flow-dynamics",
+      "dst": "n106",
+      "kind": "builds_on",
+      "why": "Calibration runs are started from Bambu Studio"
+     },
+     {
+      "src": "x1c-filament-profiles",
+      "dst": "n96",
+      "kind": "related",
+      "why": "Profiles are assigned to AMS slots"
+     },
+     {
+      "src": "x1c-hms-codes",
+      "dst": "n99",
+      "kind": "related",
+      "why": "Firmware updates often fix or change HMS errors"
+     },
+     {
+      "src": "x1c-ai-failure-detection",
+      "dst": "n117",
+      "kind": "related",
+      "why": "Detected failures map to common print defects"
+     },
+     {
+      "src": "x1c-extruder-problems",
+      "dst": "n120",
+      "kind": "related",
+      "why": "Many feed jams start in the AMS"
+     },
+     {
+      "src": "x1c-extruder-problems",
+      "dst": "n118",
+      "kind": "related",
+      "why": "Clogs cause the same clicking and under-extrusion symptoms"
+     },
+     {
+      "src": "x1c-hotend-replacement",
+      "dst": "n118",
+      "kind": "builds_on",
+      "why": "General hotend swap and clog-clearing basics"
+     },
+     {
+      "src": "x1c-hotend-replacement",
+      "dst": "n104",
+      "kind": "related",
+      "why": "Abrasive composites require hardened steel nozzles"
+     },
+     {
+      "src": "x1c-carbon-rod-care",
+      "dst": "n119",
+      "kind": "builds_on",
+      "why": "Fits into the general routine maintenance schedule"
+     },
+     {
+      "src": "x1c-motion-faults",
+      "dst": "x1c-belt-tension",
+      "kind": "related",
+      "why": "Loose belts are a common cause of layer shifts"
+     }
+    ]
+   }
+  }
+ },
+ "wall_s": 43.9,
+ "calls": [
+  {
+   "label": "locate_full",
+   "duration_s": 12.76,
+   "output_tokens": 1274,
+   "prompt_tokens": 7745
+  },
+  {
+   "label": "distractors_2",
+   "duration_s": 54.05,
+   "output_tokens": 6761,
+   "prompt_tokens": 1406
+  },
+  {
+   "label": "distractors_0",
+   "duration_s": 57.88,
+   "output_tokens": 7865,
+   "prompt_tokens": 1391
+  },
+  {
+   "label": "distractors_1",
+   "duration_s": 63.52,
+   "output_tokens": 8439,
+   "prompt_tokens": 1380
+  },
+  {
+   "label": "generate",
+   "duration_s": 31.07,
+   "output_tokens": 3621,
+   "prompt_tokens": 9592
+  }
+ ],
+ "library_nodes_before": 258,
+ "library_nodes_after": 281
+}

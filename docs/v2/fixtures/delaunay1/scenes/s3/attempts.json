@@ -1,0 +1,72 @@
+[
+ {
+  "attempt": 1,
+  "stage": "codegen",
+  "error_category": null,
+  "error_tail": "",
+  "issues": []
+ },
+ {
+  "attempt": 1,
+  "stage": "probe",
+  "error_category": "python",
+  "error_tail": "The dry run raised a python error. End of the output:\nTraceback (most recent call last):\n  File \"probe_runner.py\", line 362, in main\n    scene.render()\n  File \"manim/scene/scene.py\", line 259, in render\n    self.construct()\n  File \"scene.py\", line 174, in construct\n    pts = [r * np.array([math.cos(math.radians(a)), math.sin(math.radians(a)), 0.0])\n                         ^^^^\nNameError: name 'math' is not defined. Did you forget to import 'math'",
+  "issues": [
+   {
+    "kind": "stale_overlap",
+    "beat_id": "s3b8",
+    "objects": [
+     "Circle",
+     "MathTex('D')"
+    ],
+    "detail": "t=62.45s: new Circle draws over MathTex('D') left on screen from an earlier beat (text at x[-0.19, 0.19] y[-1.13, -0.79]). FadeOut/clear_stage the old object first, dim it with set_opacity(0.3), or place the new one elsewhere.",
+    "severity": "must_fix"
+   }
+  ]
+ },
+ {
+  "attempt": 2,
+  "stage": "probe",
+  "error_category": "layout",
+  "error_tail": "The dry run found these problems; fix every must_fix:\n- [must_fix] s3b8 stale_overlap: t=62.45s: new Circle draws over MathTex('D') left on screen from an earlier beat (text at x[-0.19, 0.19] y[-1.13, -0.79]). FadeOut/clear_stage the old object first, dim it with set_opacity(0.3), or place the new one elsewhere.",
+  "issues": [
+   {
+    "kind": "stale_overlap",
+    "beat_id": "s3b8",
+    "objects": [
+     "Circle",
+     "MathTex('D')"
+    ],
+    "detail": "t=62.45s: new Circle draws over MathTex('D') left on screen from an earlier beat (text at x[-0.19, 0.19] y[-1.13, -0.79]). FadeOut/clear_stage the old object first, dim it with set_opacity(0.3), or place the new one elsewhere.",
+    "severity": "must_fix"
+   }
+  ]
+ },
+ {
+  "attempt": 3,
+  "stage": "render",
+  "error_category": null,
+  "error_tail": "",
+  "issues": []
+ },
+ {
+  "attempt": 3,
+  "stage": "frame_qa",
+  "error_category": null,
+  "error_tail": "",
+  "issues": [
+   {
+    "beat_id": "s3b4",
+    "severity": "nice_to_have",
+    "problem": "The red 'X?' label below the hypothetical seed is crossed by the dimmed blue Voronoi edge, which runs through the '?' glyph.",
+    "fix": "Move the 'X?' label to the left of the red dot (e.g. next_to(X, LEFT, buff=0.15)) so it clears the blue edge, or give it a black background stroke."
+   },
+   {
+    "beat_id": "s3b11",
+    "severity": "nice_to_have",
+    "problem": "In the inset, the triangle is so flat that the grey centroid dot sits just below the yellow top corner. The short 'centroid' arrow starts almost on that corner, so the centroid is hard to tell apart from the corner and the triangle edges.",
+    "fix": "Put the 'centroid' label to the left of the triangle and point a longer arrow at the dot. You could also enlarge the centroid dot slightly or scale the inset triangle up so there is more room between the corner and the centroid."
+   }
+  ]
+ }
+]

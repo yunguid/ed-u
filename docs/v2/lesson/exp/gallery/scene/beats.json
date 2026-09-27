@@ -1,0 +1,125 @@
+{
+ "fps": 15,
+ "beats": [
+  {
+   "id": "g1",
+   "audio": "../audio/g1.wav",
+   "duration": 2.5,
+   "sentences": [
+    {
+     "start": 0.0,
+     "end": 1.0
+    },
+    {
+     "start": 1.2,
+     "end": 2.2
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "audio": "../audio/g2.wav",
+   "duration": 2.5,
+   "sentences": [
+    {
+     "start": 0.0,
+     "end": 1.0
+    },
+    {
+     "start": 1.2,
+     "end": 2.2
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "audio": "../audio/g3.wav",
+   "duration": 2.5,
+   "sentences": [
+    {
+     "start": 0.0,
+     "end": 1.0
+    },
+    {
+     "start": 1.2,
+     "end": 2.2
+    }
+   ]
+  },
+  {
+   "id": "g4",
+   "audio": "../audio/g4.wav",
+   "duration": 2.5,
+   "sentences": [
+    {
+     "start": 0.0,
+     "end": 1.0
+    },
+    {
+     "start": 1.2,
+     "end": 2.2
+    }
+   ]
+  },
+  {
+   "id": "g5",
+   "audio": "../audio/g5.wav",
+   "duration": 2.5,
+   "sentences": [
+    {
+     "start": 0.0,
+     "end": 1.0
+    },
+    {
+     "start": 1.2,
+     "end": 2.2
+    }
+   ]
+  },
+  {
+   "id": "g6",
+   "audio": "../audio/g6.wav",
+   "duration": 2.5,
+   "sentences": [
+    {
+     "start": 0.0,
+     "end": 1.0
+    },
+    {
+     "start": 1.2,
+     "end": 2.2
+    }
+   ]
+  },
+  {
+   "id": "g7",
+   "audio": "../audio/g7.wav",
+   "duration": 2.5,
+   "sentences": [
+    {
+     "start": 0.0,
+     "end": 1.0
+    },
+    {
+     "start": 1.2,
+     "end": 2.2
+    }
+   ]
+  },
+  {
+   "id": "g8",
+   "audio": "../audio/g8.wav",
+   "duration": 2.5,
+   "sentences": [
+    {
+     "start": 0.0,
+     "end": 1.0
+    },
+    {
+     "start": 1.2,
+     "end": 2.2
+    }
+   ]
+  }
+ ]
+}

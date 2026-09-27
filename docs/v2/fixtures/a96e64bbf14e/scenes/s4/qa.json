@@ -1,0 +1,10 @@
+{
+ "issues": [
+  {
+   "beat_id": "s4b11",
+   "severity": "nice_to_have",
+   "problem": "The dark box behind the 'Next: Voronoi diagrams' title hides the top of the teal bisector, so a short teal stub pokes out above the box at the top edge. That stub looks like a stray glyph. The new white station at (3, -2) also has no label, unlike A and B, so it is harder to link each dashed line to its pair of stations.",
+   "fix": "Move the title band higher or shrink its box so the teal line doesn't show above it, or clip the teal line to end below the band. Add a small white label (e.g. 'C') next to the dot at (3, -2)."
+  }
+ ]
+}

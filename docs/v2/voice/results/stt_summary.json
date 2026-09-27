@@ -1,0 +1,191 @@
+{
+ "parakeet-tdt-0.6b-v2|clean|False": {
+  "wer": 0.0193,
+  "jargon": 0.8438,
+  "lat_p50": 0.138,
+  "lat_p90": 0.174,
+  "lat_20s": 0.27949999999999997
+ },
+ "parakeet-tdt-0.6b-v2|noisy|False": {
+  "wer": 0.0296,
+  "jargon": 0.7917,
+  "lat_p50": 0.1505,
+  "lat_p90": 0.162,
+  "lat_20s": 0.288
+ },
+ "parakeet-tdt-0.6b-v2|aac|False": {
+  "wer": 0.018,
+  "jargon": 0.8646,
+  "lat_p50": 0.1455,
+  "lat_p90": 0.158,
+  "lat_20s": 0.3415
+ },
+ "whisper-base.en-mlx|clean|False": {
+  "wer": 0.0322,
+  "jargon": 0.8229,
+  "lat_p50": 0.113,
+  "lat_p90": 0.123,
+  "lat_20s": 0.213
+ },
+ "whisper-base.en-mlx|clean|True": {
+  "wer": 0.0129,
+  "jargon": 0.9479,
+  "lat_p50": 0.109,
+  "lat_p90": 0.12,
+  "lat_20s": 0.199
+ },
+ "whisper-base.en-mlx|noisy|False": {
+  "wer": 0.0567,
+  "jargon": 0.7396,
+  "lat_p50": 0.113,
+  "lat_p90": 0.122,
+  "lat_20s": 0.23099999999999998
+ },
+ "whisper-base.en-mlx|noisy|True": {
+  "wer": 0.0284,
+  "jargon": 0.9271,
+  "lat_p50": 0.114,
+  "lat_p90": 0.122,
+  "lat_20s": 0.223
+ },
+ "whisper-base.en-mlx|aac|False": {
+  "wer": 0.0271,
+  "jargon": 0.8229,
+  "lat_p50": 0.11,
+  "lat_p90": 0.115,
+  "lat_20s": 0.205
+ },
+ "whisper-base.en-mlx|aac|True": {
+  "wer": 0.0103,
+  "jargon": 0.9375,
+  "lat_p50": 0.109,
+  "lat_p90": 0.119,
+  "lat_20s": 0.20400000000000001
+ },
+ "whisper-large-v3-turbo|clean|False": {
+  "wer": 0.0168,
+  "jargon": 0.875,
+  "lat_p50": 0.4395,
+  "lat_p90": 0.461,
+  "lat_20s": 0.5865
+ },
+ "whisper-large-v3-turbo|clean|True": {
+  "wer": 0.0103,
+  "jargon": 0.9167,
+  "lat_p50": 0.445,
+  "lat_p90": 0.467,
+  "lat_20s": 0.711
+ },
+ "whisper-large-v3-turbo|noisy|False": {
+  "wer": 0.0296,
+  "jargon": 0.8229,
+  "lat_p50": 0.5725,
+  "lat_p90": 0.613,
+  "lat_20s": 0.795
+ },
+ "whisper-large-v3-turbo|noisy|True": {
+  "wer": 0.0116,
+  "jargon": 0.9271,
+  "lat_p50": 0.5655,
+  "lat_p90": 0.6,
+  "lat_20s": 0.7115
+ },
+ "whisper-large-v3-turbo|aac|False": {
+  "wer": 0.0168,
+  "jargon": 0.875,
+  "lat_p50": 0.5265,
+  "lat_p90": 0.55,
+  "lat_20s": 0.7645
+ },
+ "whisper-large-v3-turbo|aac|True": {
+  "wer": 0.0103,
+  "jargon": 0.9167,
+  "lat_p50": 0.534,
+  "lat_p90": 0.55,
+  "lat_20s": 0.626
+ },
+ "whisper-medium.en-mlx|clean|False": {
+  "wer": 0.0168,
+  "jargon": 0.8854,
+  "lat_p50": 0.3575,
+  "lat_p90": 0.404,
+  "lat_20s": 0.7675000000000001
+ },
+ "whisper-medium.en-mlx|clean|True": {
+  "wer": 0.0103,
+  "jargon": 0.9479,
+  "lat_p50": 0.369,
+  "lat_p90": 0.399,
+  "lat_20s": 0.768
+ },
+ "whisper-medium.en-mlx|noisy|False": {
+  "wer": 0.0232,
+  "jargon": 0.8542,
+  "lat_p50": 0.3615,
+  "lat_p90": 0.401,
+  "lat_20s": 0.7695000000000001
+ },
+ "whisper-medium.en-mlx|noisy|True": {
+  "wer": 0.018,
+  "jargon": 0.9167,
+  "lat_p50": 0.378,
+  "lat_p90": 0.404,
+  "lat_20s": 0.7885
+ },
+ "whisper-medium.en-mlx|aac|False": {
+  "wer": 0.0206,
+  "jargon": 0.8646,
+  "lat_p50": 0.383,
+  "lat_p90": 0.42,
+  "lat_20s": 0.794
+ },
+ "whisper-medium.en-mlx|aac|True": {
+  "wer": 0.009,
+  "jargon": 0.9479,
+  "lat_p50": 0.4295,
+  "lat_p90": 0.518,
+  "lat_20s": 0.8474999999999999
+ },
+ "whisper-small.en-mlx|clean|False": {
+  "wer": 0.0206,
+  "jargon": 0.8646,
+  "lat_p50": 0.1775,
+  "lat_p90": 0.21,
+  "lat_20s": 0.392
+ },
+ "whisper-small.en-mlx|clean|True": {
+  "wer": 0.0064,
+  "jargon": 0.9792,
+  "lat_p50": 0.183,
+  "lat_p90": 0.203,
+  "lat_20s": 0.346
+ },
+ "whisper-small.en-mlx|noisy|False": {
+  "wer": 0.0271,
+  "jargon": 0.8125,
+  "lat_p50": 0.182,
+  "lat_p90": 0.198,
+  "lat_20s": 0.372
+ },
+ "whisper-small.en-mlx|noisy|True": {
+  "wer": 0.0142,
+  "jargon": 0.9479,
+  "lat_p50": 0.184,
+  "lat_p90": 0.206,
+  "lat_20s": 0.3715
+ },
+ "whisper-small.en-mlx|aac|False": {
+  "wer": 0.0206,
+  "jargon": 0.8646,
+  "lat_p50": 0.175,
+  "lat_p90": 0.198,
+  "lat_20s": 0.406
+ },
+ "whisper-small.en-mlx|aac|True": {
+  "wer": 0.009,
+  "jargon": 0.9688,
+  "lat_p50": 0.1835,
+  "lat_p90": 0.203,
+  "lat_20s": 0.3595
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "fps": 60,
+ "beats": [
+  {
+   "id": "s2b1",
+   "audio": "../../audio/s2b1.wav",
+   "duration": 7.813292
+  },
+  {
+   "id": "s2b2",
+   "audio": "../../audio/s2b2.wav",
+   "duration": 9.643583
+  },
+  {
+   "id": "s2b3",
+   "audio": "../../audio/s2b3.wav",
+   "duration": 7.040875
+  },
+  {
+   "id": "s2b4",
+   "audio": "../../audio/s2b4.wav",
+   "duration": 7.924583
+  },
+  {
+   "id": "s2b5",
+   "audio": "../../audio/s2b5.wav",
+   "duration": 8.687229
+  },
+  {
+   "id": "s2b6",
+   "audio": "../../audio/s2b6.wav",
+   "duration": 10.163313
+  },
+  {
+   "id": "s2b7",
+   "audio": "../../audio/s2b7.wav",
+   "duration": 9.232292
+  },
+  {
+   "id": "s2b8",
+   "audio": "../../audio/s2b8.wav",
+   "duration": 7.594979
+  },
+  {
+   "id": "s2b9",
+   "audio": "../../audio/s2b9.wav",
+   "duration": 11.025854
+  }
+ ]
+}

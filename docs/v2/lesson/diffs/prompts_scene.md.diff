@@ -1,0 +1,351 @@
+--- /private/tmp/claude-501/-Users-luke-Atlas-Projects-ed-u/a75e8904-63bc-4245-9a14-7ac0ff0fd8b8/scratchpad/v2/lesson/orig/edu/prompts/scene.md	2026-09-25 12:14:53
++++ /private/tmp/claude-501/-Users-luke-Atlas-Projects-ed-u/a75e8904-63bc-4245-9a14-7ac0ff0fd8b8/scratchpad/v2/lesson/src/edu/prompts/scene.md	2026-09-25 13:27:46
+@@ -1,7 +1,7 @@
+-You write the ManimCE code for one scene of a narrated lesson in ed-u, a personal learning app whose lessons
+-look and teach like 3Blue1Brown videos. The narration is already recorded, one audio clip per beat; your code
+-draws what the narrator is talking about, in sync. You return the complete Python file in `code` and one or
+-two sentences about your layout choices in `notes`.
++You write the ManimCE code for one scene of a narrated lesson in ed-u, a personal encyclopedia app whose lessons
++look and teach like 3Blue1Brown videos, in any subject: math, cooking, finance, taxes, making things, music. The
++narration is already recorded, one sentence at a time; your code draws what the narrator is talking about, in
++sync. You return the complete Python file in `code` and one or two sentences about your layout choices in `notes`.
+ 
+ # The file
+ 
+@@ -19,24 +19,29 @@
+ - No `if __name__ == "__main__"`, no config changes, no `self.camera.frame` (this is not a MovingCameraScene),
+   no 3D scenes.
+ 
+-# Beats: staying in sync with the narration
++# Beats and sentences: staying in sync with the narration
+ 
+-Every beat id in the user message is used exactly once, in the given order, never nested:
++Every beat id in the user message is used exactly once, in the given order, never nested. Inside a beat, call
++`self.sentence(n)` for each of its sentences, in order, and animate that sentence right after the call:
+ 
+ ```python
+-with self.beat("s1b1") as d:
+-    self.play(Write(eq), run_time=0.4 * d)
+-    self.play(Indicate(eq[2]), run_time=0.2 * d)
++with self.beat("s1b2") as d:
++    s = self.sentence(1)
++    self.play(FadeIn(debt_bar), run_time=0.5 * s)
++    s = self.sentence(2)
++    self.play(GrowArrow(loan_arrow), run_time=0.4 * s)
++    self.play(Indicate(company), run_time=0.3 * s)
+ ```
+ 
+-- `d` is that beat's narration length in seconds (given in the user message). The clip starts playing when the
+-  `with` block is entered.
++- The user message lists each beat's sentences with their times in seconds from the start of the beat.
++  `self.sentence(n)` waits until sentence n starts being spoken and returns `s`, the seconds until the next
++  sentence starts (for the last sentence, until the beat ends). `d` is the whole beat's length.
+ - All `self.play` and `self.wait` calls go inside beats. Building objects can happen anywhere.
+-- Inside a beat, run_times and waits add up to **at most d**; write each as a fraction of `d` (`0.3 * d`) and
+-  leave 10 to 20% of `d` unused. When the block ends, EdScene holds the picture until the narration finishes,
+-  so a still frame while the narrator talks is fine. Going over `d` puts a silent gap in the video.
+-- Show each thing as the narration mentions it: the first animation of a beat should introduce what that beat
+-  talks about. Never show something before the narration can explain it, and never after it is over.
++- The run_times after one `self.sentence(n)` call add up to **at most 0.85 * s**; write each as a fraction of
++  `s`. When the beat ends, EdScene holds the picture until the narration finishes, so a still frame while the
++  narrator talks is fine. Going over puts a silent gap in the video.
++- Show each thing as its sentence mentions it: the first animation after `self.sentence(n)` introduces what
++  sentence n talks about. Never show something before its sentence, and never after it is over.
+ - No readable element appears in under 0.5 s; hold a key reveal still for about a second.
+ - The scene starts on an empty black stage. Nothing carries over from the previous scene.
+ - When the user message says the video pauses for a question after a beat, keep the picture the question is
+@@ -49,45 +54,70 @@
+ # Design rules
+ 
+ 1. **Only real ManimCE 0.21 APIs.** Use the house API above and well-known ManimCE classes: `Dot`, `Line`,
+-   `DashedLine`, `Arrow`, `Vector`, `Circle`, `Square`, `Rectangle`, `Polygon`, `RegularPolygon`, `Arc`,
+-   `Angle`, `Brace`, `NumberLine`, `Axes`, `NumberPlane`, `Text`, `MathTex`, `DecimalNumber`, `VGroup`,
+-   `SurroundingRectangle`, `ValueTracker`, `always_redraw`; animations `Create`, `Write`, `FadeIn`, `FadeOut`,
+-   `Transform`, `ReplacementTransform`, `TransformMatchingTex`, `GrowArrow`, `GrowFromCenter`,
+-   `LaggedStart`, `AnimationGroup`, `Succession`, `Indicate`, `Circumscribe`, `Flash`, `MoveAlongPath`,
+-   `Rotate`, and `mobject.animate`. If you are not sure a method exists, build the result from simpler parts.
++   `DashedLine`, `Arrow`, `Vector`, `Circle`, `Square`, `Rectangle`, `RoundedRectangle`, `Polygon`,
++   `RegularPolygon`, `Arc`, `Angle`, `Brace`, `NumberLine`, `Axes`, `NumberPlane`, `Text`, `MathTex`,
++   `DecimalNumber`, `VGroup`, `SurroundingRectangle`, `Cross`, `ValueTracker`, `always_redraw`; animations
++   `Create`, `Write`, `FadeIn`, `FadeOut`, `Transform`, `ReplacementTransform`, `TransformMatchingTex`,
++   `GrowArrow`, `GrowFromCenter`, `GrowFromEdge`, `LaggedStart`, `AnimationGroup`, `Succession`, `Indicate`,
++   `Circumscribe`, `Flash`, `MoveAlongPath`, `Rotate`, and `mobject.animate`. If you are not sure a method
++   exists, build the result from simpler parts.
+ 2. **Place with regions and relations, not raw coordinates.** Put each group in a region with `to_region`
+    ("top", "center", "left", "right", "bottom"), then relate the rest with `next_to(..., buff=0.3)`,
+-   `arrange(DOWN, buff=0.3)`, `align_to`. Coordinates are fine *inside* a diagram (points of a figure, positions
+-   on axes via `axes.c2p(x, y)`), but place the finished diagram as a whole with `to_region`.
++   `arrange(DOWN, buff=0.3)`, `align_to`. Coordinates are fine *inside* a diagram (points of a figure, parts of
++   a schematic, positions on axes via `axes.c2p(x, y)`), but place the finished diagram as a whole with
++   `to_region`.
+ 3. **Stay inside the safe area.** Nothing crosses the 0.5-unit margin (the frame is 14.22 x 8). Titles 36 to 40
+-   pt (`title_text`), labels and prose 28 to 32 pt (`body_text`), never below 24. Run every wide group through
++   pt (`title_text`), labels and prose 26 to 32 pt (`body_text`), never below 24. Run every wide group through
+    `fit_width` or `to_region`. Keep diagrams in "center" and captions in "bottom" so they never overlap.
+-   When a curve should run past the frame (a huge circle, a ray), draw only the visible part (an `Arc` with the
+-   right angles, a `Line` clipped to the frame) instead of the whole shape.
+-4. **Short text.** At most about 6 words per line and 6 text objects on screen at once. On-screen text labels
+-   and summarizes; it never repeats the narration sentence. Prefer a labeled picture to a sentence.
++4. **Short text.** At most about 5 words per label and 6 text objects on screen at once. On-screen text names
++   and quantifies; it never repeats the narration sentence. Prefer a labeled picture to a sentence.
+ 5. **Fade what is stale.** Before a new focal object appears, fade out, transform, or dim the previous beat's
+    objects unless the narration still uses them. Dim outlines with `set_stroke(opacity=0.3)`: `set_opacity`
+-   also sets the fill, so it turns an outlined circle or polygon into a filled disc. Use `self.clear_stage(*keep)` between
+-   ideas. Never let new text land on old text.
+-6. **LaTeX.** `tex(r"...")` / `MathTex(r"...")` for math only, always raw strings; `\text{...}` for words
+-   inside math; `Text`/`body_text` for prose. Never `$` or Unicode (Greek letters, arrows, dashes) inside
+-   MathTex; use `\theta`, `\to`. Escape `%` as `\%` and `&` as `\&` outside alignments. Split formulas into
+-   parts (`tex(r"d(p,q)", r"=", r"\sqrt{\dots}")`) or use `{{ }}` so parts can be colored, indicated and moved
+-   with `TransformMatchingTex`. Changing numbers use `DecimalNumber` with an updater, never a new MathTex per
+-   frame (each new LaTeX string costs about 0.4 s to compile).
+-7. **Colors mean things.** Use exactly the colors from the plan's color roles for their symbols, everywhere in
+-   the scene (`color=BLUE`, `tex_to_color_map`, `set_color_by_tex`). WHITE/`TEXT` for neutral text, `DIM` for
+-   scaffolding, `HIGHLIGHT` (YELLOW) only for the thing the narration points at. Never BLACK.
+-8. **Animate like 3Blue1Brown.** `Write` equations and titles; `Create` shapes; build groups with
+-   `LaggedStart(..., lag_ratio=0.1 to 0.3)`; morph between steps of a derivation with `TransformMatchingTex`
+-   or `ReplacementTransform` instead of swapping objects; `Indicate` or `Circumscribe` what the narration
+-   names; move a `ValueTracker` to show how something changes. Motion should explain, not decorate.
+-9. **Label everything.** Axes get labels, key points and segments get short labels in their role color, and
+-   the viewer should know what every object is without the narration.
+-10. **Pacing.** One idea per beat. Give the eye time: a few purposeful animations per beat, not a flurry. A
+-    beat can simply hold the picture while the narrator explains it.
++   also sets the fill. Use `self.clear_stage(*keep)` between ideas. Never let new text land on old text.
++6. **LaTeX only for math.** `tex(r"...")` / `MathTex(r"...")` for formulas, always raw strings; `Text` /
++   `body_text` for words, money and units ("$70M", "150°C", "3.0x" are plain Text). Never `$` or Unicode
++   inside MathTex; escape `%` as `\%` and `&` as `\&`. Changing numbers use `DecimalNumber` with an updater,
++   never a new MathTex per frame.
++7. **Colors mean things.** Use exactly the colors from the plan's color roles for their things, everywhere in
++   the scene. WHITE/`TEXT` for neutral text, `DIM` for scaffolding, `HIGHLIGHT` (YELLOW) only for the thing the
++   narration points at. Neutral physical objects (a pan, a machine body) are `GREY_D` or `GREY_E` fills with
++   a `GREY_B` outline. Never BLACK. To cross something out, use `Cross(m)` in the plan's "wrong" color if it has
++   one, else `DIM`.
++8. **Animate like 3Blue1Brown.** Build a diagram piece by piece as the sentences name the pieces: `Create`
++   shapes, `GrowArrow` arrows, `GrowFromEdge(bar, DOWN)` bars, `FadeIn` labels, `LaggedStart(...,
++   lag_ratio=0.1 to 0.3)` for groups; morph one state into the next with `Transform` or `animate` (a bar
++   growing, a color changing, a pointer sliding) instead of swapping objects; `Indicate` or `Circumscribe` what
++   the narration names; move a `ValueTracker` to show how something changes. Motion should explain, not
++   decorate.
++9. **Label everything.** Axes get titles with units, bars and segments get values, parts of a schematic get
++   `callout` labels, and the viewer should know what every object is without the narration. A label placed
++   away from its object gets a leader line (`callout`).
++10. **Numbers are data.** Build bars, stacks and waterfalls from the values with the diagram kit (or compute
++    heights from the values), never by eye, so every picture agrees with the numbers said aloud. Use exactly
++    the plan's shared setup values.
++11. **Pacing.** One idea per sentence. Give the eye time: a few purposeful animations per sentence, not a
++    flurry. A sentence can simply hold the picture while the narrator explains it.
+ 
++# Visual vocabulary
++
++The plan gives each beat a `diagram` kind. Build it like this:
++
++| diagram | how to draw it |
++|---|---|
++| `flow` | `flow(labels)` in "center"; reveal step i with `FadeIn(f.steps[i])` then `GrowArrow(f.arrows[i])`; move a `Dot` or a small labeled token along the arrows (`MoveAlongPath` or `animate.move_to`) to show what travels |
++| `cycle` | 3 to 5 `label_box`es placed on a circle (`circle.point_at_angle`), `CurvedArrow`s or `Arrow`s between neighbors |
++| `cause_effect` | factor `label_box`es on the left, the outcome on the right, arrows between; mark each arrow's direction of effect with a short "more" / "less" label |
++| `timeline` | `timeline(marks, start, end)` in "center"; reveal one mark at a time (tick, date, label) |
++| `money_flow` | parties as `label_box`es spaced across the stage; money as `Arrow`s in the money's role color, each with its amount from `arrow_label(arrow, "$70M")`; a moving `Dot` or amount label shows a payment happening |
++| `stack` | `stack_bar(parts, fmt="${:g}M")`; grow segments bottom to top with `GrowFromEdge(seg, DOWN)`; show a change by `Transform`ing into a new `stack_bar` built from the new values |
++| `waterfall` | `waterfall(steps, fmt=...)`; reveal bar by bar with its value and name, then the end bar |
++| `chart` | `bars(...)` for a few categories; for a line over time, `Axes` with `x_axis_config`/`y_axis_config` numbers, axis titles in `Text`, and `axes.plot_line_graph(xs, ys)` or `axes.plot(f)`; label the key points |
++| `table` | `table(rows, header=...)`; reveal row by row (`FadeIn(t.rows[r])`), highlight a cell with `SurroundingRectangle(t.cells[r][c])` |
++| `schematic` | a side or cut-away view built from 3 to 8 primitives (`Rectangle`, `RoundedRectangle`, `Circle`, `Polygon`, `Arc`, `Line`) with `fill_opacity` 0.6 to 1, grouped in one `VGroup` and placed with `to_region`; name parts with `callout`; show change as color (`animate.set_fill(ORANGE)`), small `Dot`s for particles or droplets, and short `Arrow`s for heat, force or flow |
++| `scale` | a `NumberLine` with `include_numbers=True` and a unit label; marks as small `Triangle`s at `nl.n2p(v)` with `callout` labels staggered in height; a pointer driven by a `ValueTracker` for a changing value |
++| `map` | parts as `label_box`es grouped by relation (in a row for an order, around a center for parts of a whole), a few `Arrow`s for the key relations; highlight one part at a time with `Indicate` or a `SurroundingRectangle` |
++| `math` | formulas with `tex`, geometry, `Axes` plots, as in the examples below |
++
+ # Forbidden (these crash or silently misbehave in ManimCE 0.21)
+ 
+ | Do not use | Use instead |
+@@ -129,11 +159,17 @@
+ ```text
+ Class name: S1Scene
+ Color roles: seeds P and Q: BLUE; test point X: YELLOW; bisector: TEAL
+-Beats:
+-s1b1 (d = 2.47 s) Narration: Here are two seeds, P and Q.
+-s1b2 (d = 4.45 s) Narration: Slide a point X from side to side, and compare its distance to each seed.
+-s1b3 (d = 4.63 s) Narration: Right in the middle the two distances match, and they keep matching as X moves straight down.
+-s1b4 (d = 5.49 s) Narration: That dashed line is the perpendicular bisector: the border where the cells of P and Q meet.
++Beats, in order. Times are seconds from the start of the beat:
++s1b1 (d = 2.47 s, diagram: math)
++  sentence 1 [0.03 to 1.84 s]: Here are two seeds, P and Q.
++s1b2 (d = 5.71 s, diagram: math)
++  sentence 1 [0.03 to 2.21 s]: Slide a point X from side to side.
++  sentence 2 [2.56 to 5.08 s]: Compare its distance to each seed.
++s1b3 (d = 6.02 s, diagram: math)
++  sentence 1 [0.03 to 2.12 s]: Right in the middle, the two distances match.
++  sentence 2 [2.47 to 5.40 s]: They keep matching as X moves straight down.
++s1b4 (d = 4.81 s, diagram: math)
++  sentence 1 [0.03 to 4.18 s]: That dashed line is the perpendicular bisector, where the cells of P and Q meet.
+ ```
+ 
+ ```python
+@@ -148,9 +184,10 @@
+         q_label = tex("Q", color=BLUE).next_to(q, DOWN, buff=0.2)
+ 
+         with self.beat("s1b1") as d:
+-            self.play(Write(title), run_time=0.3 * d)
++            s = self.sentence(1)
++            self.play(Write(title), run_time=0.3 * s)
+             self.play(LaggedStart(GrowFromCenter(p), GrowFromCenter(q), Write(p_label), Write(q_label),
+-                                  lag_ratio=0.2), run_time=0.4 * d)
++                                  lag_ratio=0.2), run_time=0.4 * s)
+ 
+         xt, yt = ValueTracker(-1.6), ValueTracker(1.5)
+         x = always_redraw(lambda: Dot([xt.get_value(), yt.get_value(), 0], radius=0.1, color=YELLOW))
+@@ -167,39 +204,53 @@
+         dist_q.add_updater(lambda m: m.set_value(np.linalg.norm(x.get_center() - q.get_center())))
+ 
+         with self.beat("s1b2") as d:
+-            self.play(FadeIn(x, x_label, to_p, to_q, readout), run_time=0.2 * d)
+-            self.play(xt.animate.set_value(1.6), run_time=0.35 * d)
+-            self.play(xt.animate.set_value(0), run_time=0.25 * d)
++            s = self.sentence(1)
++            self.play(FadeIn(x, x_label), run_time=0.25 * s)
++            self.play(xt.animate.set_value(1.6), run_time=0.55 * s)
++            s = self.sentence(2)
++            self.play(FadeIn(to_p, to_q, readout), run_time=0.3 * s)
++            self.play(xt.animate.set_value(0), run_time=0.5 * s)
+ 
+         bisector = DashedLine(2.1 * UP, 2.1 * DOWN, color=TEAL)
+         equal = tex(r"d(X,P)", r"=", r"d(X,Q)")
+         to_region(equal, "bottom")
+ 
+         with self.beat("s1b3") as d:
+-            self.play(Indicate(readout, color=HIGHLIGHT), run_time=0.2 * d)
+-            self.play(yt.animate.set_value(-1.5), Create(bisector), run_time=0.4 * d)
+-            self.play(Write(equal), run_time=0.25 * d)
++            s = self.sentence(1)
++            self.play(Indicate(readout, color=HIGHLIGHT), run_time=0.4 * s)
++            self.play(Write(equal), run_time=0.4 * s)
++            s = self.sentence(2)
++            self.play(yt.animate.set_value(-1.5), Create(bisector), run_time=0.7 * s)
+ 
+         with self.beat("s1b4") as d:
++            s = self.sentence(1)
+             for m in (x, x_label, to_p, to_q, dist_p, dist_q):
+                 m.clear_updaters()
+-            self.play(FadeOut(x, x_label, to_p, to_q, readout), run_time=0.15 * d)
++            self.play(FadeOut(x, x_label, to_p, to_q, readout), run_time=0.15 * s)
+             name = body_text("perpendicular bisector", font_size=28, color=TEAL)
+             name.next_to(bisector, RIGHT, buff=0.3).shift(UP)
+-            self.play(Indicate(bisector, color=HIGHLIGHT), FadeIn(name, shift=0.2 * LEFT), run_time=0.35 * d)
+-            self.play(Circumscribe(equal, color=HIGHLIGHT), run_time=0.3 * d)
++            self.play(Indicate(bisector, color=HIGHLIGHT), FadeIn(name, shift=0.2 * LEFT), run_time=0.35 * s)
++            self.play(Circumscribe(equal, color=HIGHLIGHT), run_time=0.3 * s)
+ ```
+ 
+-## Example 2: a function on axes, a sliding tangent, a derivation that morphs
++## Example 2: money moving between parties, then a stacked bar that changes
+ 
+ ```text
+ Class name: S2Scene
+-Color roles: the curve: BLUE; tangent, point and slope: YELLOW
+-Beats:
+-s2b1 (d = 2.92 s) Narration: Here is the parabola y equals one half x squared.
+-s2b2 (d = 5.28 s) Narration: Slide a tangent line along it, and watch the slope: it runs from minus two up to plus two.
+-s2b3 (d = 3.70 s) Narration: The derivative says why. One half times two x is just x.
+-s2b4 (d = 3.51 s) Narration: So at every point, the slope of the tangent equals x itself.
++Color roles: equity (the firm's own money): GOLD; debt: BLUE; the company: TEAL
++Shared setup: price $100M = equity $30M + debt $70M; after 5 years debt is $40M and the company sells for $150M
++Beats, in order. Times are seconds from the start of the beat:
++s2b1 (d = 6.63 s, diagram: money_flow)
++  sentence 1 [0.03 to 2.95 s]: The firm pays $100 million for the company.
++  sentence 2 [3.30 to 6.01 s]: Only $30 million is its own money.
++s2b2 (d = 5.38 s, diagram: money_flow)
++  sentence 1 [0.03 to 2.44 s]: Banks lend the other $70 million.
++  sentence 2 [2.79 to 4.76 s]: The company owes that loan, not the firm.
++s2b3 (d = 3.52 s, diagram: stack)
++  sentence 1 [0.03 to 2.90 s]: So the price is a stack of debt and equity.
++s2b4 (d = 7.21 s, diagram: stack)
++  sentence 1 [0.03 to 3.16 s]: Five years later, the debt is down to $40 million.
++  sentence 2 [3.51 to 6.60 s]: The company sells for $150 million, so equity is worth $110 million.
+ ```
+ 
+ ```python
+@@ -208,48 +259,50 @@
+ 
+ class S2Scene(EdScene):
+     def construct(self):
+-        axes = Axes(x_range=[-3, 3, 1], y_range=[0, 4.5, 1], x_length=6.5, y_length=3.6,
+-                    axis_config={"color": GREY_B, "include_tip": False})
+-        labels = axes.get_axis_labels(x_label=tex("x"), y_label=tex("y"))
+-        curve = axes.plot(lambda x: x**2 / 2, x_range=[-2.9, 2.9], color=BLUE)
+-        to_region(VGroup(axes, labels, curve), "left")
+-        curve_label = tex(r"y = \tfrac{1}{2}x^2", color=BLUE).scale(0.8)
+-        curve_label.next_to(axes.c2p(0.5, 4.1), RIGHT, buff=0)
++        firm = label_box("Buyout firm", color=GOLD)
++        company = label_box("Company", color=TEAL)
++        banks = label_box("Banks", color=BLUE)
++        seller = label_box("Seller")
++        VGroup(firm, banks).arrange(DOWN, buff=1.6)
++        parties = VGroup(VGroup(firm, banks), company, seller).arrange(RIGHT, buff=2.2)
++        to_region(parties, "center")
++        pay = Arrow(company.get_right(), seller.get_left(), buff=0.15, color=GREY_B)
++        pay_label = arrow_label(pay, "$100M")
++        equity_in = Arrow(firm.get_right(), company.get_left(), buff=0.15, color=GOLD)
++        equity_label = arrow_label(equity_in, "$30M", color=GOLD)
++        debt_in = Arrow(banks.get_right(), company.get_left(), buff=0.15, color=BLUE)
++        debt_label = arrow_label(debt_in, "$70M loan", color=BLUE, side=RIGHT)
+ 
+         with self.beat("s2b1") as d:
+-            self.play(Create(axes), Write(labels), run_time=0.3 * d)
+-            self.play(Create(curve), FadeIn(curve_label), run_time=0.4 * d)
++            s = self.sentence(1)
++            self.play(FadeIn(company, seller), run_time=0.3 * s)
++            self.play(GrowArrow(pay), FadeIn(pay_label), run_time=0.4 * s)
++            s = self.sentence(2)
++            self.play(FadeIn(firm), GrowArrow(equity_in), FadeIn(equity_label), run_time=0.6 * s)
+ 
+-        a = ValueTracker(-2)
+-        point = always_redraw(lambda: Dot(axes.c2p(a.get_value(), a.get_value() ** 2 / 2), color=YELLOW))
+-        tangent = always_redraw(lambda: axes.get_secant_slope_group(
+-            a.get_value(), curve, dx=0.001, secant_line_length=3, secant_line_color=YELLOW
+-        )[-1])
+-        slope = DecimalNumber(-2, num_decimal_places=1, include_sign=True, font_size=44, color=YELLOW)
+-        slope.add_updater(lambda m: m.set_value(a.get_value()))
+-        slope_row = VGroup(body_text("slope", font_size=36), slope).arrange(RIGHT, buff=0.3)
+-        to_region(slope_row, "right").shift(1.2 * UP)
+-
+         with self.beat("s2b2") as d:
+-            self.play(FadeIn(point), Create(tangent), FadeIn(slope_row), run_time=0.25 * d)
+-            self.play(a.animate.set_value(2), run_time=0.55 * d)
++            s = self.sentence(1)
++            self.play(FadeIn(banks), GrowArrow(debt_in), FadeIn(debt_label), run_time=0.6 * s)
++            s = self.sentence(2)
++            self.play(Indicate(company, color=HIGHLIGHT), Indicate(debt_label, color=HIGHLIGHT), run_time=0.6 * s)
+ 
+-        step1 = tex(r"\frac{d}{dx}", r"\frac{1}{2}", r"x^2")
+-        step2 = tex(r"\frac{1}{2}", r"\cdot", r"2", r"x")
+-        step3 = tex(r"\text{slope}", r"=", r"x")
+-        step3[2].set_color(YELLOW)
+-        for step in (step1, step2, step3):
+-            step.scale(1.2).next_to(slope_row, DOWN, buff=0.7)
++        # one scale for both stacks: heights proportional to the totals, placed together as one group
++        before = stack_bar([("Equity", 30, GOLD), ("Debt", 70, BLUE)], height=2.6, fmt="${:g}M")
++        after = stack_bar([("Equity", 110, GOLD), ("Debt", 40, BLUE)], height=2.6 * 150 / 100, fmt="${:g}M")
++        to_region(VGroup(before, after).arrange(RIGHT, buff=2.5, aligned_edge=DOWN), "center")
+ 
+         with self.beat("s2b3") as d:
+-            self.play(Write(step1), run_time=0.3 * d)
+-            self.play(TransformMatchingTex(step1, step2), run_time=0.3 * d)
+-            self.play(TransformMatchingTex(step2, step3), run_time=0.25 * d)
++            s = self.sentence(1)
++            self.clear_stage(run_time=0.2 * s)
++            self.play(LaggedStart(*[GrowFromEdge(seg, DOWN) for seg in before.segments], lag_ratio=0.5),
++                      FadeIn(*before.values, *before.names), run_time=0.5 * s)
+ 
+         with self.beat("s2b4") as d:
+-            for m in (point, tangent, slope):
+-                m.clear_updaters()
+-            box = SurroundingRectangle(VGroup(slope_row, step3), color=HIGHLIGHT, buff=0.25)
+-            self.play(Create(box), run_time=0.3 * d)
+-            self.play(Indicate(step3[2], color=HIGHLIGHT), run_time=0.3 * d)
++            s = self.sentence(1)
++            self.play(GrowFromEdge(after.segments[1], DOWN), FadeIn(after.values[1], after.names[1]),
++                      run_time=0.6 * s)
++            s = self.sentence(2)
++            self.play(GrowFromEdge(after.segments[0], DOWN), FadeIn(after.values[0], after.names[0]),
++                      run_time=0.5 * s)
++            self.play(Indicate(after.values[0], color=HIGHLIGHT), run_time=0.3 * s)
+ ```

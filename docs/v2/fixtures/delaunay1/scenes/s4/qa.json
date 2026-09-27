@@ -1,0 +1,16 @@
+{
+ "issues": [
+  {
+   "beat_id": "s4b8",
+   "severity": "nice_to_have",
+   "problem": "In the final inverted state, the three GREY_B zigzag springs almost lie on top of each other. The base spring's teeth interleave with the two short springs' teeth, so it is hard to see three distinct springs or that the tip is now below the base. The red fill also renders as a curved lens instead of a straight-edged triangle.",
+   "fix": "Reduce the zigzag amplitude, or draw the base spring with a smaller amplitude on the opposite side, so the three springs stay visually separate. Rebuild the fill each frame as a Polygon from the current three vertex positions, using an updater, instead of letting it interpolate into a curved shape."
+  },
+  {
+   "beat_id": "s4b5",
+   "severity": "nice_to_have",
+   "problem": "The two '36.9\u00b0' labels sit near the middle of triangles ABD and CBD, far from the small arcs at A and C, so it is unclear which angles they label.",
+   "fix": "Place each '36.9\u00b0' label just inside its arc, next to vertex A and vertex C. For example, position it along the angle bisector at about 1.5 times the arc radius."
+  }
+ ]
+}

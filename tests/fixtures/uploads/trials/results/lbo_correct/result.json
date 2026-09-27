@@ -1,0 +1,133 @@
+{
+ "score": 1.0,
+ "passed": true,
+ "items": [
+  {
+   "id": "exit_equity",
+   "kind": "numeric",
+   "description": "Exit equity value ($m)",
+   "verdict": "met",
+   "source": "numbers",
+   "evidence": "524.3",
+   "rationale": "Within tolerance.",
+   "counted": true,
+   "checked_by": "code"
+  },
+  {
+   "id": "moic",
+   "kind": "numeric",
+   "description": "MOIC (x)",
+   "verdict": "met",
+   "source": "numbers",
+   "evidence": "2.62x",
+   "rationale": "Within tolerance.",
+   "counted": true,
+   "checked_by": "code"
+  },
+  {
+   "id": "irr_pct",
+   "kind": "numeric",
+   "description": "IRR (%)",
+   "verdict": "met",
+   "source": "numbers",
+   "evidence": "21.3%",
+   "rationale": "Within tolerance.",
+   "counted": true,
+   "checked_by": "code"
+  },
+  {
+   "id": "ebitda_growth_value",
+   "kind": "numeric",
+   "description": "Equity value created by EBITDA growth ($m)",
+   "verdict": "met",
+   "source": "numbers",
+   "evidence": "201.3",
+   "rationale": "Within tolerance.",
+   "counted": true,
+   "checked_by": "code"
+  },
+  {
+   "id": "delev_share_pct",
+   "kind": "numeric",
+   "description": "Share of value created from deleveraging (%)",
+   "verdict": "met",
+   "source": "numbers",
+   "evidence": "37.9",
+   "rationale": "Within tolerance.",
+   "counted": true,
+   "checked_by": "code"
+  },
+  {
+   "id": "bridge_components",
+   "kind": "required",
+   "description": "Presents an equity bridge with three components (EBITDA growth, multiple change stated as zero, and deleveraging/debt paydown) that together account for the move from entry equity to exit equity.",
+   "verdict": "met",
+   "source": "text",
+   "evidence": "the multiple stays at 10x, so the multiple contributes nothing",
+   "rationale": "The answer names all three parts, with multiple change as zero, EBITDA growth as 201.3 and paydown as 123.1, and they take the 200 of entry equity to the 524.3 of exit equity.",
+   "counted": true,
+   "checked_by": "model"
+  },
+  {
+   "id": "leverage_amplification",
+   "kind": "required",
+   "description": "Explains that the equity is only a fraction (40%) of EV, so a modest rise in EV plus debt repaid from cash flow becomes a large percentage gain on the smaller equity base. In other words, gains accrue to equity while the debt claim shrinks.",
+   "verdict": "met",
+   "source": "text",
+   "evidence": "the sponsor only put in 200 of equity (40% of EV), and every dollar of EV growth accrues to equity because the lenders' claim is fixed",
+   "rationale": "It explains that equity is a small 40% slice that gets all the EV growth, and that paydown 'moves straight to equity' as the debt claim shrinks.",
+   "counted": true,
+   "checked_by": "model"
+  },
+  {
+   "id": "irr_compounding",
+   "kind": "required",
+   "description": "States that IRR is the compound annual rate (MOIC^(1/5) − 1, or equivalent), which is lower than the simple average (MOIC − 1)/5 because returns compound.",
+   "verdict": "met",
+   "source": "text",
+   "evidence": "because IRR is a compound rate: 1.213^5 = 2.62, and compounding needs a lower annual rate than a simple average to reach the same multiple",
+   "rationale": "It says IRR is the compound annual rate and explains why it is below (MOIC−1)/5.",
+   "counted": true,
+   "checked_by": "model"
+  },
+  {
+   "id": "mc_ev_moic",
+   "kind": "misconception",
+   "description": "Computes or describes MOIC as exit EV divided by entry EV (or uses enterprise value instead of equity as the return base).",
+   "verdict": "not_met",
+   "source": "",
+   "evidence": "",
+   "rationale": "MOIC is calculated on equity (524.3 over 200), not on EV.",
+   "counted": true,
+   "checked_by": "model"
+  },
+  {
+   "id": "mc_debt_not_subtracted",
+   "kind": "misconception",
+   "description": "Treats exit EV as the sponsor's proceeds without subtracting the debt still outstanding at exit, or ignores the paydown by subtracting the full entry debt.",
+   "verdict": "not_met",
+   "source": "",
+   "evidence": "",
+   "rationale": "Exit equity subtracts the remaining debt of 176.9 after paydown, as shown in the text and in cell B15.",
+   "counted": true,
+   "checked_by": "model"
+  },
+  {
+   "id": "mc_simple_irr",
+   "kind": "misconception",
+   "description": "Claims or uses IRR = (MOIC − 1) / years.",
+   "verdict": "not_met",
+   "source": "",
+   "evidence": "",
+   "rationale": "The simple average of 32% appears only as a contrast, and the answer explicitly rejects it as the IRR.",
+   "counted": true,
+   "checked_by": "model"
+  }
+ ],
+ "feedback": "This is strong work. All five numbers are correct, and your spreadsheet builds the debt schedule year by year the right way. Your answer covers the full bridge: 200 of equity, plus 201.3 from EBITDA growth, plus 0 from the multiple, plus 123.1 from paydown, gives 524.3. It also explains why a 40% equity slice turns modest EV growth into a 2.62x return. It correctly explains that IRR is a compound rate and so sits below the 32% simple average. One small way to sharpen it: set EV growth (701/500 ≈ 1.4x) directly beside the 2.62x equity multiple, so the reader can see the size of the amplification.",
+ "next_step": "Move on to the next assignment. You could also try the model with an exit multiple of 9x to see how the same leverage makes a loss bigger.",
+ "submission_notes": [],
+ "addressed_to_grader": false,
+ "model_called": true,
+ "seconds": 30.54
+}

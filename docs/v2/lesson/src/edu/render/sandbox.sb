@@ -1,0 +1,8 @@
+(version 1)
+(allow default)
+(deny network*)
+(deny file-write*)
+(allow file-write* (subpath "{scene_dir}") (subpath "/private/var/folders") (literal "/dev/null") (literal "/dev/tty"))
+(deny file-read* (subpath "{home}/.ssh") (subpath "{home}/.config") (subpath "{home}/.aws") (regex #"\.env$") (regex #"/\.env[^/]*$"))
+(deny process-exec*)
+(allow process-exec* (literal "{python}") (literal "{python_real}") (subpath "{tex_bin}") (subpath "{tex_real}"))

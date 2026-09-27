@@ -1,0 +1,93 @@
+/* The mic control (MicButton and the lesson tutor's mic): a 32px ghost circle. --lvl (0-1) is the live input level. */
+.mic-control {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+
+.mic {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: none;
+  color: var(--text-2);
+  touch-action: none;
+  transition:
+    background-color 0.15s var(--ease-out),
+    border-color 0.15s var(--ease-out),
+    color 0.15s var(--ease-out),
+    box-shadow 0.06s linear;
+}
+
+.mic svg {
+  width: 16px;
+  height: 16px;
+}
+
+.mic:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  color: var(--text);
+}
+
+.mic:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.mic.is-rec {
+  background: var(--red);
+  border-color: transparent;
+  color: var(--ink);
+  box-shadow: 0 0 0 calc(2px + var(--lvl, 0) * 8px) color-mix(in srgb, var(--red) 22%, transparent);
+}
+
+.mic.is-busy:disabled {
+  opacity: 1;
+}
+
+.mic__spinner {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid color-mix(in srgb, var(--yellow) 25%, transparent);
+  border-top-color: var(--yellow);
+  border-radius: 50%;
+  animation: mic-spin 0.8s linear infinite;
+}
+
+@keyframes mic-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mic__spinner {
+    animation-duration: 2.4s;
+  }
+}
+
+.mic-note {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  z-index: 5;
+  width: max-content;
+  max-width: 260px;
+  padding: 6px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 1.4;
+  box-shadow: var(--shadow-slab);
+}
+
+.mic-note.is-below {
+  top: calc(100% + 8px);
+  bottom: auto;
+}

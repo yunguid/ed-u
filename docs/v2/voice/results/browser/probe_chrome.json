@@ -1,0 +1,60 @@
+{
+ "browser": "chrome",
+ "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.0.0 Safari/537.36",
+ "secureContext": true,
+ "hasMediaRecorder": true,
+ "hasGetUserMedia": true,
+ "supported": {
+  "audio/webm;codecs=opus": true,
+  "audio/webm": true,
+  "audio/ogg;codecs=opus": false,
+  "audio/mp4": true,
+  "audio/mp4;codecs=mp4a.40.2": true,
+  "audio/mp4;codecs=opus": true,
+  "audio/aac": false,
+  "audio/wav": false,
+  "audio/mpeg": false
+ },
+ "picked": "audio/webm;codecs=opus",
+ "audioContextState": "suspended",
+ "synthetic": {
+  "mimeBeforeStart": "",
+  "stopAt": 623.8000000044703,
+  "stopToBlobMs": 1,
+  "mimeAfterStart": "audio/webm;codecs=opus",
+  "blobType": "audio/webm;codecs=opus",
+  "bytes": 110
+ },
+ "getUserMediaMs": 34,
+ "trackSettings": {
+  "autoGainControl": true,
+  "channelCount": 1,
+  "deviceId": "default",
+  "echoCancellation": true,
+  "groupId": "097f3f43898762e450475e3fcdde394e11f4270d1b799eff52283b580a9f5dc7",
+  "latency": 0.01,
+  "noiseSuppression": true,
+  "sampleRate": 48000,
+  "sampleSize": 16,
+  "voiceIsolation": false
+ },
+ "mic": {
+  "mimeBeforeStart": "audio/webm;codecs=opus",
+  "stopAt": 9959.5,
+  "stopToBlobMs": 1,
+  "mimeAfterStart": "audio/webm;codecs=opus",
+  "blobType": "audio/webm;codecs=opus",
+  "bytes": 140506
+ },
+ "transcribe": {
+  "text": "hold on, D is outside the triangle. so why does that triangle fail? I thought the rule was about points inside the triangle.",
+  "speech": true,
+  "voiced_s": 7.5,
+  "audio_s": 9.3,
+  "bytes": 140506,
+  "mime": "audio/webm;codecs=opus",
+  "decode_gate_s": 0.064,
+  "stt_s": 0.175
+ },
+ "transcribeRoundTripMs": 243
+}

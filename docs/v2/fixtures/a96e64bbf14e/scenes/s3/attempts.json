@@ -1,0 +1,62 @@
+[
+ {
+  "attempt": 1,
+  "stage": "codegen",
+  "error_category": null,
+  "error_tail": "",
+  "issues": []
+ },
+ {
+  "attempt": 1,
+  "stage": "probe",
+  "error_category": "layout",
+  "error_tail": "The dry run found these problems; fix every must_fix:\n- [nice_to_have] s3b4 off_frame: t=24.53s: Line spans x[-1.95, 1.95] y[-3.90, 3.90], 0.40 beyond the safe area x[-6.61, 6.61] y[-3.50, 3.50]. Shrink it (fit_width/to_region) or move it inside.\n- [must_fix] s3b5 off_frame: t=36.83s: Circle spans x[-5.16, 1.16] y[-4.16, 2.16], 0.66 beyond the safe area x[-6.61, 6.61] y[-3.50, 3.50]. Shrink it (fit_width/to_region) or move it inside.",
+  "issues": [
+   {
+    "kind": "off_frame",
+    "beat_id": "s3b4",
+    "objects": [
+     "Line"
+    ],
+    "detail": "t=24.53s: Line spans x[-1.95, 1.95] y[-3.90, 3.90], 0.40 beyond the safe area x[-6.61, 6.61] y[-3.50, 3.50]. Shrink it (fit_width/to_region) or move it inside.",
+    "severity": "nice_to_have"
+   },
+   {
+    "kind": "off_frame",
+    "beat_id": "s3b5",
+    "objects": [
+     "Circle"
+    ],
+    "detail": "t=36.83s: Circle spans x[-5.16, 1.16] y[-4.16, 2.16], 0.66 beyond the safe area x[-6.61, 6.61] y[-3.50, 3.50]. Shrink it (fit_width/to_region) or move it inside.",
+    "severity": "must_fix"
+   }
+  ]
+ },
+ {
+  "attempt": 2,
+  "stage": "render",
+  "error_category": null,
+  "error_tail": "",
+  "issues": []
+ },
+ {
+  "attempt": 2,
+  "stage": "frame_qa",
+  "error_category": null,
+  "error_tail": "",
+  "issues": [
+   {
+    "beat_id": "s3b5",
+    "severity": "nice_to_have",
+    "problem": "The blue radius segment used to draw the circle is still visible at the end of the beat, running from A down-left to the arc end, and it passes through the 'A' label.",
+    "fix": "Fade out the moving radius segment once the circle is complete, or move the A label to the upper-left of the dot so the segment does not cross it."
+   },
+   {
+    "beat_id": "s3b6",
+    "severity": "nice_to_have",
+    "problem": "Both circles have large missing wedges inside the frame, not just a small clip at the edge. The blue circle is open at the bottom between about x=-4.1 and x=0, and the gold circle is open at the top between about x=0 and x=4.1. This makes them look like partial arcs rather than full compass circles. The same gaps remain in s3b7.",
+    "fix": "Draw each Circle(radius=sqrt(10)) in full and let the frame edge clip it, or trim only the part that actually leaves the frame (|y| > 4)."
+   }
+  ]
+ }
+]

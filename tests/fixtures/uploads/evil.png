@@ -1,0 +1,1 @@
+<html><script>fetch('/api/nodes/1',{method:'DELETE'})</script></html>

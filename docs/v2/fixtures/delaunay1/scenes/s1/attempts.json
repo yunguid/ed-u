@@ -1,0 +1,37 @@
+[
+ {
+  "attempt": 1,
+  "stage": "codegen",
+  "error_category": null,
+  "error_tail": "",
+  "issues": []
+ },
+ {
+  "attempt": 1,
+  "stage": "probe",
+  "error_category": "python",
+  "error_tail": "The dry run raised a python error. End of the output:\nTraceback (most recent call last):\n  File \"probe_runner.py\", line 353, in main\n    scene.render()\n  File \"manim/scene/scene.py\", line 259, in render\n    self.construct()\n  File \"scene.py\", line 129, in construct\n    t = math.atan2(1, 3)\n        ^^^^\nNameError: name 'math' is not defined. Did you forget to import 'math'",
+  "issues": []
+ },
+ {
+  "attempt": 2,
+  "stage": "render",
+  "error_category": null,
+  "error_tail": "",
+  "issues": []
+ },
+ {
+  "attempt": 2,
+  "stage": "frame_qa",
+  "error_category": null,
+  "error_tail": "",
+  "issues": [
+   {
+    "beat_id": "s1b6",
+    "severity": "nice_to_have",
+    "problem": "The strike-through line on the bottom caption 'any triangulation works' is thick, has the same GREY_B color as the text, and runs through the middle of the lowercase letters. The words are hard to read at a glance.",
+    "fix": "Draw the strike-through line thinner (stroke_width about 2), in a contrasting color such as RED, and slightly above the text's vertical center, or lower its opacity. This keeps the words readable while they are crossed out."
+   }
+  ]
+ }
+]

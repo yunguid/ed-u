@@ -1,0 +1,382 @@
+{
+ "title": "Your Roth vs Traditional 401(k) Decision Memo",
+ "level": "project",
+ "task": "You're 30, single, living in California, earning about $150,000, and your 401(k) offers both Roth and traditional contributions. In this project you work out the numbers behind the choice and write a **one-page decision memo** to yourself.\n\n### Part 1: Your tax rate today\nUse the approximate 2026 federal brackets for single filers in `federal_brackets_2026_single.md` and the data table.\n1. Work out your federal taxable income: salary minus the standard deduction. Leave the 401(k) out of this step.\n2. Work out your federal income tax. Then find your **federal effective (average) rate**, which is federal tax ÷ salary.\n3. Find your **combined marginal rate now**: your top federal bracket rate plus California's 9.3% marginal rate. Check that a $20,000 traditional contribution would not push you below the 24% federal bracket. If it did, part of the deduction would save less.\n\n### Part 2: Compare options with the same after-tax cost\nYou're choosing between two options that cost you the same take-home pay today:\n- **Traditional:** you contribute $20,000 pre-tax. It grows for 35 years at 7% a year. Every dollar you withdraw is taxed at your marginal rate in retirement.\n- **Roth:** you give up the same take-home pay, so you contribute $20,000 × (1 − your marginal rate now) as Roth. It grows the same way and comes out tax-free.\n\nWork out the after-tax value at 65 of the Roth option. Then work out the after-tax value of the traditional option in each of three retirement scenarios:\n\n| Scenario | Federal marginal in retirement | State marginal in retirement |\n|---|---|---|\n| A: retire in California | 22% | 8% |\n| B: move to a state with no income tax | 22% | 0% |\n| C: tax rates rise, you stay in CA | 28% | 9.3% |\n\n### Part 3: Write the memo (one page, as PDF, .md or .docx)\nYour memo must include:\n- **Your numbers:** the marginal rate and the effective rate from Part 1, plus a small table of your Part 2 results.\n- **The decision rule** in one sentence: what has to be true for traditional to beat Roth, and what happens when the two rates are equal.\n- **At least two non-rate factors.** Examples: required minimum distributions, tax diversification (having both taxed and tax-free money to draw from), the risk that tax law changes, where you expect to live, and the fact that a Roth dollar shelters more under the same contribution limit.\n- **A recommendation:** all traditional, all Roth, or a stated split. Give your reasoning and at least one event that would make you revisit it, such as a raise, a move or a tax-law change.\n\nYou can use your real salary, contribution or plans in the memo. The numeric answers below use the baseline data.",
+ "why_it_matters": "You make the Roth-or-traditional choice with every paycheck for the next 35 years. Comparing the right tax rates, and not assuming tax-free withdrawals are always better, can change your after-tax savings by tens of thousands of dollars. Because California's state tax is high, the choice depends a lot on where you retire.",
+ "estimated_minutes": 90,
+ "materials": [
+  "Spreadsheet app or calculator",
+  "A word processor or text editor for the one-page memo",
+  "Optional: your latest pay stub or 401(k) plan summary"
+ ],
+ "data": [
+  {
+   "name": "salary",
+   "label": "Gross salary",
+   "value": 150000.0,
+   "unit": "USD"
+  },
+  {
+   "name": "std_deduction",
+   "label": "Federal standard deduction, single (approx. 2026)",
+   "value": 16100.0,
+   "unit": "USD"
+  },
+  {
+   "name": "b1_rate",
+   "label": "Federal 10% bracket rate",
+   "value": 0.1,
+   "unit": "fraction"
+  },
+  {
+   "name": "b1_top",
+   "label": "Top of 10% bracket (taxable income)",
+   "value": 12400.0,
+   "unit": "USD"
+  },
+  {
+   "name": "b2_rate",
+   "label": "Federal 12% bracket rate",
+   "value": 0.12,
+   "unit": "fraction"
+  },
+  {
+   "name": "b2_top",
+   "label": "Top of 12% bracket (taxable income)",
+   "value": 50400.0,
+   "unit": "USD"
+  },
+  {
+   "name": "b3_rate",
+   "label": "Federal 22% bracket rate",
+   "value": 0.22,
+   "unit": "fraction"
+  },
+  {
+   "name": "b3_top",
+   "label": "Top of 22% bracket (taxable income)",
+   "value": 105700.0,
+   "unit": "USD"
+  },
+  {
+   "name": "b4_rate",
+   "label": "Federal 24% bracket rate (applies up to $201,775)",
+   "value": 0.24,
+   "unit": "fraction"
+  },
+  {
+   "name": "ca_marginal_now",
+   "label": "California marginal rate now (9.3%)",
+   "value": 0.093,
+   "unit": "fraction"
+  },
+  {
+   "name": "contribution",
+   "label": "Traditional contribution (pre-tax)",
+   "value": 20000.0,
+   "unit": "USD"
+  },
+  {
+   "name": "growth_rate",
+   "label": "Annual investment return (7%)",
+   "value": 0.07,
+   "unit": "fraction"
+  },
+  {
+   "name": "years",
+   "label": "Years until withdrawal (age 30 to 65)",
+   "value": 35.0,
+   "unit": "years"
+  },
+  {
+   "name": "fed_ret_a",
+   "label": "Scenario A federal marginal in retirement (22%)",
+   "value": 0.22,
+   "unit": "fraction"
+  },
+  {
+   "name": "state_ret_a",
+   "label": "Scenario A state marginal in retirement (8%)",
+   "value": 0.08,
+   "unit": "fraction"
+  },
+  {
+   "name": "fed_ret_b",
+   "label": "Scenario B federal marginal in retirement (22%)",
+   "value": 0.22,
+   "unit": "fraction"
+  },
+  {
+   "name": "state_ret_b",
+   "label": "Scenario B state marginal in retirement (0%)",
+   "value": 0.0,
+   "unit": "fraction"
+  },
+  {
+   "name": "fed_ret_c",
+   "label": "Scenario C federal marginal in retirement (28%)",
+   "value": 0.28,
+   "unit": "fraction"
+  },
+  {
+   "name": "state_ret_c",
+   "label": "Scenario C state marginal in retirement (9.3%)",
+   "value": 0.093,
+   "unit": "fraction"
+  }
+ ],
+ "steps": [
+  {
+   "name": "taxable_income",
+   "label": "Federal taxable income",
+   "expr": "salary - std_deduction",
+   "unit": "USD"
+  },
+  {
+   "name": "fed_tax",
+   "label": "Federal income tax",
+   "expr": "b1_rate*b1_top + b2_rate*(b2_top - b1_top) + b3_rate*(b3_top - b2_top) + b4_rate*(taxable_income - b3_top)",
+   "unit": "USD"
+  },
+  {
+   "name": "fed_effective_rate",
+   "label": "Federal effective rate (tax / salary)",
+   "expr": "fed_tax / salary",
+   "unit": "fraction"
+  },
+  {
+   "name": "taxable_after_trad",
+   "label": "Taxable income after $20k traditional contribution (check: still above 22% bracket top)",
+   "expr": "taxable_income - contribution",
+   "unit": "USD"
+  },
+  {
+   "name": "marginal_now",
+   "label": "Combined marginal rate now",
+   "expr": "b4_rate + ca_marginal_now",
+   "unit": "fraction"
+  },
+  {
+   "name": "growth_factor",
+   "label": "Growth factor over 35 years",
+   "expr": "(1 + growth_rate) ** years",
+   "unit": "x"
+  },
+  {
+   "name": "trad_pretax_balance",
+   "label": "Traditional balance at 65 (pre-tax)",
+   "expr": "contribution * growth_factor",
+   "unit": "USD"
+  },
+  {
+   "name": "roth_contribution",
+   "label": "Roth contribution with equal after-tax cost",
+   "expr": "contribution * (1 - marginal_now)",
+   "unit": "USD"
+  },
+  {
+   "name": "roth_value",
+   "label": "Roth after-tax value at 65",
+   "expr": "roth_contribution * growth_factor",
+   "unit": "USD"
+  },
+  {
+   "name": "rate_a",
+   "label": "Scenario A combined retirement rate",
+   "expr": "fed_ret_a + state_ret_a",
+   "unit": "fraction"
+  },
+  {
+   "name": "trad_value_a",
+   "label": "Traditional after-tax value, scenario A",
+   "expr": "trad_pretax_balance * (1 - rate_a)",
+   "unit": "USD"
+  },
+  {
+   "name": "rate_b",
+   "label": "Scenario B combined retirement rate",
+   "expr": "fed_ret_b + state_ret_b",
+   "unit": "fraction"
+  },
+  {
+   "name": "trad_value_b",
+   "label": "Traditional after-tax value, scenario B",
+   "expr": "trad_pretax_balance * (1 - rate_b)",
+   "unit": "USD"
+  },
+  {
+   "name": "rate_c",
+   "label": "Scenario C combined retirement rate",
+   "expr": "fed_ret_c + state_ret_c",
+   "unit": "fraction"
+  },
+  {
+   "name": "trad_value_c",
+   "label": "Traditional after-tax value, scenario C",
+   "expr": "trad_pretax_balance * (1 - rate_c)",
+   "unit": "USD"
+  },
+  {
+   "name": "roth_advantage_c",
+   "label": "Roth minus traditional, scenario C",
+   "expr": "roth_value - trad_value_c",
+   "unit": "USD"
+  }
+ ],
+ "provided_files": [
+  {
+   "filename": "federal_brackets_2026_single.md",
+   "media_type": "text/markdown",
+   "content": "# Approximate 2026 federal income tax brackets, single filer\n\nApply these to **taxable income**: gross income minus the standard deduction and any pre-tax deductions.\n\n| Rate | Taxable income from | to |\n|---|---|---|\n| 10% | $0 | $12,400 |\n| 12% | $12,400 | $50,400 |\n| 22% | $50,400 | $105,700 |\n| 24% | $105,700 | $201,775 |\n| 32% | $201,775 | $256,225 |\n| 35% | $256,225 | $640,600 |\n| 37% | above $640,600 | |\n\nStandard deduction (single): about $16,100.\n\nCalifornia: a single filer with roughly $150k of income has a 9.3% marginal state rate.\n\nNote: traditional 401(k) contributions reduce federal and CA income tax. They do **not** reduce Social Security/Medicare (FICA) tax. Check current IRS and FTB figures before acting on your memo.\n"
+  }
+ ],
+ "numeric_fields": [
+  {
+   "id": "fed_effective",
+   "label": "Federal effective (average) rate",
+   "unit": "%",
+   "expected_expr": "fed_effective_rate * 100",
+   "rel_tol": 0.0,
+   "abs_tol": 0.3,
+   "weight": 1.0,
+   "critical": false
+  },
+  {
+   "id": "marginal_now",
+   "label": "Combined marginal rate now (federal + CA)",
+   "unit": "%",
+   "expected_expr": "marginal_now * 100",
+   "rel_tol": 0.0,
+   "abs_tol": 0.15,
+   "weight": 2.0,
+   "critical": true
+  },
+  {
+   "id": "roth_value",
+   "label": "Roth option after-tax value at 65",
+   "unit": "USD",
+   "expected_expr": "roth_value",
+   "rel_tol": 0.01,
+   "abs_tol": 0.0,
+   "weight": 2.0,
+   "critical": false
+  },
+  {
+   "id": "trad_a",
+   "label": "Traditional after-tax value at 65, scenario A",
+   "unit": "USD",
+   "expected_expr": "trad_value_a",
+   "rel_tol": 0.01,
+   "abs_tol": 0.0,
+   "weight": 1.0,
+   "critical": false
+  },
+  {
+   "id": "trad_b",
+   "label": "Traditional after-tax value at 65, scenario B",
+   "unit": "USD",
+   "expected_expr": "trad_value_b",
+   "rel_tol": 0.01,
+   "abs_tol": 0.0,
+   "weight": 1.0,
+   "critical": false
+  },
+  {
+   "id": "roth_adv_c",
+   "label": "Roth advantage in scenario C (Roth minus traditional)",
+   "unit": "USD",
+   "expected_expr": "roth_advantage_c",
+   "rel_tol": 0.03,
+   "abs_tol": 0.0,
+   "weight": 1.0,
+   "critical": false
+  }
+ ],
+ "text_prompt": "In 3-5 sentences, sum up your memo: your recommendation (traditional, Roth or a split), the rate comparison it rests on, and the main non-rate factor that shaped it.",
+ "text_required": true,
+ "uploads": [
+  {
+   "id": "memo",
+   "label": "One-page decision memo (PDF, .md or .docx)",
+   "kinds": [
+    "pdf",
+    "text"
+   ],
+   "required": true,
+   "max_files": 1
+  },
+  {
+   "id": "model",
+   "label": "Optional: your spreadsheet model",
+   "kinds": [
+    "spreadsheet"
+   ],
+   "required": false,
+   "max_files": 1
+  }
+ ],
+ "rubric": [
+  {
+   "id": "decision_rule",
+   "kind": "required",
+   "description": "States the decision rule: traditional beats Roth when the marginal rate on retirement withdrawals is lower than today's combined marginal rate, and Roth wins when it is higher. The two are equivalent when the rates are equal, because the same tax factor multiplies the same growth either way.",
+   "evidence": "any",
+   "weight": 3.0,
+   "critical": true
+  },
+  {
+   "id": "equal_cost",
+   "kind": "required",
+   "description": "Compares the options at equal after-tax cost, with the Roth contribution equal to the traditional amount times (1 − marginal rate now). Alternatively, the memo says outright that putting the same dollar amount into a Roth costs more take-home pay, or that a maxed-out Roth shelters more.",
+   "evidence": "any",
+   "weight": 2.0,
+   "critical": false
+  },
+  {
+   "id": "non_rate_factors",
+   "kind": "required",
+   "description": "Discusses at least two non-rate factors, with a sentence of reasoning for each (e.g. RMDs, tax diversification, the risk of tax-law changes, retiring outside California, the contribution-limit effect).",
+   "evidence": "upload",
+   "weight": 2.0,
+   "critical": false
+  },
+  {
+   "id": "recommendation",
+   "kind": "required",
+   "description": "The memo gives a clear recommendation (all traditional, all Roth, or a stated split) tied to its scenario results, plus at least one concrete trigger for revisiting it.",
+   "evidence": "upload",
+   "weight": 2.0,
+   "critical": true
+  },
+  {
+   "id": "roth_always_better",
+   "kind": "misconception",
+   "description": "Argues that Roth is better simply because withdrawals are tax-free, without weighing the tax paid on contributions today against the retirement rate.",
+   "evidence": "any",
+   "weight": 2.0,
+   "critical": false
+  },
+  {
+   "id": "effective_rate_used",
+   "kind": "misconception",
+   "description": "Uses the effective (average) tax rate instead of the marginal rate as the rate saved today or the rate paid in retirement.",
+   "evidence": "any",
+   "weight": 2.0,
+   "critical": false
+  },
+  {
+   "id": "fica_saved",
+   "kind": "misconception",
+   "description": "Claims that traditional 401(k) contributions also save Social Security/Medicare (FICA) tax, so that the rate saved today includes the 7.65% FICA.",
+   "evidence": "any",
+   "weight": 1.0,
+   "critical": false
+  }
+ ],
+ "reference_solution": "**Part 1.** Federal taxable income is the salary minus the standard deduction (`taxable_income`), which is well inside the 24% bracket. Applying the brackets gives the federal tax (`fed_tax`). Dividing it by salary gives the federal effective rate, `fed_effective_rate`. That average is *not* the rate the contribution decision depends on. Each extra dollar of pay is taxed at 24% federal plus 9.3% California, so the combined marginal rate now is `marginal_now`. After a $20,000 traditional contribution, taxable income (`taxable_after_trad`) is still above the $105,700 top of the 22% bracket, so every deducted dollar saves the full combined marginal rate. The deduction saves no FICA tax.\n\n**Part 2.** The growth factor over 35 years at 7% is `growth_factor`. Traditional: $20,000 grows to `trad_pretax_balance`, and each withdrawal is taxed at the retirement rate. Roth at equal after-tax cost: $20,000 × (1 − `marginal_now`) = `roth_contribution`, which grows to `roth_value` and comes out tax-free. The order of multiplication doesn't matter. Traditional's value is C·G·(1 − t_retire) and Roth's is C·(1 − t_now)·G, so whichever rate is lower wins, and equal rates give identical results.\n- Scenario A (combined rate `rate_a`): `trad_value_a` is above `roth_value`, so traditional wins modestly.\n- Scenario B (combined rate `rate_b`, no state tax): `trad_value_b` beats Roth by a wide margin. Taking the deduction at California's 9.3% and then retiring somewhere with no state income tax is the biggest win for traditional.\n- Scenario C (combined rate `rate_c`, above today's marginal rate): Roth wins by `roth_advantage_c`.\n\n**Decision rule.** Traditional beats Roth when your marginal rate on retirement withdrawals is below your combined marginal rate today (`marginal_now`). Roth wins when the retirement rate is higher, and the two tie when the rates are equal.\n\n**Non-rate factors.** Roth 401(k)s no longer have RMDs, so you can leave Roth money untouched and control your taxable income later. Holding both types gives tax diversification: in retirement you can fill the low brackets with traditional withdrawals and take the rest from Roth. Future tax law is uncertain, and Scenario C shows how a rate rise hurts traditional. If you max out the 401(k) limit, Roth shelters more, because the limit counts Roth dollars that have already been taxed. Also, your first retirement dollars fill the standard deduction and the 10% and 12% brackets, so the average rate on traditional withdrawals is often below the top marginal rate.\n\n**Recommendation (example).** With today's combined marginal rate, traditional comes out ahead unless retirement rates end up above it. A sensible memo might put most contributions into traditional (for example 70–80%) and the rest into Roth, to hedge against Scenario C and for tax diversification. It might switch to more Roth in a low-income year, such as a sabbatical or a job change that drops you to the 22% bracket or below. Triggers to revisit: a big raise into the 32% bracket (which favors traditional even more), a firm plan to stay in California (which narrows the gap), or a federal tax-law change.",
+ "hints": [
+  "The contribution decision is about the *next* dollar of income. What rate is it taxed at today, and what rate will it face when you withdraw it?",
+  "Write both outcomes as products: traditional = C × growth × (1 − rate later), and Roth = C × (1 − rate now) × growth. What happens when the two rates are equal?",
+  "For today's rate, add your federal bracket rate to California's marginal rate. Don't use federal tax ÷ salary, and don't add FICA, because a traditional 401(k) doesn't reduce it."
+ ]
+}

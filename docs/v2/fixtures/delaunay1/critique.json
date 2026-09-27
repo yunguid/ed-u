@@ -1,0 +1,64 @@
+{
+ "issues": [
+  {
+   "severity": "must_fix",
+   "where": "s1b1",
+   "problem": "The seven hand-picked seeds are almost degenerate. (-0.3,-0.6), (1.4,2.0), (3.9,0.6) and (2.3,-2.2) are nearly on one circle: the angles opposite edge (-0.3,-0.6)\u2013(3.9,0.6) add up to about 182\u00b0, so that edge is illegal by a hair, and the angles opposite the Delaunay edge (1.4,2.0)\u2013(2.3,-2.2) add up to about 178\u00b0. The Voronoi edge dual to (1.4,2.0)\u2013(2.3,-2.2) is therefore only about 0.08 units long, so its two ORANGE vertex dots overlap. On screen, four cells seem to meet at one point, which contradicts s2b6's 'we assume that never happens' and breaks the edge\u2194edge and corner\u2194triangle pairing shown in s2b8, s2b9, s3b9 and s4b10. The quad (-4.5,-1.2), (-2.2,1.6), (-0.3,-0.6), (-1.6,-2.8) is also close, with a sum of about 172\u00b0 and a Voronoi edge of about 0.3 units.",
+   "fix": "Choose new coordinates and have the scene assert in numpy that every interior Delaunay edge has an opposite-angle sum of 155\u00b0 or less and every finite Voronoi edge is at least 0.6 units long. For example, move (3.9,0.6) to (4.2,1.6), which takes that quad's sum to about 160\u00b0, and move (-2.2,1.6) up and left, for example to (-2.4,2.2). Adjust further until the assertion passes."
+  },
+  {
+   "severity": "must_fix",
+   "where": "c1",
+   "problem": "The prediction is given away before the pause. s1b5 shows that B\u2013D gives the fat triangles, and s1b7 then says the Voronoi diagram is 'exactly that rule' that 'picks good triangles automatically', so the learner can infer B\u2013D without predicting anything. The stem 'which Voronoi cells will share an edge' is also ambiguous, because A\u2013B, B\u2013C, C\u2013D and D\u2013A all share edges too.",
+   "fix": "Change the s1b7 narration to: 'So which diagonal should we draw? The Voronoi diagram you already know gives a rule that decides.' Change the c1 stem and the s2b2 narration to ask about the diagonal pairs only. For c1: 'Of the two diagonal pairs, A and C or B and D, which pair's Voronoi cells share an edge, and so which diagonal does the rule draw?'"
+  },
+  {
+   "severity": "must_fix",
+   "where": "c2",
+   "problem": "This item is guessable and only tests recall. The key repeats the stem's number and words ('five', 'shared cell edge'), and the 'Two, joining only its nearest seeds' distractor is not a plausible answer. It tests counting rather than applying the rule to a new situation.",
+   "fix": "Replace c2 with: 'Seeds S and Q are 5 units apart, and their Voronoi cells share an edge. Seed R is only 2 units from S, but the cells of S and R don't touch. Which pairs get a Delaunay edge?' Options: 'S\u2013Q only' (correct: the rule looks only at shared cell edges, not distance); 'S\u2013R only' (wrong: this assumes Delaunay joins the closest seeds); 'Both S\u2013Q and S\u2013R' (wrong: R is close, but its cell doesn't share an edge with S's cell, so there is no edge)."
+  },
+  {
+   "severity": "must_fix",
+   "where": "s4b6",
+   "problem": "The first triangulation drawn in s1b1 is the Delaunay triangulation itself, computed with scipy, so 'the poor GREY_B triangulation from s1b1' is ambiguous. The poor one, the third version, is three flips away from Delaunay, so 'two edges flip' will not reach the GREEN Delaunay result.",
+   "fix": "Visual: 'Start from the third, most-flipped GREY_B triangulation from s1b1. Run a Lawson loop in numpy: repeatedly find an interior edge whose opposite-angle sum is more than 180\u00b0 and flip it, animating each flip (RED flash, then GREEN), until no edge fails. Assert that the result matches scipy.spatial.Delaunay.'"
+  },
+  {
+   "severity": "must_fix",
+   "where": "s4b3",
+   "problem": "Scene 4 has about 320 narration words across 11 beats, which is over the 300-word limit. The flip sequence is also confusing: s4b3 flips A\u2013C to B\u2013D, s4b4 reverts to A\u2013C, and s4b5 flips to B\u2013D again.",
+   "fix": "Delete s4b3. Start s4b4 with: 'When a pair of triangles fails, we fix it with an edge flip: swap the shared diagonal for the other one. To decide, look at the two angles opposite the shared edge. If they add up to more than one hundred eighty degrees, flip.' Keep the single flip animation in s4b5."
+  },
+  {
+   "severity": "must_fix",
+   "where": "color_roles",
+   "problem": "s3b7 and s4b1 draw circumcircles in RED, but color_roles makes circumcircles ORANGE and does not list circles under RED. In s4b2 the violating seed stays YELLOW, whereas in s3b7 the violating seed D pulses RED. The WHITE kite outline in s1b3 has no role at all.",
+   "fix": "Extend the RED meaning to 'Thin triangles, non-Delaunay edges, circumcircles of failing triangles, and seeds that break the empty-circle rule'. In s4b2, make the seed at (0,-1.2) pulse RED. In s1b3, draw the kite outline in GREY_B, or add WHITE as 'neutral outline' in color_roles."
+  },
+  {
+   "severity": "nice_to_have",
+   "where": "s4b1",
+   "problem": "'A sliver's three corners almost line up, so the circle through them has to be huge' is only true for flat slivers. A needle, where two seeds are very close together, has a circumcircle about as big as its long edge, and Delaunay cannot remove it. s4b7 names only the collinear case.",
+   "fix": "s4b1: 'A flat sliver's three corners almost line up, so the circle through them has to be huge.' s4b7: '\u2026If three seeds nearly line up, or two seeds sit very close together, even Delaunay has to use a thin triangle.'"
+  },
+  {
+   "severity": "nice_to_have",
+   "where": "s4b2",
+   "problem": "Both added neighbor seeds lie inside the circle, which has center (0,-11.05) and radius 11.45. (0,-1.2) is 9.85 away and (-1.5,-2) is 9.12 away. The visual says only 'the first' lies inside, which suggests a contrast that isn't there.",
+   "fix": "Drop the second seed, or move it above the sliver, for example to (-2,1.2), which is about 12.46 from the center and so outside the circle. Label it 'outside'."
+  },
+  {
+   "severity": "nice_to_have",
+   "where": "checkpoints",
+   "problem": "No checkpoint or final-question criterion tests the reverse direction of goal 2: building the Voronoi diagram from the Delaunay triangulation, taught in s3b9\u2013s3b10.",
+   "fix": "Add a check after s3b10: 'Two Delaunay triangles share an edge. How do you draw the Voronoi edge that goes with it?' Key: 'Join the two triangles' circumcenters.' Distractors: 'Join the two triangles' centroids' (the centroid misconception) and 'Draw the shared edge's midpoint to each far corner' (confuses it with medians)."
+  },
+  {
+   "severity": "nice_to_have",
+   "where": "s3b5",
+   "problem": "'The orange point would belong to that seed's cell' is slightly too strong: yet another seed could be even closer. The same wording appears in the reference answer ('lies in S's cell'). What the argument really shows is that the point is not in the cells of A, B and D.",
+   "fix": "s3b5: 'But then the orange point would be closer to that seed than to A, B and D, so it couldn't be the corner their three cells share. That's a contradiction, so the circle must be empty.' Make the same change in the reference answer."
+  }
+ ]
+}

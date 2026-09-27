@@ -1,0 +1,58 @@
+{
+ "issues": [
+  {
+   "severity": "must_fix",
+   "where": "s3b7",
+   "problem": "The lesson says a wet surface 'cannot brown at all', which is overstated. In s2b7 the lesson itself says the reaction 'crawls' below 140\u00b0C rather than stopping. Maillard browning does happen slowly near 100\u00b0C (dulce de leche, long-simmered stocks, black garlic), so a later lesson would have to un-teach this. The same absolute claim appears in s5b7 ('never reacted'), in c2's option-2 feedback ('never reaches browning temperature') and in c3's option-2 feedback ('They aren't browning at all').",
+   "fix": "s3b7 sentence 2: 'While its surface is wet, browning almost stops.' s5b7: 'The wet one stayed near 100\u00b0C, so its amino acids and sugars barely reacted.' c2 option-2 feedback: '...so the surface never reaches fast-browning temperature while any water is left.' c3 option-2 feedback: 'So they aren't browning slowly. They are barely browning at all.'"
+  },
+  {
+   "severity": "must_fix",
+   "where": "s4b5",
+   "problem": "The ORANGE pointer was set up in s4b1 as the pan temperature (200\u00b0C 'pan'). Here it drops to 100\u00b0C, which shows the pan itself at 100\u00b0C, but the sentence is about the food surfaces. A crowded pan cools, but it stays well above 100\u00b0C. This contradicts s4b2, where the pan sits just above 140\u00b0C, and it blurs pan temperature with surface temperature, the key distinction from scene 3. s4b7 uses the same pointer again.",
+   "fix": "Keep two pointers as in scene 3. The ORANGE 'pan' pointer drops to about 150\u00b0C in s4b2 and stays there. In s4b5 add the WHITE 'surface' pointer, which settles at the BLUE 100\u00b0C mark. In s4b7 the WHITE surface pointer climbs past 140\u00b0C."
+  },
+  {
+   "severity": "must_fix",
+   "where": "color_roles",
+   "problem": "RED means 'meat and its juices', but the visuals also use RED strike lines to cross out myths (s2b6, s3b7, s4b6, s5b5, s5b6), so one color carries two meanings. GREY_B is also the pan color and the 'grey steamed surface' color. In s4b5 the grey bottom strips of the steaks sit directly on a GREY_B pan and will not be visible.",
+   "fix": "Draw every myth strike line in WHITE (or add a color role such as 'crossed-out myth: PINK' and use it everywhere). Draw the PAN in GREY_D so that the GREY_B 'grey surface' strips stand out against it, and add 'grey steamed surface: GREY_B' to color_roles."
+  },
+  {
+   "severity": "must_fix",
+   "where": "c1",
+   "problem": "The question uses toast, which s2b8 names word for word ('The same reaction browns toast'), so it tests recall rather than transfer. Both distractors also contain absolute cues ('changed only its color', 'with no protein involved'), so a test-wise guesser can pick the only option without an absolute.",
+   "fix": "Use a new example with parallel options: 'A potato wedge roasts in a hot, dry oven and comes out golden and nutty-smelling. What mainly happened on its surface?' Options: 'Amino acids and sugars reacted, making new flavor and color' (correct). 'Water left the surface, and the dry starch turned darker' (feedback: drying lets the surface get hot, but the nutty smell comes from new Maillard molecules). 'Sugars browned by themselves, and protein played no part' (feedback: sugar-only browning is caramelization; potatoes brown mainly through the Maillard reaction)."
+  },
+  {
+   "severity": "nice_to_have",
+   "where": "s5b4",
+   "problem": "A beginner may not see why comparing 'seared first' with 'seared last' tests the sealing claim. The narration never explains the logic, and both groups were seared.",
+   "fix": "Add a sentence after the first one: 'If a crust sealed in juice, the steaks seared first should lose less.'"
+  },
+  {
+   "severity": "nice_to_have",
+   "where": "s5b5",
+   "problem": "The sentence compares seared with unseared meat, but the chart still shows only the ATK seared-first and seared-last bars. The 'about the same' bracket then looks as if it compares seared with unseared meat.",
+   "fix": "Instead of bracketing the ATK bars, fade in a separate small GREY_B text tag, 'older tests: seared \u2265 unseared loss', or drop the bracket and show only the 'tests since 1930s' tag with the struck-out 'seals in juices' label."
+  },
+  {
+   "severity": "nice_to_have",
+   "where": "hook",
+   "problem": "A single steak with only 'a thin film' of package water (s1b4) ending up 'in a puddle' overstates the effect. A thin film boils off quickly, and pooled liquid is really the crowding story in scene 4.",
+   "fix": "Hook: '...the other comes out grey and pale.' s1b2: 'The right steak is grey and pale.' In the s1b2 visual, drop the puddle ellipse and keep the steam wisps."
+  },
+  {
+   "severity": "nice_to_have",
+   "where": "checkpoints",
+   "problem": "The option texts use plain '100\u00b0C', but c2's stem and several feedback strings use LaTeX ('$200^\\circ$C', '$140^\\circ$C'). If the UI does not render math, these will show as raw code, and the mixed formats look inconsistent either way.",
+   "fix": "Replace every '$...^\\circ$C' in stems and feedback with plain text such as '200\u00b0C', '140\u00b0C' and '100\u00b0C'."
+  },
+  {
+   "severity": "nice_to_have",
+   "where": "final_question",
+   "problem": "The friend's 'seal in the juices' reason is attached to the lid, not to a sear, so a learner may answer 'the lid doesn't seal juices' without addressing k5, which asks what searing does.",
+   "fix": "Reword: '...They say they want a hard crust to seal in the juices, and they also cover the pan with a lid...'"
+  }
+ ]
+}

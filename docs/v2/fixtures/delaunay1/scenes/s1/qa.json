@@ -1,0 +1,10 @@
+{
+ "issues": [
+  {
+   "beat_id": "s1b6",
+   "severity": "nice_to_have",
+   "problem": "The strike-through line on the bottom caption 'any triangulation works' is thick, has the same GREY_B color as the text, and runs through the middle of the lowercase letters. The words are hard to read at a glance.",
+   "fix": "Draw the strike-through line thinner (stroke_width about 2), in a contrasting color such as RED, and slightly above the text's vertical center, or lower its opacity. This keeps the words readable while they are crossed out."
+  }
+ ]
+}

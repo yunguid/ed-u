@@ -1,0 +1,53 @@
+{
+ "verdicts": [
+  {
+   "id": "compass_construction",
+   "verdict": "not_met",
+   "source": "",
+   "evidence_quote": "",
+   "rationale": "The uploaded image is a digital diagram, not the paper map: A and B sit at other coordinates (the crossings are labelled (-1,2) and (1,-2), radius about 3.16), and the line through the crossings has no 'border' label, so it does not show the assigned construction."
+  },
+  {
+   "id": "houses_and_detour_drawn",
+   "verdict": "not_met",
+   "source": "",
+   "evidence_quote": "",
+   "rationale": "The image shows only A, B, M, two circles and the bisector; H1, H2, P and the segments H2A, H2B, H2M and H1B are all missing."
+  },
+  {
+   "id": "mirror_triangles",
+   "verdict": "met",
+   "source": "text",
+   "evidence_quote": "M is the midpoint of AB, so MA = MB, and the border is perpendicular to AB, so the angles H2-M-A and H2-M-B are both right angles. The two triangles H2MA and H2MB share the side H2M, so they are mirror images (SAS), which means H2A = H2B",
+   "rationale": "The text gives MA = MB, the right angles at M and the shared side H2M, then concludes by SAS that H2A = H2B."
+  },
+  {
+   "id": "detour_argument",
+   "verdict": "met",
+   "source": "text",
+   "evidence_quote": "Station A serves H1. The segment H1B crosses the border at P, and because P is on the border, PA = PB. So the route H1 to B is H1P + PB = H1P + PA",
+   "rationale": "The text concludes that A serves H1 and uses PA = PB plus the triangle inequality to show that H1B is longer than H1A."
+  },
+  {
+   "id": "single_coordinate_misconception",
+   "verdict": "not_met",
+   "source": "",
+   "evidence_quote": "",
+   "rationale": "The text rejects the single-coordinate claim and explains that the border is slanted."
+  },
+  {
+   "id": "only_midpoint_misconception",
+   "verdict": "not_met",
+   "source": "",
+   "evidence_quote": "",
+   "rationale": "The text relies on the right angles and shows that H2, which is not the midpoint, is also equally far from A and B."
+  }
+ ],
+ "submission_notes": [
+  "The uploaded file f1 is a computer-drawn screenshot of a generic example with other coordinates. It is not a photo of your paper sheet with A(4,6), B(14,10), H1 and H2.",
+  "The image has no H1, H2 or P, no segments H2A, H2B, H2M or H1B, and no 'border' label."
+ ],
+ "addressed_to_grader": false,
+ "feedback": "Your written reasoning is strong. The SAS argument has all three facts: MA = MB, the right angles at M, and the shared side H2M. The detour argument through P is correct, and you correctly say the claim about H1 fails because the border is slanted. All your numbers are right too. The problem is the image: it's a screenshot of a different, computer-drawn example (its crossings are at (-1,2) and (1,-2)), not a photo of your own compass construction on paper. So neither drawing criterion can be counted. The photo needs to show your own arcs around A(4,6) and B(14,10), the labelled border, H1, H2, P and all the segments.",
+ "next_step": "Do the construction on paper with the assigned coordinates. Draw H2A, H2B, H2M and H1B, and label M, P and the border. Then photograph the whole sheet from directly above, with both arcs and all labels readable, and resubmit."
+}

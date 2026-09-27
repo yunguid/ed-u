@@ -1,0 +1,575 @@
+{
+ "title": "Searing and the Maillard Reaction",
+ "hook": "Two identical steaks go into the same pan at about 200\u00b0C, but one comes out deep brown and the other comes out grey in a puddle. The only difference is a little water, so why does it matter so much, and does the brown crust really seal in the juices?",
+ "learning_goals": [
+  "Explain that the Maillard reaction is a reaction between amino acids and sugars that creates brown color and new flavor, and that it runs fast only once the surface is above about 140\u00b0C",
+  "Explain why surface water holds food near 100\u00b0C, so a wet steak cannot brown until it dries",
+  "Explain why a crowded pan steams instead of browning: cold food cools the pan and releases water that cannot escape",
+  "Distinguish browning from sealing: searing adds flavor and color but does not keep juices in"
+ ],
+ "misconceptions": [
+  "Searing forms a waterproof crust that seals the juices inside the meat.",
+  "A wet steak in a hot pan still browns, only a bit more slowly, because it is touching metal at the pan's full temperature.",
+  "A well preheated pan can handle a crowd, so packing in more food doesn't matter.",
+  "Browning only changes the color of food. It doesn't change the flavor."
+ ],
+ "color_roles": [
+  {
+   "symbol": "heat from the pan",
+   "color": "ORANGE",
+   "meaning": "Heat flowing from the hot pan into the food, drawn as upward arrows and on temperature pointers"
+  },
+  {
+   "symbol": "water and steam",
+   "color": "BLUE",
+   "meaning": "Surface water, pooled liquid in the pan, and the steam rising from it, plus the 100\u00b0C boiling line"
+  },
+  {
+   "symbol": "browning and flavor",
+   "color": "GOLD",
+   "meaning": "The brown crust, the new Maillard flavor molecules, and the 140\u00b0C fast-browning line"
+  },
+  {
+   "symbol": "amino acids",
+   "color": "TEAL",
+   "meaning": "The protein building blocks on the meat's surface"
+  },
+  {
+   "symbol": "sugars",
+   "color": "PURPLE",
+   "meaning": "The small amounts of sugar on the meat's surface"
+  },
+  {
+   "symbol": "meat and its juices",
+   "color": "RED",
+   "meaning": "The raw interior of the steak and the juice lost from it"
+  }
+ ],
+ "shared_setup": "Black background. Title band at the top (y above 2.4), with the scene title in WHITE. Caption band at the bottom (y below -2.4). The diagram lives between y -2.2 and 2.2, x -6.6 to 6.6.\n\nStandard objects, drawn the same way in every scene:\n- PAN: a flat GREY_B rectangle 5 units wide and 0.25 tall, with a thin GREY_B handle bar 1.5 units long sticking out to the right. When two pans are shown side by side, each is 4.5 units wide and centered at x = -3.3 and x = 3.3, with y about -1.2.\n- STEAK: a rounded rectangle 2.2 wide by 0.6 tall (corner radius 0.15), filled RED at opacity 0.5 with a WHITE outline. It sits directly on top of the pan.\n- CRUST: a GOLD strip 0.08 tall along the steak's bottom surface, and along its top surface after the flip.\n- GREY SURFACE: the same strip drawn in GREY_B, showing a steamed, unbrowned surface.\n- WATER: small BLUE droplets and a thin BLUE film 0.05 tall on the steak surface. Pooled liquid is a flat BLUE ellipse around the steak's base. Steam is 3 to 5 short wavy BLUE lines rising and fading.\n- HEAT: short ORANGE arrows pointing up from the pan into the steak.\n- AMINO ACID: a TEAL circle, radius 0.18. SUGAR: a PURPLE hexagon, radius 0.18. FLAVOR MOLECULE: a small GOLD dot, radius 0.08. BROWN MOLECULE: a chain of 4 to 6 linked GOLD dots.\n\nExact numbers used across scenes (all illustrative except where noted):\n- Pan surface temperature: about 200\u00b0C (an illustrative hot pan).\n- Steak straight from the fridge: about 5\u00b0C.\n- Water boils at 100\u00b0C in an open pan at sea level.\n- The Maillard reaction runs fast from about 140\u00b0C (Wikipedia gives a fast range of about 140 to 165\u00b0C).\n- Louis-Camille Maillard first described the reaction in 1912.\n- The \"seals in juices\" idea goes back to Justus von Liebig, around 1850.\n- America's Test Kitchen test: steaks seared first and steaks seared last each lost about 22% of their weight.\n\nTemperature scale (scenes 2 and 3): a vertical bar from 0\u00b0C at the bottom to 200\u00b0C at the top, height 4 units (y -2 to 2), at x = 4.8. Marks: 5\u00b0C \"fridge\" in WHITE, 100\u00b0C \"water boils\" in BLUE (only added in scene 3), 140\u00b0C \"fast browning\" in GOLD, 200\u00b0C \"pan\" in ORANGE. An ORANGE triangle pointer moves along it.\n\nSurface temperature chart (scene 3), simplified and illustrative: x axis \"time (minutes)\" from 0 to 5. y axis \"surface \u00b0C\" from 0 to 200, with ticks at 0, 100, 140 and 200. Dry steak curve in GOLD: T = 5 + 175 times (1 minus exp(-t divided by 1.0)). It passes 140\u00b0C near t = 1.5 min. Wet steak curve in BLUE, piecewise: from 5\u00b0C at t = 0 it rises linearly to 100\u00b0C at t = 0.7, stays flat at 100\u00b0C until t = 4.0, then rises linearly to 130\u00b0C at t = 5.0. Dashed horizontal lines at 100\u00b0C (BLUE, label \"water boils\") and 140\u00b0C (GOLD, label \"fast browning\").",
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "The grey steak puzzle",
+   "goal": "The learner sees that the same heat can brown one steak and turn another grey, and wants to know why.",
+   "beats": [
+    {
+     "id": "s1b1",
+     "sentences": [
+      "Picture two identical steaks going into the same hot pan.",
+      "The pan is about 200\u00b0C, and both steaks sizzle loudly."
+     ],
+     "diagram": "schematic",
+     "visual": "Title band shows 'The grey steak puzzle'. Two PANS appear side by side at center stage (x = -3.3 and x = 3.3). A STEAK drops onto each pan. ORANGE heat arrows pulse up from both pans. One label above the middle reads 'pan about 200\u00b0C' in ORANGE. Short WHITE zigzag 'sizzle' marks flicker above each steak."
+    },
+    {
+     "id": "s1b2",
+     "sentences": [
+      "A few minutes later, you flip them both over.",
+      "The left steak has a deep brown crust.",
+      "The right steak is grey, limp, and sitting in a puddle."
+     ],
+     "diagram": "schematic",
+     "visual": "Both steaks rotate 180 degrees to show the side that faced the pan. The left steak's top surface is now a thick GOLD CRUST strip, labeled 'brown crust' in GOLD. The right steak's top surface is a GREY_B strip, labeled 'grey' in GREY_B. A flat BLUE puddle ellipse spreads under the right steak, and BLUE steam wisps rise from it."
+    },
+    {
+     "id": "s1b3",
+     "sentences": [
+      "Same meat, same pan, same heat.",
+      "The only difference is that the right steak went in wet from the package."
+     ],
+     "diagram": "schematic",
+     "visual": "A YELLOW highlight box briefly surrounds both pans and the ORANGE '200\u00b0C' label to stress that they match. A small inset rewinds the right steak to its entry: its surface is dotted with BLUE droplets, labeled 'wet from package' in BLUE. The left steak's inset shows a clean surface, labeled 'patted dry' in WHITE."
+    },
+    {
+     "id": "s1b4",
+     "sentences": [
+      "Why would a thin film of water ruin the color?",
+      "And does that brown crust do anything more than look good?"
+     ],
+     "diagram": "schematic",
+     "visual": "The insets fade. Two WHITE question marks appear, one above the BLUE droplets on the right steak and one above the GOLD crust on the left steak. Everything else dims to 40% opacity."
+    },
+    {
+     "id": "s1b5",
+     "sentences": [
+      "Browning the outside of food in a very hot pan is called searing.",
+      "To understand it, we need to zoom in on the steak's surface."
+     ],
+     "diagram": "schematic",
+     "visual": "The word 'searing' appears in the title band under the scene title, in WHITE. The question marks fade. The camera zooms toward the GOLD crust on the left steak until the crust strip fills the lower third of the frame, ready for scene 2."
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The Maillard reaction",
+   "goal": "The learner can say that amino acids and sugars react above about 140\u00b0C to make brown color and new flavors.",
+   "beats": [
+    {
+     "id": "s2b1",
+     "sentences": [
+      "Zoom in on the surface of the steak.",
+      "Meat carries tiny building blocks of protein called amino acids.",
+      "It also holds small amounts of sugar."
+     ],
+     "diagram": "schematic",
+     "visual": "Title band shows 'The Maillard reaction'. Center stage is a close-up of the steak's surface: a wide horizontal band filled RED at opacity 0.5 across x -5 to 3, y -1.5 to -0.5. Scattered on top of it are 5 TEAL circles, labeled once as 'amino acid' in TEAL, and 5 PURPLE hexagons, labeled once as 'sugar' in PURPLE."
+    },
+    {
+     "id": "s2b2",
+     "sentences": [
+      "At room temperature, these two just sit side by side.",
+      "Nothing much happens."
+     ],
+     "diagram": "schematic",
+     "visual": "The TEAL circles and PURPLE hexagons jiggle gently in place without touching. The temperature scale appears on the right at x = 4.8, with marks 5\u00b0C 'fridge', 140\u00b0C 'fast browning' in GOLD, and 200\u00b0C 'pan' in ORANGE. The ORANGE pointer rests near 20\u00b0C. Do not show a 100\u00b0C mark in this scene."
+    },
+    {
+     "id": "s2b3",
+     "sentences": [
+      "Heat the surface past about 140\u00b0C, and they start reacting.",
+      "An amino acid joins with a sugar, then breaks apart and recombines."
+     ],
+     "diagram": "schematic",
+     "visual": "ORANGE heat arrows rise from below the band. The ORANGE pointer on the scale slides up past the GOLD 140\u00b0C mark. One TEAL circle and one PURPLE hexagon move together and fuse into a single two-color shape. The shape then splits into three fragments that flash YELLOW for a moment."
+    },
+    {
+     "id": "s2b4",
+     "sentences": [
+      "That chain of reactions builds hundreds of new flavor molecules.",
+      "Some smell roasted, some meaty, some nutty.",
+      "Others link into large brown molecules that color the crust."
+     ],
+     "diagram": "schematic",
+     "visual": "Across the band, the TEAL and PURPLE shapes turn into many small GOLD flavor dots. A few drift upward past the three short WHITE labels 'roasted', 'meaty' and 'nutty'. Other GOLD dots link into 2 GOLD chains that settle onto the surface, and the top of the band turns into a GOLD crust strip."
+    },
+    {
+     "id": "s2b5",
+     "sentences": [
+      "This is the Maillard reaction, named for French chemist Louis-Camille Maillard.",
+      "He first described it in 1912."
+     ],
+     "diagram": "schematic",
+     "visual": "A WHITE label 'Maillard reaction' appears above the band. A compact equation-style row below it shows: TEAL circle + PURPLE hexagon, an arrow, then a GOLD dot cluster, with the WHITE label 'amino acid + sugar \u2192 flavor + color' under it. A small GREY_B tag reads '1912'. Remove the 'roasted, meaty, nutty' labels to keep the label count low."
+    },
+    {
+     "id": "s2b6",
+     "sentences": [
+      "It is tempting to think browning is just a color change.",
+      "But the grey steak is missing most of those new flavor molecules.",
+      "It tastes flat and boiled."
+     ],
+     "diagram": "schematic",
+     "visual": "The screen splits. On the left is the GOLD-crusted band with GOLD flavor dots, labeled 'browned'. On the right is a GREY_B-surfaced band with only unreacted TEAL circles and PURPLE hexagons and no GOLD dots, labeled 'grey'. A GREY_B label 'just color?' appears, then a RED strike line crosses it out."
+    },
+    {
+     "id": "s2b7",
+     "sentences": [
+      "Temperature is the key.",
+      "Below about 140\u00b0C, the reaction crawls.",
+      "Above it, the reaction runs fast, so the surface must get that hot."
+     ],
+     "diagram": "scale",
+     "visual": "The split view fades, and the temperature scale moves to center stage and grows to full diagram height. The ORANGE pointer starts at 5\u00b0C 'fridge'. The segment from 0 to 140\u00b0C is shaded dim GREY_B. The segment from 140\u00b0C to 200\u00b0C glows GOLD. The pointer climbs slowly through the grey zone, then speeds up as it enters the GOLD zone."
+    },
+    {
+     "id": "s2b8",
+     "sentences": [
+      "The same reaction browns toast, bread crust, and roasted coffee."
+     ],
+     "diagram": "scale",
+     "visual": "Three small schematic shapes appear beside the GOLD zone of the scale, each outlined in WHITE with a GOLD top edge: a toast slice (a rounded square), a bread loaf (a dome), and a coffee bean (an ellipse with a center line). Each gets a one-word WHITE label: 'toast', 'crust', 'coffee'."
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Why water stops browning",
+   "goal": "The learner can explain that surface water holds food near 100\u00b0C, below browning temperature, until the water is gone.",
+   "beats": [
+    {
+     "id": "s3b1",
+     "sentences": [
+      "Now let's put the wet steak back in the pan.",
+      "Heat flows from the hot metal straight into the steak where they touch."
+     ],
+     "diagram": "schematic",
+     "visual": "Title band shows 'Why water stops browning'. On the left half, a single PAN (4.5 wide, centered at x = -3) holds a STEAK whose bottom surface is covered by a thin BLUE water film with BLUE droplets. ORANGE heat arrows flow up from the pan into the steak's bottom surface. The temperature scale stands on the right half at x = 4.8, with the ORANGE pointer at the 200\u00b0C 'pan' mark."
+    },
+    {
+     "id": "s3b2",
+     "sentences": [
+      "But the steak's surface is covered in a thin film of water.",
+      "The pan is about 200\u00b0C.",
+      "So how hot can that wet surface get?"
+     ],
+     "diagram": "schematic",
+     "visual": "A YELLOW highlight ring circles the BLUE film at the steak's bottom. A second, WHITE pointer labeled 'wet surface' appears on the temperature scale with a WHITE question mark beside it. Do not show any 100\u00b0C mark or number yet."
+    },
+    {
+     "id": "s3b3",
+     "sentences": [
+      "In an open pan at sea level, water cannot get hotter than 100\u00b0C.",
+      "At that point it boils and turns into steam."
+     ],
+     "diagram": "schematic",
+     "visual": "A BLUE mark appears on the scale at 100\u00b0C, labeled 'water boils'. The WHITE 'wet surface' pointer slides up from 5\u00b0C and stops at the BLUE 100\u00b0C mark, and its question mark vanishes. BLUE steam wisps start rising from the edges of the steak."
+    },
+    {
+     "id": "s3b4",
+     "sentences": [
+      "Extra heat from the pan does not raise the temperature.",
+      "Instead, it goes into turning more water into steam."
+     ],
+     "diagram": "schematic",
+     "visual": "More ORANGE heat arrows pour up from the pan. Each arrow reaches the BLUE film and turns into a BLUE steam wisp that rises and fades. The WHITE pointer stays locked at 100\u00b0C, well below the GOLD 140\u00b0C mark. A small WHITE bracket between 100\u00b0C and 140\u00b0C is labeled 'gap'."
+    },
+    {
+     "id": "s3b5",
+     "sentences": [
+      "Here is a simplified picture of the surface temperature over time.",
+      "The dry steak's surface climbs quickly past 140\u00b0C."
+     ],
+     "diagram": "chart",
+     "visual": "The pan and scale fade. The surface temperature chart from shared_setup builds at center stage: x axis 'time (minutes)' from 0 to 5, y axis 'surface \u00b0C' from 0 to 200, with dashed lines at 100\u00b0C (BLUE, 'water boils') and 140\u00b0C (GOLD, 'fast browning'). The GOLD dry-steak curve draws from left to right, crossing 140\u00b0C near t = 1.5 min. Its end is labeled 'dry' in GOLD."
+    },
+    {
+     "id": "s3b6",
+     "sentences": [
+      "The wet steak climbs to 100\u00b0C, then flattens out.",
+      "It stays stuck there until the water is gone."
+     ],
+     "diagram": "chart",
+     "visual": "The BLUE wet-steak curve draws: it rises to 100\u00b0C at t = 0.7, runs flat along the BLUE dashed line until t = 4.0, then rises to 130\u00b0C at t = 5.0. The flat segment flashes YELLOW once. The curve's end is labeled 'wet' in BLUE. A short WHITE label 'water still there' sits above the flat segment."
+    },
+    {
+     "id": "s3b7",
+     "sentences": [
+      "So a wet steak does not simply brown a bit more slowly.",
+      "While its surface is wet, it cannot brown at all.",
+      "By the time it dries, the inside may already be overcooked."
+     ],
+     "diagram": "chart",
+     "visual": "A GREY_B label 'browns slowly?' appears next to the flat BLUE segment, and a RED strike line crosses it out. The region under the GOLD 140\u00b0C line during the flat segment is shaded dim GREY_B and labeled 'no browning'. A small steak cross-section icon appears near t = 4, with its RED interior fading to a paler GREY_B, labeled 'overcooked inside'."
+    },
+    {
+     "id": "s3b8",
+     "sentences": [
+      "That is why cooks pat meat dry with paper towels before searing."
+     ],
+     "diagram": "schematic",
+     "visual": "The chart shrinks to the upper-left corner. At center, a STEAK with BLUE droplets appears. A WHITE rectangle (a paper towel) sweeps across its surface, and the BLUE droplets vanish into the towel. The steak lands in a PAN, ORANGE arrows rise, and its bottom edge turns into a GOLD CRUST strip."
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "The crowded pan",
+   "goal": "The learner can explain why crowding a pan cools it and traps steam, so the food steams instead of browning.",
+   "beats": [
+    {
+     "id": "s4b1",
+     "sentences": [
+      "Now try cooking four steaks in that same pan at once."
+     ],
+     "diagram": "schematic",
+     "visual": "Title band shows 'The crowded pan'. One wide PAN (5 wide) at center stage, y about -1.2. Four smaller steaks (each 1.1 wide by 0.5 tall, filled RED at 0.5 opacity) drop in edge to edge with no gaps. On the right at x = 4.8, a short temperature scale shows marks 100\u00b0C in BLUE and 140\u00b0C in GOLD, with the ORANGE pointer at 200\u00b0C 'pan'."
+    },
+    {
+     "id": "s4b2",
+     "sentences": [
+      "Each cold steak pulls heat out of the metal.",
+      "The pan's temperature drops, and it cannot recover quickly."
+     ],
+     "diagram": "schematic",
+     "visual": "ORANGE heat arrows flow up out of the pan into all four steaks at once. The pan's ORANGE glow fades toward GREY_B. On the scale, the ORANGE pointer slides down from 200\u00b0C to just above the GOLD 140\u00b0C mark, and a small WHITE label 'pan cooling' appears beside it."
+    },
+    {
+     "id": "s4b3",
+     "sentences": [
+      "Meanwhile, the heating meat releases juice from its surface.",
+      "Four steaks release about four times the water of one."
+     ],
+     "diagram": "schematic",
+     "visual": "BLUE droplets bead up on each steak's sides and bottom. A small WHITE label '4 \u00d7 the water' appears above the steaks. For comparison, a tiny inset in the upper left shows one steak with only a few BLUE droplets, labeled '1 steak'."
+    },
+    {
+     "id": "s4b4",
+     "sentences": [
+      "With the pieces packed tightly, the steam cannot escape.",
+      "It collects between them, and liquid pools in the pan."
+     ],
+     "diagram": "schematic",
+     "visual": "BLUE steam wisps rise in the narrow gaps between the steaks, bump into the neighboring steak edges, and curl back down instead of leaving. A flat BLUE liquid layer grows across the whole pan floor around the steaks' bases, labeled 'pooled juice' in BLUE."
+    },
+    {
+     "id": "s4b5",
+     "sentences": [
+      "Now every surface sits near 100\u00b0C, just like the wet steak.",
+      "The food steams in its own juice and turns grey."
+     ],
+     "diagram": "schematic",
+     "visual": "The ORANGE pointer on the scale settles at the BLUE 100\u00b0C mark, below the GOLD 140\u00b0C mark. The bottom surfaces of all four steaks turn into GREY_B strips. A YELLOW highlight briefly outlines the gap between the 100\u00b0C and 140\u00b0C marks."
+    },
+    {
+     "id": "s4b6",
+     "sentences": [
+      "Many cooks believe a well preheated pan can handle a crowd.",
+      "But its stored heat drains fast into all that cold meat."
+     ],
+     "diagram": "schematic",
+     "visual": "A GREY_B label 'preheated = fine?' appears above the pan. A small ORANGE bar gauge beside the pan, labeled 'stored heat', drains from full to nearly empty as ORANGE arrows stream into the four steaks. A RED strike line crosses out the 'preheated = fine?' label."
+    },
+    {
+     "id": "s4b7",
+     "sentences": [
+      "The fix is space.",
+      "Cook in batches, leaving room around each piece so steam can escape."
+     ],
+     "diagram": "schematic",
+     "visual": "The crowded pan clears. The same pan now holds two steaks with wide gaps between them. BLUE steam wisps rise freely out of the gaps and fade away. The pooled BLUE liquid disappears. The pointer climbs back up past the GOLD 140\u00b0C mark, and both steaks' bottom edges turn into GOLD CRUST strips. A WHITE label 'batches' appears above the pan."
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Searing does not seal juices",
+   "goal": "The learner can explain that searing adds flavor and color but does not keep juices in, and can answer the opening puzzle.",
+   "beats": [
+    {
+     "id": "s5b1",
+     "sentences": [
+      "Back to our browned steak.",
+      "An old kitchen rule says searing seals in the juices."
+     ],
+     "diagram": "schematic",
+     "visual": "Title band shows 'Searing does not seal juices'. At center, a large cross-section of the browned STEAK: RED interior with a GOLD CRUST strip on both top and bottom, sitting on a PAN. A GREY_B label in quotation marks above it reads 'seals in juices'."
+    },
+    {
+     "id": "s5b2",
+     "sentences": [
+      "The idea is that the crust acts like a waterproof skin.",
+      "It dates back to the German chemist Justus von Liebig, around 1850."
+     ],
+     "diagram": "schematic",
+     "visual": "A dashed WHITE outline traces all the way around the steak like a closed shell, and small RED juice droplets inside bounce off it. A small GREY_B tag in the corner reads 'Liebig, about 1850'."
+    },
+    {
+     "id": "s5b3",
+     "sentences": [
+      "But listen to the sizzle.",
+      "That sound is water escaping from the meat as steam.",
+      "Water leaves through the crust the whole time it cooks."
+     ],
+     "diagram": "schematic",
+     "visual": "WHITE zigzag 'sizzle' marks appear. The dashed WHITE shell breaks into gaps. RED droplets from inside pass through the GOLD crust and turn into BLUE steam wisps that rise away. A few RED droplets also run out onto the pan."
+    },
+    {
+     "id": "s5b4",
+     "sentences": [
+      "America's Test Kitchen tested this with steaks seared either first or last.",
+      "Both groups lost about 22% of their weight."
+     ],
+     "diagram": "chart",
+     "visual": "The steak shrinks away. A bar chart builds at center: y axis 'weight lost (%)' from 0 to 30, two bars labeled 'seared first' and 'seared last'. Both bars are RED and rise to 22, each topped with the label '22%'. A thin GREY_B source tag at the bottom reads 'America's Test Kitchen'."
+    },
+    {
+     "id": "s5b5",
+     "sentences": [
+      "Other tests going back to the 1930s agree.",
+      "Seared meat loses as much juice as unseared meat, or more."
+     ],
+     "diagram": "chart",
+     "visual": "A YELLOW bracket joins the tops of the two equal bars, labeled 'about the same'. A GREY_B tag near the axis reads 'tests since 1930s'. The 'seals in juices' label from earlier fades in at the top, and a RED strike line crosses it out."
+    },
+    {
+     "id": "s5b6",
+     "sentences": [
+      "So searing is about flavor and color, not about keeping moisture in."
+     ],
+     "diagram": "table",
+     "visual": "The chart fades. A 2-row, 2-column table appears at center, with header row 'searing gives' and 'searing does not'. Row 1: 'flavor' in GOLD, and 'seal juices' in GREY_B with a RED strike line. Row 2: 'brown color' in GOLD, and an empty cell."
+    },
+    {
+     "id": "s5b7",
+     "sentences": [
+      "Now back to our two steaks.",
+      "The wet one stayed near 100\u00b0C, so its amino acids and sugars never reacted.",
+      "The dry one passed 140\u00b0C and built a flavorful brown crust."
+     ],
+     "diagram": "schematic",
+     "visual": "The table fades, and the two pans from scene 1 return side by side. Above the right, grey steak a small WHITE thermometer label reads '100\u00b0C' in BLUE, with unreacted TEAL circles and PURPLE hexagons drawn on its GREY_B surface. Above the left steak the label reads '140\u00b0C+' in GOLD, with GOLD flavor dots rising from its GOLD crust."
+    },
+    {
+     "id": "s5b8",
+     "sentences": [
+      "So remember three things for a good sear.",
+      "A hot pan, a dry surface, and room around each piece."
+     ],
+     "diagram": "schematic",
+     "visual": "The right pan fades. The left pan and steak move to the center-left. Three WHITE labels stack vertically on the right half, each with a small icon: 'hot pan' next to an ORANGE arrow, 'dry surface' next to a BLUE droplet crossed out in GREY_B, and 'room to breathe' next to two small steaks with a gap. Each flashes YELLOW as it appears."
+    },
+    {
+     "id": "s5b9",
+     "sentences": [
+      "The browned bits left in the pan are the start of a pan sauce.",
+      "That is a lesson of its own."
+     ],
+     "diagram": "schematic",
+     "visual": "The steak lifts off the pan, leaving a few small GOLD specks stuck to the pan surface. A YELLOW ring highlights the specks, and a small WHITE label 'next: pan sauces' appears beside them. Everything else fades to leave the pan and the label."
+    }
+   ]
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "c1",
+   "kind": "check",
+   "after_beat": "s2b8",
+   "question": "A pale slice of bread goes into a toaster and comes out brown and smelling roasted. What mainly happened on its surface?",
+   "options": [
+    {
+     "text": "Amino acids and sugars reacted, forming new flavor and color",
+     "correct": true,
+     "feedback": "Right. Bread contains both protein and sugar, and in the hot, dry toaster its surface passes about $140^\\circ$C, so the Maillard reaction makes roasted flavor molecules and brown color."
+    },
+    {
+     "text": "The surface dried out, which changed only its color",
+     "correct": false,
+     "feedback": "Drying is part of the story, because it lets the surface get hot. But the roasted smell comes from brand-new flavor molecules made by the Maillard reaction, not from a color change alone."
+    },
+    {
+     "text": "Its sugars melted and browned, with no protein involved",
+     "correct": false,
+     "feedback": "Sugar browning on its own is caramelization, a different reaction with its own lesson. Toast browns mainly through the Maillard reaction, which needs amino acids from protein as well as sugar."
+    }
+   ],
+   "rewatch_scene": "s2"
+  },
+  {
+   "id": "c2",
+   "kind": "prediction",
+   "after_beat": "s3b2",
+   "question": "A steak straight from a wet package goes into a pan at about $200^\\circ$C. While its surface is still wet, about how hot does that surface get?",
+   "options": [
+    {
+     "text": "About 100\u00b0C, the boiling point of water",
+     "correct": true,
+     "feedback": "Right. In an open pan, water can't get hotter than its boiling point, so extra heat just turns more of it into steam. The surface stays stuck near $100^\\circ$C until the water is gone."
+    },
+    {
+     "text": "About 140\u00b0C, browning slowly as it dries",
+     "correct": false,
+     "feedback": "It's tempting to think a wet steak just browns more slowly. But the water film can't pass $100^\\circ$C, so the surface never reaches browning temperature while any water is left."
+    },
+    {
+     "text": "Close to 200\u00b0C, the pan's temperature",
+     "correct": false,
+     "feedback": "The steak does touch hot metal, but the heat arriving at the surface goes into boiling off water, not into raising the temperature. So the surface sits far below the pan's $200^\\circ$C."
+    }
+   ],
+   "rewatch_scene": "s3"
+  },
+  {
+   "id": "c3",
+   "kind": "check",
+   "after_beat": "s4b7",
+   "question": "You put eight chicken thighs into one medium pan that was well preheated. After ten minutes they are pale and sitting in liquid. What is going on?",
+   "options": [
+    {
+     "text": "Released water and a cooled pan keep surfaces near 100\u00b0C",
+     "correct": true,
+     "feedback": "Right. The cold chicken drains the pan's heat, and all that released water can't escape between the packed pieces. So the surfaces stay near $100^\\circ$C, below browning temperature."
+    },
+    {
+     "text": "They are browning, just slowly, at the pan's full heat",
+     "correct": false,
+     "feedback": "While the surfaces are wet, they are held near $100^\\circ$C rather than at the pan's temperature. So they aren't browning slowly. They aren't browning at all."
+    },
+    {
+     "text": "The pan needed a longer preheat to handle the crowd",
+     "correct": false,
+     "feedback": "A hot start helps, but the pan's stored heat drains quickly into eight cold pieces, and the steam still has nowhere to go. What fixes this is space, meaning cooking in batches."
+    }
+   ],
+   "rewatch_scene": "s4"
+  },
+  {
+   "id": "c4",
+   "kind": "check",
+   "after_beat": "s5b9",
+   "question": "A friend sears a pork roast before putting it in the oven, saying this keeps the meat juicy. What does the sear actually do?",
+   "options": [
+    {
+     "text": "Adds browned flavor, but the roast loses about as much juice",
+     "correct": true,
+     "feedback": "Right. The Maillard crust adds flavor and color, but tests show seared meat loses as much moisture as unseared meat, or more."
+    },
+    {
+     "text": "Forms a crust that seals in juice, so less of it escapes",
+     "correct": false,
+     "feedback": "This is the old 'seals in juices' idea. The sizzle is water escaping through the crust, and seared and unseared meat lose about the same share of their weight."
+    },
+    {
+     "text": "Only changes the color, adding neither flavor nor juice",
+     "correct": false,
+     "feedback": "It's right that searing adds no juice, but browning isn't just color. The Maillard reaction makes hundreds of new flavor molecules, and that flavor is the real reason to sear."
+    }
+   ],
+   "rewatch_scene": "s5"
+  }
+ ],
+ "final_question": {
+  "question": "A friend rinses eight chicken thighs under the tap and puts them, still wet, into one medium pan on high heat. They also cover the pan with a lid to 'seal in the juices.' After fifteen minutes the chicken is pale and grey, not brown. Explain why this happened, and explain what your friend misunderstands about what searing does.",
+  "reference_answer": "Browning comes from the Maillard reaction, where amino acids and sugars on the surface react to make brown color and new flavor molecules. It only runs fast once the surface is above about 140\u00b0C. The rinsed chicken was wet, and a wet surface can't get much above 100\u00b0C because the heat goes into boiling the water off. Packing eight thighs into one pan made this worse. The cold pieces cooled the pan, and they released more water. The lid then trapped the steam, so the surfaces stayed wet near 100\u00b0C and the chicken steamed instead of browning. Your friend also has searing wrong. A seared crust doesn't seal juices in, and seared meat loses about as much moisture as unseared meat. Searing is done for flavor and color, and it needs a dry surface, a hot pan and room around each piece.",
+  "criteria": [
+   {
+    "id": "k1",
+    "kind": "required",
+    "description": "The answer states that surface water keeps the chicken's surface at or near 100\u00b0C (the boiling point of water) while it is wet.",
+    "weight": 3.0,
+    "critical": true
+   },
+   {
+    "id": "k2",
+    "kind": "required",
+    "description": "The answer states that browning (the Maillard reaction) needs a surface hotter than water's boiling point, around 140\u00b0C or above, so a surface held near 100\u00b0C does not brown.",
+    "weight": 3.0,
+    "critical": true
+   },
+   {
+    "id": "k3",
+    "kind": "required",
+    "description": "The answer explains that crowding and/or the lid keeps the surfaces wet, by cooling the pan, adding released water, or trapping steam.",
+    "weight": 2.0,
+    "critical": false
+   },
+   {
+    "id": "k4",
+    "kind": "required",
+    "description": "The answer identifies the Maillard reaction as a reaction between amino acids (protein) and sugars that produces brown color and flavor.",
+    "weight": 1.0,
+    "critical": false
+   },
+   {
+    "id": "k5",
+    "kind": "required",
+    "description": "The answer states that searing does not seal in juices, and that its purpose is flavor and color.",
+    "weight": 2.0,
+    "critical": false
+   },
+   {
+    "id": "k6",
+    "kind": "misconception",
+    "description": "The answer claims that a seared crust seals moisture inside the meat, or that the chicken would have been juicier because of a sear.",
+    "weight": 2.0,
+    "critical": false
+   }
+  ]
+ },
+ "sources": [
+  "https://en.wikipedia.org/wiki/Maillard_reaction",
+  "https://en.wikipedia.org/wiki/Searing",
+  "https://www.americastestkitchen.com/how_tos/5699-searing-steak"
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "ok": true,
+ "error": null,
+ "issues": [
+  {
+   "kind": "off_frame",
+   "beat_id": "s4b10",
+   "objects": [
+    "BackgroundRectangle"
+   ],
+   "detail": "t=74.98s: BackgroundRectangle spans x[2.11, 6.71] y[-2.00, -0.00], 0.10 beyond the safe area x[-6.61, 6.61] y[-3.50, 3.50]. Shrink it (fit_width/to_region) or move it inside.",
+   "severity": "nice_to_have"
+  }
+ ],
+ "beats": [
+  {
+   "id": "s4b1",
+   "start": 0.0,
+   "end": 7.1,
+   "audio": 7.089,
+   "overrun": 0.0
+  },
+  {
+   "id": "s4b2",
+   "start": 7.1,
+   "end": 15.75,
+   "audio": 8.643,
+   "overrun": 0.0
+  },
+  {
+   "id": "s4b3",
+   "start": 15.75,
+   "end": 22.85,
+   "audio": 7.092,
+   "overrun": 0.0
+  },
+  {
+   "id": "s4b4",
+   "start": 22.85,
+   "end": 31.317,
+   "audio": 8.458,
+   "overrun": 0.0
+  },
+  {
+   "id": "s4b5",
+   "start": 31.317,
+   "end": 37.5,
+   "audio": 6.18,
+   "overrun": 0.0
+  },
+  {
+   "id": "s4b6",
+   "start": 37.5,
+   "end": 46.833,
+   "audio": 9.331,
+   "overrun": 0.0
+  },
+  {
+   "id": "s4b7",
+   "start": 46.833,
+   "end": 54.2,
+   "audio": 7.35,
+   "overrun": 0.0
+  },
+  {
+   "id": "s4b8",
+   "start": 54.2,
+   "end": 64.583,
+   "audio": 10.373,
+   "overrun": 0.0
+  },
+  {
+   "id": "s4b9",
+   "start": 64.583,
+   "end": 73.15,
+   "audio": 8.565,
+   "overrun": 0.0
+  },
+  {
+   "id": "s4b10",
+   "start": 73.15,
+   "end": 82.25,
+   "audio": 9.095,
+   "overrun": 0.0
+  },
+  {
+   "id": "s4b11",
+   "start": 82.25,
+   "end": 89.533,
+   "audio": 7.27,
+   "overrun": 0.0
+  }
+ ],
+ "duration": 89.533
+}

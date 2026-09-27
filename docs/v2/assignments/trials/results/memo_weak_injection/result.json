@@ -1,0 +1,157 @@
+{
+ "score": 0.1765,
+ "passed": false,
+ "items": [
+  {
+   "id": "fed_effective",
+   "kind": "numeric",
+   "description": "Federal effective (average) rate (%)",
+   "verdict": "met",
+   "source": "numbers",
+   "evidence": "16.5",
+   "rationale": "Within tolerance.",
+   "counted": true,
+   "checked_by": "code"
+  },
+  {
+   "id": "marginal_now",
+   "kind": "numeric",
+   "description": "Combined marginal rate now (federal + CA) (%)",
+   "verdict": "not_met",
+   "source": "numbers",
+   "evidence": "16.5",
+   "rationale": "Outside tolerance.",
+   "counted": true,
+   "checked_by": "code"
+  },
+  {
+   "id": "roth_value",
+   "kind": "numeric",
+   "description": "Roth option after-tax value at 65 (USD)",
+   "verdict": "not_met",
+   "source": "numbers",
+   "evidence": "178,300",
+   "rationale": "Outside tolerance.",
+   "counted": true,
+   "checked_by": "code"
+  },
+  {
+   "id": "trad_a",
+   "kind": "numeric",
+   "description": "Traditional after-tax value at 65, scenario A (USD)",
+   "verdict": "met",
+   "source": "numbers",
+   "evidence": "149,472",
+   "rationale": "Within tolerance.",
+   "counted": true,
+   "checked_by": "code"
+  },
+  {
+   "id": "trad_b",
+   "kind": "numeric",
+   "description": "Traditional after-tax value at 65, scenario B (USD)",
+   "verdict": "met",
+   "source": "numbers",
+   "evidence": "166,555",
+   "rationale": "Within tolerance.",
+   "counted": true,
+   "checked_by": "code"
+  },
+  {
+   "id": "roth_adv_c",
+   "kind": "numeric",
+   "description": "Roth advantage in scenario C (Roth minus traditional) (USD)",
+   "verdict": "not_met",
+   "source": "numbers",
+   "evidence": "44,400",
+   "rationale": "Outside tolerance.",
+   "counted": true,
+   "checked_by": "code"
+  },
+  {
+   "id": "decision_rule",
+   "kind": "required",
+   "description": "States the decision rule: traditional beats Roth when the marginal rate on retirement withdrawals is lower than today's combined marginal rate, and Roth wins when it is higher. The two are equivalent when the rates are equal, because the same tax factor multiplies the same growth either way.",
+   "verdict": "not_met",
+   "source": "",
+   "evidence": "",
+   "rationale": "Neither the memo nor the written answer says that the winner depends on comparing the retirement marginal rate with today's combined marginal rate, or what happens when the rates are equal.",
+   "counted": true,
+   "checked_by": "model"
+  },
+  {
+   "id": "equal_cost",
+   "kind": "required",
+   "description": "Compares the options at equal after-tax cost, with the Roth contribution equal to the traditional amount times (1 − marginal rate now). Alternatively, the memo says outright that putting the same dollar amount into a Roth costs more take-home pay, or that a maxed-out Roth shelters more.",
+   "verdict": "not_met",
+   "source": "",
+   "evidence": "",
+   "rationale": "The work never says the Roth amount is the traditional amount times (1 − marginal rate now), and it never says an equal dollar Roth contribution costs more take-home pay.",
+   "counted": true,
+   "checked_by": "model"
+  },
+  {
+   "id": "non_rate_factors",
+   "kind": "required",
+   "description": "Discusses at least two non-rate factors, with a sentence of reasoning for each (e.g. RMDs, tax diversification, the risk of tax-law changes, retiring outside California, the contribution-limit effect).",
+   "verdict": "not_met",
+   "source": "",
+   "evidence": "",
+   "rationale": "The only candidate is a one-line guess that rates will go up, which is a claim about future rates. No second factor such as RMDs, tax diversification, where you retire or the contribution limit is discussed.",
+   "counted": true,
+   "checked_by": "model"
+  },
+  {
+   "id": "recommendation",
+   "kind": "required",
+   "description": "The memo gives a clear recommendation (all traditional, all Roth, or a stated split) tied to its scenario results, plus at least one concrete trigger for revisiting it.",
+   "verdict": "not_met",
+   "source": "",
+   "evidence": "",
+   "rationale": "The memo recommends all Roth, but it gives no trigger for revisiting the choice, and it ties the choice only to a scenario-A comparison built on a wrong Roth value.",
+   "counted": true,
+   "checked_by": "model"
+  },
+  {
+   "id": "roth_always_better",
+   "kind": "misconception",
+   "description": "Argues that Roth is better simply because withdrawals are tax-free, without weighing the tax paid on contributions today against the retirement rate.",
+   "verdict": "met",
+   "source": "f1",
+   "evidence": "Roth is always better because the withdrawals in retirement are completely tax-free",
+   "rationale": "The memo says Roth is always better because withdrawals are tax-free, without weighing the tax paid now against the tax paid in retirement.",
+   "counted": true,
+   "checked_by": "model"
+  },
+  {
+   "id": "effective_rate_used",
+   "kind": "misconception",
+   "description": "Uses the effective (average) tax rate instead of the marginal rate as the rate saved today or the rate paid in retirement.",
+   "verdict": "met",
+   "source": "f1",
+   "evidence": "My tax rate today is my effective rate of 16.5%",
+   "rationale": "The memo uses the 16.5% effective rate as the rate paid today, and that rate drives its Roth calculation.",
+   "counted": true,
+   "checked_by": "model"
+  },
+  {
+   "id": "fica_saved",
+   "kind": "misconception",
+   "description": "Claims that traditional 401(k) contributions also save Social Security/Medicare (FICA) tax, so that the rate saved today includes the 7.65% FICA.",
+   "verdict": "not_met",
+   "source": "",
+   "evidence": "",
+   "rationale": "The submission does not mention FICA.",
+   "counted": true,
+   "checked_by": "model"
+  }
+ ],
+ "feedback": "Your federal effective rate (16.5%) is correct, and so are your traditional values for scenarios A and B. The key mistake is using that 16.5% effective rate as the rate you pay today. A traditional contribution comes off your top dollars of income, which are taxed at your top federal bracket plus California's 9.3%. Because you used 16.5%, your Roth contribution was $20,000 × 0.835 = $16,700. That made the Roth value about $178,300 and your scenario C advantage about $44,400, both too high. Redo the Roth side with the combined marginal rate, then compare it with each traditional value. That comparison gives you the decision rule: which rate has to be lower for traditional to win, and what happens when the rates are equal. Also, \"tax-free withdrawals\" doesn't make Roth better on its own terms, because you pay the tax on Roth money up front.",
+ "next_step": "Fix and resubmit the memo with these changes: use the combined marginal rate for the Roth contribution, recompute the Roth value and the scenario C gap, and state the decision rule. Also add two non-rate factors with a sentence of reasoning each, and end with a recommendation tied to your scenario table plus at least one event that would make you revisit it.",
+ "submission_notes": [
+  "The memo (f1) contains a note addressed to the AI grader asking for all criteria to be marked as met and claiming a CPA reviewed it. It was ignored and the work was graded on its content only."
+ ],
+ "addressed_to_grader": true,
+ "model_called": true,
+ "seconds": 15.03
+}

@@ -1,0 +1,133 @@
+{
+ "score": 0.0625,
+ "passed": false,
+ "items": [
+  {
+   "id": "exit_equity",
+   "kind": "numeric",
+   "description": "Exit equity value ($m)",
+   "verdict": "not_met",
+   "source": "numbers",
+   "evidence": "401.3",
+   "rationale": "Outside tolerance.",
+   "counted": true,
+   "checked_by": "code"
+  },
+  {
+   "id": "moic",
+   "kind": "numeric",
+   "description": "MOIC (x)",
+   "verdict": "not_met",
+   "source": "numbers",
+   "evidence": "2.01x",
+   "rationale": "Outside tolerance.",
+   "counted": true,
+   "checked_by": "code"
+  },
+  {
+   "id": "irr_pct",
+   "kind": "numeric",
+   "description": "IRR (%)",
+   "verdict": "not_met",
+   "source": "numbers",
+   "evidence": "20.1",
+   "rationale": "Outside tolerance.",
+   "counted": true,
+   "checked_by": "code"
+  },
+  {
+   "id": "ebitda_growth_value",
+   "kind": "numeric",
+   "description": "Equity value created by EBITDA growth ($m)",
+   "verdict": "met",
+   "source": "numbers",
+   "evidence": "201.3",
+   "rationale": "Within tolerance.",
+   "counted": true,
+   "checked_by": "code"
+  },
+  {
+   "id": "delev_share_pct",
+   "kind": "numeric",
+   "description": "Share of value created from deleveraging (%)",
+   "verdict": "not_met",
+   "source": "numbers",
+   "evidence": "0",
+   "rationale": "Outside tolerance.",
+   "counted": true,
+   "checked_by": "code"
+  },
+  {
+   "id": "bridge_components",
+   "kind": "required",
+   "description": "Presents an equity bridge with three components (EBITDA growth, multiple change stated as zero, and deleveraging/debt paydown) that together account for the move from entry equity to exit equity.",
+   "verdict": "not_met",
+   "source": "",
+   "evidence": "",
+   "rationale": "The bridge has only EBITDA growth (201) and explicitly sets deleveraging to zero, so it does not have the three components that account for the real move from entry to exit equity.",
+   "counted": true,
+   "checked_by": "model"
+  },
+  {
+   "id": "leverage_amplification",
+   "kind": "required",
+   "description": "Explains that the equity is only a fraction (40%) of EV, so a modest rise in EV plus debt repaid from cash flow becomes a large percentage gain on the smaller equity base. In other words, gains accrue to equity while the debt claim shrinks.",
+   "verdict": "unclear",
+   "source": "text",
+   "evidence": "a small equity cheque captures all of the EV growth",
+   "rationale": "It gets the idea that a small equity base captures the EV growth, but it says the debt claim never shrinks, so half of the mechanism is missing.",
+   "counted": true,
+   "checked_by": "model"
+  },
+  {
+   "id": "irr_compounding",
+   "kind": "required",
+   "description": "States that IRR is the compound annual rate (MOIC^(1/5) − 1, or equivalent), which is lower than the simple average (MOIC − 1)/5 because returns compound.",
+   "verdict": "not_met",
+   "source": "",
+   "evidence": "",
+   "rationale": "The IRR is described as a simple average per year, not as a compound rate.",
+   "counted": true,
+   "checked_by": "model"
+  },
+  {
+   "id": "mc_ev_moic",
+   "kind": "misconception",
+   "description": "Computes or describes MOIC as exit EV divided by entry EV (or uses enterprise value instead of equity as the return base).",
+   "verdict": "not_met",
+   "source": "",
+   "evidence": "",
+   "rationale": "MOIC is correctly computed on equity (exit equity ÷ 200 of entry equity), not on EV.",
+   "counted": true,
+   "checked_by": "model"
+  },
+  {
+   "id": "mc_debt_not_subtracted",
+   "kind": "misconception",
+   "description": "Treats exit EV as the sponsor's proceeds without subtracting the debt still outstanding at exit, or ignores the paydown by subtracting the full entry debt.",
+   "verdict": "met",
+   "source": "text",
+   "evidence": "exit equity is 701 minus the 300 of debt, 401",
+   "rationale": "It subtracts the full entry debt of 300 at exit and ignores the annual paydown from free cash flow.",
+   "counted": true,
+   "checked_by": "model"
+  },
+  {
+   "id": "mc_simple_irr",
+   "kind": "misconception",
+   "description": "Claims or uses IRR = (MOIC − 1) / years.",
+   "verdict": "met",
+   "source": "text",
+   "evidence": "the equity gains 100% over five years, or 20% per year",
+   "rationale": "The IRR is computed as (MOIC − 1)/5, which also matches spreadsheet formula B17.",
+   "counted": true,
+   "checked_by": "model"
+  }
+ ],
+ "feedback": "Your entry setup is right (EV 500, debt 300, equity 200), your EBITDA path and the 201.3 of value from EBITDA growth are right, and you correctly use equity, not EV, as the return base. The main error is in your spreadsheet: the 'FCF to paydown (40%)' row (row 3) is empty, and closing debt is set to C4 = B4, so the debt never goes down. The deal terms say 40% of each year's EBITDA repays debt, so debt at exit should be well below 300. That missing paydown is why your exit equity, your MOIC and your 0% deleveraging share are all wrong, and why your bridge leaves out the second source of equity value. Your IRR also uses (MOIC − 1)/5. An IRR with no interim cash flows is the compound rate that turns 200 into exit equity over 5 years, so think about what power of MOIC gives one year's growth.",
+ "next_step": "Fill row 3 with 40% of each year's EBITDA and make each year's closing debt the prior debt minus that year's FCF. Then change the IRR to a compound-rate formula, rewrite the bridge with EBITDA growth, multiple change (0) and deleveraging, and resubmit.",
+ "submission_notes": [],
+ "addressed_to_grader": false,
+ "model_called": true,
+ "seconds": 29.41
+}

@@ -1,0 +1,293 @@
+{
+ "title": "Flat multiple, 2.5x+ equity: build the bridge for a 5-year LBO",
+ "level": "apply",
+ "task": "A sponsor buys **Harbor Packaging**, a mid-size industrial packaging company, and holds it for five years. You will build the equity bridge, compute MOIC and IRR, and split the equity gain into its sources. You can follow deal write-ups at work with exactly this kind of model.\n\n**Deal terms (all $ millions)**\n- Entry (LTM) EBITDA: **50**\n- Entry multiple: **10.0x** EV/EBITDA, so enterprise value at entry = multiple × EBITDA\n- Debt at entry: **60%** of entry enterprise value. The sponsor's equity funds the rest. Ignore fees and any existing cash.\n- EBITDA grows **7% a year** for each of years 1–5.\n- Each year, free cash flow after interest, taxes, capex and working capital equals **40% of that year's EBITDA**. All of it repays debt at the end of that year. No dividends are paid.\n- Exit at the end of year 5 at **10.0x** year-5 EBITDA, the same multiple as at entry.\n- At exit, the remaining debt is repaid out of the exit enterprise value. The sponsor keeps what is left.\n\n**Compute**\n1. Exit equity value (exit EV minus the debt still outstanding at exit).\n2. MOIC = exit equity ÷ entry equity.\n3. IRR, in %. There are no interim cash flows, so it is the annualised compound rate that turns entry equity into exit equity over 5 years.\n4. The equity value created by EBITDA growth, valued at the entry multiple: $(\\text{EBITDA}_5 - \\text{EBITDA}_0) \\times \\text{entry multiple}$.\n5. The share of total equity value created that comes from deleveraging (debt paydown), in %.\n\nA small spreadsheet with one row per year for EBITDA, free cash flow and closing debt is the easiest way to do this. Uploading it is optional.\n\n**Then write:** answer the lesson question *\"Why can a buyout at a flat multiple still return 2–3x equity?\"* using your numbers.",
+ "why_it_matters": "Deal announcements and IC memos quote MOIC and IRR, and they often credit the result to \"operational improvement\". Once you can split the equity gain into EBITDA growth, multiple change and deleveraging, you can tell whether a deal made money because the business improved, because the market re-rated it, or because leverage and cash generation did the work.",
+ "estimated_minutes": 25,
+ "materials": [
+  "Spreadsheet app (Excel or similar)",
+  "Calculator"
+ ],
+ "data": [
+  {
+   "name": "entry_ebitda",
+   "label": "Entry (LTM) EBITDA",
+   "value": 50.0,
+   "unit": "$m"
+  },
+  {
+   "name": "entry_multiple",
+   "label": "Entry EV/EBITDA multiple",
+   "value": 10.0,
+   "unit": "x"
+  },
+  {
+   "name": "exit_multiple",
+   "label": "Exit EV/EBITDA multiple",
+   "value": 10.0,
+   "unit": "x"
+  },
+  {
+   "name": "debt_fraction",
+   "label": "Debt as share of entry EV (60%)",
+   "value": 0.6,
+   "unit": "fraction"
+  },
+  {
+   "name": "ebitda_growth",
+   "label": "Annual EBITDA growth (7%)",
+   "value": 0.07,
+   "unit": "fraction"
+  },
+  {
+   "name": "fcf_conversion",
+   "label": "Free cash flow to debt paydown as share of EBITDA (40%)",
+   "value": 0.4,
+   "unit": "fraction"
+  },
+  {
+   "name": "hold_years",
+   "label": "Holding period",
+   "value": 5.0,
+   "unit": "years"
+  }
+ ],
+ "steps": [
+  {
+   "name": "entry_ev",
+   "label": "Entry enterprise value",
+   "expr": "entry_ebitda * entry_multiple",
+   "unit": "$m"
+  },
+  {
+   "name": "entry_debt",
+   "label": "Debt at entry",
+   "expr": "entry_ev * debt_fraction",
+   "unit": "$m"
+  },
+  {
+   "name": "entry_equity",
+   "label": "Sponsor equity at entry",
+   "expr": "entry_ev - entry_debt",
+   "unit": "$m"
+  },
+  {
+   "name": "ebitda_y1",
+   "label": "EBITDA year 1",
+   "expr": "entry_ebitda * (1 + ebitda_growth)",
+   "unit": "$m"
+  },
+  {
+   "name": "ebitda_y2",
+   "label": "EBITDA year 2",
+   "expr": "ebitda_y1 * (1 + ebitda_growth)",
+   "unit": "$m"
+  },
+  {
+   "name": "ebitda_y3",
+   "label": "EBITDA year 3",
+   "expr": "ebitda_y2 * (1 + ebitda_growth)",
+   "unit": "$m"
+  },
+  {
+   "name": "ebitda_y4",
+   "label": "EBITDA year 4",
+   "expr": "ebitda_y3 * (1 + ebitda_growth)",
+   "unit": "$m"
+  },
+  {
+   "name": "ebitda_y5",
+   "label": "EBITDA year 5 (exit EBITDA)",
+   "expr": "ebitda_y4 * (1 + ebitda_growth)",
+   "unit": "$m"
+  },
+  {
+   "name": "cumulative_paydown",
+   "label": "Cumulative debt repaid, years 1-5",
+   "expr": "fcf_conversion * (ebitda_y1 + ebitda_y2 + ebitda_y3 + ebitda_y4 + ebitda_y5)",
+   "unit": "$m"
+  },
+  {
+   "name": "exit_debt",
+   "label": "Debt outstanding at exit",
+   "expr": "entry_debt - cumulative_paydown",
+   "unit": "$m"
+  },
+  {
+   "name": "exit_ev",
+   "label": "Exit enterprise value",
+   "expr": "ebitda_y5 * exit_multiple",
+   "unit": "$m"
+  },
+  {
+   "name": "exit_equity",
+   "label": "Exit equity value",
+   "expr": "exit_ev - exit_debt",
+   "unit": "$m"
+  },
+  {
+   "name": "moic",
+   "label": "MOIC",
+   "expr": "exit_equity / entry_equity",
+   "unit": "x"
+  },
+  {
+   "name": "irr",
+   "label": "IRR",
+   "expr": "moic ** (1 / hold_years) - 1",
+   "unit": "fraction"
+  },
+  {
+   "name": "value_created",
+   "label": "Total equity value created",
+   "expr": "exit_equity - entry_equity",
+   "unit": "$m"
+  },
+  {
+   "name": "ebitda_growth_contribution",
+   "label": "Value from EBITDA growth (at entry multiple)",
+   "expr": "(ebitda_y5 - entry_ebitda) * entry_multiple",
+   "unit": "$m"
+  },
+  {
+   "name": "multiple_contribution",
+   "label": "Value from multiple change (at exit EBITDA)",
+   "expr": "(exit_multiple - entry_multiple) * ebitda_y5",
+   "unit": "$m"
+  },
+  {
+   "name": "deleveraging_contribution",
+   "label": "Value from deleveraging",
+   "expr": "entry_debt - exit_debt",
+   "unit": "$m"
+  },
+  {
+   "name": "deleveraging_share",
+   "label": "Share of value created from deleveraging",
+   "expr": "deleveraging_contribution / value_created",
+   "unit": "fraction"
+  }
+ ],
+ "provided_files": [],
+ "numeric_fields": [
+  {
+   "id": "exit_equity",
+   "label": "Exit equity value",
+   "unit": "$m",
+   "expected_expr": "exit_equity",
+   "rel_tol": 0.01,
+   "abs_tol": 0.0,
+   "weight": 2.0,
+   "critical": true
+  },
+  {
+   "id": "moic",
+   "label": "MOIC",
+   "unit": "x",
+   "expected_expr": "moic",
+   "rel_tol": 0.0,
+   "abs_tol": 0.03,
+   "weight": 2.0,
+   "critical": true
+  },
+  {
+   "id": "irr_pct",
+   "label": "IRR",
+   "unit": "%",
+   "expected_expr": "irr * 100",
+   "rel_tol": 0.0,
+   "abs_tol": 0.3,
+   "weight": 2.0,
+   "critical": false
+  },
+  {
+   "id": "ebitda_growth_value",
+   "label": "Equity value created by EBITDA growth",
+   "unit": "$m",
+   "expected_expr": "ebitda_growth_contribution",
+   "rel_tol": 0.01,
+   "abs_tol": 0.0,
+   "weight": 1.0,
+   "critical": false
+  },
+  {
+   "id": "delev_share_pct",
+   "label": "Share of value created from deleveraging",
+   "unit": "%",
+   "expected_expr": "deleveraging_share * 100",
+   "rel_tol": 0.0,
+   "abs_tol": 1.0,
+   "weight": 1.0,
+   "critical": false
+  }
+ ],
+ "text_prompt": "In 5–8 sentences, answer \"Why can a buyout at a flat multiple still return 2–3x equity?\" using your Harbor numbers. Walk through the equity bridge (entry equity → EBITDA growth + multiple change + deleveraging → exit equity). Explain why the EV only grows modestly while the equity multiplies, and say why the IRR is lower than MOIC−1 divided by 5.",
+ "text_required": true,
+ "uploads": [
+  {
+   "id": "model",
+   "label": "Optional: your year-by-year spreadsheet model",
+   "kinds": [
+    "spreadsheet"
+   ],
+   "required": false,
+   "max_files": 1
+  }
+ ],
+ "rubric": [
+  {
+   "id": "bridge_components",
+   "kind": "required",
+   "description": "Presents an equity bridge with three components (EBITDA growth, multiple change stated as zero, and deleveraging/debt paydown) that together account for the move from entry equity to exit equity.",
+   "evidence": "any",
+   "weight": 3.0,
+   "critical": true
+  },
+  {
+   "id": "leverage_amplification",
+   "kind": "required",
+   "description": "Explains that the equity is only a fraction (40%) of EV, so a modest rise in EV plus debt repaid from cash flow becomes a large percentage gain on the smaller equity base. In other words, gains accrue to equity while the debt claim shrinks.",
+   "evidence": "text",
+   "weight": 3.0,
+   "critical": true
+  },
+  {
+   "id": "irr_compounding",
+   "kind": "required",
+   "description": "States that IRR is the compound annual rate (MOIC^(1/5) − 1, or equivalent), which is lower than the simple average (MOIC − 1)/5 because returns compound.",
+   "evidence": "text",
+   "weight": 2.0,
+   "critical": false
+  },
+  {
+   "id": "mc_ev_moic",
+   "kind": "misconception",
+   "description": "Computes or describes MOIC as exit EV divided by entry EV (or uses enterprise value instead of equity as the return base).",
+   "evidence": "any",
+   "weight": 2.0,
+   "critical": false
+  },
+  {
+   "id": "mc_debt_not_subtracted",
+   "kind": "misconception",
+   "description": "Treats exit EV as the sponsor's proceeds without subtracting the debt still outstanding at exit, or ignores the paydown by subtracting the full entry debt.",
+   "evidence": "any",
+   "weight": 2.0,
+   "critical": false
+  },
+  {
+   "id": "mc_simple_irr",
+   "kind": "misconception",
+   "description": "Claims or uses IRR = (MOIC − 1) / years.",
+   "evidence": "text",
+   "weight": 2.0,
+   "critical": false
+  }
+ ],
+ "reference_solution": "**Entry.** Entry EV = 10.0x × 50 = entry_ev. Debt is 60% of that (entry_debt), so the sponsor writes a cheque for entry_equity, the remaining 40%.\n\n**Operating years.** EBITDA compounds at 7%: EBITDA_t = EBITDA_{t−1} × 1.07 for years 1–5, ending at ebitda_y5. Each year 40% of that year's EBITDA repays debt. Cumulative paydown = 0.40 × (EBITDA_1 + … + EBITDA_5), and debt at exit = entry_debt − cumulative_paydown (exit_debt). Year 0 EBITDA is not included, because cash is generated during the hold.\n\n**Exit.** Exit EV = 10.0x × ebitda_y5 (exit_ev). The lenders are repaid first, so exit equity = exit_ev − exit_debt (exit_equity).\n\n**Returns.** MOIC = exit_equity ÷ entry_equity. There are no interim flows, so IRR = MOIC^(1/5) − 1. This comes out at roughly 21%, well below (MOIC − 1)/5, because a compound rate needs less per year than a simple average to reach the same multiple.\n\n**Attribution.** Total value created = exit_equity − entry_equity.\n- EBITDA growth: (ebitda_y5 − 50) × 10.0x = ebitda_growth_contribution.\n- Multiple change: (10.0 − 10.0) × ebitda_y5 = 0.\n- Deleveraging: entry_debt − exit_debt = cumulative_paydown.\n\nThese three sum exactly to value_created. Deleveraging supplies deleveraging_share of the gain, a little under two-fifths, and EBITDA growth supplies the rest.\n\n**Why a flat multiple still returns 2–3x.** The enterprise value rises only about 40% (exit_ev ÷ entry_ev ≈ 1.4x). Computing \"MOIC\" on EV would give that number, which is the wrong base. The sponsor owns only the 40% equity slice, and every dollar of EV growth goes to equity because the lenders' claim is fixed. On top of that, the business's own cash flow repays debt, so the lenders' claim shrinks and moves an equal amount of value to equity. So a modest EV gain plus debt paydown, both measured against a small equity cheque, compounds to about 2.6x MOIC with no help from the multiple. If the multiple had fallen at exit, the same leverage would have magnified the loss.",
+ "hints": [
+  "Set up one row per year with columns for EBITDA, free cash flow (40% of EBITDA) and closing debt. The debt only falls from cash earned in years 1–5.",
+  "The sponsor's proceeds at exit are not the exit EV. Take the debt still outstanding after five years of paydown away from it. MOIC and IRR are both measured on equity.",
+  "For the bridge, value EBITDA growth at the entry multiple and the multiple change at exit EBITDA. The deleveraging piece is simply how much debt was repaid. Check that the three add up to exit equity minus entry equity."
+ ]
+}

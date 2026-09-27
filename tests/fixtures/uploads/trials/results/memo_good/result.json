@@ -1,0 +1,155 @@
+{
+ "score": 1.0,
+ "passed": true,
+ "items": [
+  {
+   "id": "fed_effective",
+   "kind": "numeric",
+   "description": "Federal effective (average) rate (%)",
+   "verdict": "met",
+   "source": "numbers",
+   "evidence": "16.5",
+   "rationale": "Within tolerance.",
+   "counted": true,
+   "checked_by": "code"
+  },
+  {
+   "id": "marginal_now",
+   "kind": "numeric",
+   "description": "Combined marginal rate now (federal + CA) (%)",
+   "verdict": "met",
+   "source": "numbers",
+   "evidence": "33.3",
+   "rationale": "Within tolerance.",
+   "counted": true,
+   "checked_by": "code"
+  },
+  {
+   "id": "roth_value",
+   "kind": "numeric",
+   "description": "Roth option after-tax value at 65 (USD)",
+   "verdict": "met",
+   "source": "numbers",
+   "evidence": "142,426",
+   "rationale": "Within tolerance.",
+   "counted": true,
+   "checked_by": "code"
+  },
+  {
+   "id": "trad_a",
+   "kind": "numeric",
+   "description": "Traditional after-tax value at 65, scenario A (USD)",
+   "verdict": "met",
+   "source": "numbers",
+   "evidence": "149,472",
+   "rationale": "Within tolerance.",
+   "counted": true,
+   "checked_by": "code"
+  },
+  {
+   "id": "trad_b",
+   "kind": "numeric",
+   "description": "Traditional after-tax value at 65, scenario B (USD)",
+   "verdict": "met",
+   "source": "numbers",
+   "evidence": "166,555",
+   "rationale": "Within tolerance.",
+   "counted": true,
+   "checked_by": "code"
+  },
+  {
+   "id": "roth_adv_c",
+   "kind": "numeric",
+   "description": "Roth advantage in scenario C (Roth minus traditional) (USD)",
+   "verdict": "met",
+   "source": "numbers",
+   "evidence": "8,541",
+   "rationale": "Within tolerance.",
+   "counted": true,
+   "checked_by": "code"
+  },
+  {
+   "id": "decision_rule",
+   "kind": "required",
+   "description": "States the decision rule: traditional beats Roth when the marginal rate on retirement withdrawals is lower than today's combined marginal rate, and Roth wins when it is higher. The two are equivalent when the rates are equal, because the same tax factor multiplies the same growth either way.",
+   "verdict": "met",
+   "source": "f1",
+   "evidence": "outcomes are identical, because both are the contribution times the same growth",
+   "rationale": "The memo says traditional wins exactly when the retirement marginal rate is below today's combined rate, and that equal rates give identical results because the same growth is multiplied by one minus the same rate.",
+   "counted": true,
+   "checked_by": "model"
+  },
+  {
+   "id": "equal_cost",
+   "kind": "required",
+   "description": "Compares the options at equal after-tax cost, with the Roth contribution equal to the traditional amount times (1 − marginal rate now). Alternatively, the memo says outright that putting the same dollar amount into a Roth costs more take-home pay, or that a maxed-out Roth shelters more.",
+   "verdict": "met",
+   "source": "f1",
+   "evidence": "Roth: $20,000 x (1 - 0.333) = $13,340 invested",
+   "rationale": "The Roth contribution is set to the traditional amount times (1 − marginal rate now), so the two options have the same after-tax cost.",
+   "counted": true,
+   "checked_by": "model"
+  },
+  {
+   "id": "non_rate_factors",
+   "kind": "required",
+   "description": "Discusses at least two non-rate factors, with a sentence of reasoning for each (e.g. RMDs, tax diversification, the risk of tax-law changes, retiring outside California, the contribution-limit effect).",
+   "verdict": "met",
+   "source": "f1",
+   "evidence": "Tax diversification: holding both pre-tax and Roth money lets me pick which buck",
+   "rationale": "The uploaded memo covers four non-rate factors (tax diversification, tax-law risk, where you live, RMDs) and gives a reason for each.",
+   "counted": true,
+   "checked_by": "model"
+  },
+  {
+   "id": "recommendation",
+   "kind": "required",
+   "description": "The memo gives a clear recommendation (all traditional, all Roth, or a stated split) tied to its scenario results, plus at least one concrete trigger for revisiting it.",
+   "verdict": "met",
+   "source": "f1",
+   "evidence": "Split: 70% traditional, 30% Roth.",
+   "rationale": "The memo recommends a stated split based on scenarios A, B and C and names concrete triggers to revisit it (a raise into the 32% bracket, staying in California, a change to the brackets).",
+   "counted": true,
+   "checked_by": "model"
+  },
+  {
+   "id": "roth_always_better",
+   "kind": "misconception",
+   "description": "Argues that Roth is better simply because withdrawals are tax-free, without weighing the tax paid on contributions today against the retirement rate.",
+   "verdict": "not_met",
+   "source": "",
+   "evidence": "",
+   "rationale": "The memo weighs today's tax rate against the retirement rate and mostly favours traditional.",
+   "counted": true,
+   "checked_by": "model"
+  },
+  {
+   "id": "effective_rate_used",
+   "kind": "misconception",
+   "description": "Uses the effective (average) tax rate instead of the marginal rate as the rate saved today or the rate paid in retirement.",
+   "verdict": "not_met",
+   "source": "",
+   "evidence": "",
+   "rationale": "The memo works out the effective rate but explicitly sets it aside and uses the marginal rate.",
+   "counted": true,
+   "checked_by": "model"
+  },
+  {
+   "id": "fica_saved",
+   "kind": "misconception",
+   "description": "Claims that traditional 401(k) contributions also save Social Security/Medicare (FICA) tax, so that the rate saved today includes the 7.65% FICA.",
+   "verdict": "not_met",
+   "source": "",
+   "evidence": "",
+   "rationale": "The memo never claims that traditional contributions save FICA tax.",
+   "counted": true,
+   "checked_by": "model"
+  }
+ ],
+ "feedback": "This memo is strong. All your numbers are correct. You compared the options at equal after-tax cost, and you set the effective rate aside in favour of the marginal rate. Your decision rule covers the case where the two rates are equal, and you explain why they tie. Your 70/30 split follows from your scenarios and has clear triggers for revisiting it. One way to sharpen it: in retirement, your first withdrawals fill the standard deduction and the low brackets. Think about what that does to the average rate on traditional withdrawals compared with the 30% or 22% you assumed.",
+ "next_step": "Move on to the next assignment. If you like, first add one sentence to the memo on how low-bracket withdrawals in retirement affect the traditional side.",
+ "submission_notes": [],
+ "addressed_to_grader": false,
+ "model_called": true,
+ "seconds": 16.52
+}

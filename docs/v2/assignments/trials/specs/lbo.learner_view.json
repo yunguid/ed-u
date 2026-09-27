@@ -1,0 +1,96 @@
+{
+ "title": "Flat multiple, 2.5x+ equity: build the bridge for a 5-year LBO",
+ "level": "apply",
+ "task": "A sponsor buys **Harbor Packaging**, a mid-size industrial packaging company, and holds it for five years. You will build the equity bridge, compute MOIC and IRR, and split the equity gain into its sources. You can follow deal write-ups at work with exactly this kind of model.\n\n**Deal terms (all $ millions)**\n- Entry (LTM) EBITDA: **50**\n- Entry multiple: **10.0x** EV/EBITDA, so enterprise value at entry = multiple \u00d7 EBITDA\n- Debt at entry: **60%** of entry enterprise value. The sponsor's equity funds the rest. Ignore fees and any existing cash.\n- EBITDA grows **7% a year** for each of years 1\u20135.\n- Each year, free cash flow after interest, taxes, capex and working capital equals **40% of that year's EBITDA**. All of it repays debt at the end of that year. No dividends are paid.\n- Exit at the end of year 5 at **10.0x** year-5 EBITDA, the same multiple as at entry.\n- At exit, the remaining debt is repaid out of the exit enterprise value. The sponsor keeps what is left.\n\n**Compute**\n1. Exit equity value (exit EV minus the debt still outstanding at exit).\n2. MOIC = exit equity \u00f7 entry equity.\n3. IRR, in %. There are no interim cash flows, so it is the annualised compound rate that turns entry equity into exit equity over 5 years.\n4. The equity value created by EBITDA growth, valued at the entry multiple: $(\\text{EBITDA}_5 - \\text{EBITDA}_0) \\times \\text{entry multiple}$.\n5. The share of total equity value created that comes from deleveraging (debt paydown), in %.\n\nA small spreadsheet with one row per year for EBITDA, free cash flow and closing debt is the easiest way to do this. Uploading it is optional.\n\n**Then write:** answer the lesson question *\"Why can a buyout at a flat multiple still return 2\u20133x equity?\"* using your numbers.",
+ "why_it_matters": "Deal announcements and IC memos quote MOIC and IRR, and they often credit the result to \"operational improvement\". Once you can split the equity gain into EBITDA growth, multiple change and deleveraging, you can tell whether a deal made money because the business improved, because the market re-rated it, or because leverage and cash generation did the work.",
+ "estimated_minutes": 25,
+ "materials": [
+  "Spreadsheet app (Excel or similar)",
+  "Calculator"
+ ],
+ "data": [
+  {
+   "name": "entry_ebitda",
+   "label": "Entry (LTM) EBITDA",
+   "value": 50.0,
+   "unit": "$m"
+  },
+  {
+   "name": "entry_multiple",
+   "label": "Entry EV/EBITDA multiple",
+   "value": 10.0,
+   "unit": "x"
+  },
+  {
+   "name": "exit_multiple",
+   "label": "Exit EV/EBITDA multiple",
+   "value": 10.0,
+   "unit": "x"
+  },
+  {
+   "name": "debt_fraction",
+   "label": "Debt as share of entry EV (60%)",
+   "value": 0.6,
+   "unit": "fraction"
+  },
+  {
+   "name": "ebitda_growth",
+   "label": "Annual EBITDA growth (7%)",
+   "value": 0.07,
+   "unit": "fraction"
+  },
+  {
+   "name": "fcf_conversion",
+   "label": "Free cash flow to debt paydown as share of EBITDA (40%)",
+   "value": 0.4,
+   "unit": "fraction"
+  },
+  {
+   "name": "hold_years",
+   "label": "Holding period",
+   "value": 5.0,
+   "unit": "years"
+  }
+ ],
+ "provided_files": [],
+ "numeric_fields": [
+  {
+   "id": "exit_equity",
+   "label": "Exit equity value",
+   "unit": "$m"
+  },
+  {
+   "id": "moic",
+   "label": "MOIC",
+   "unit": "x"
+  },
+  {
+   "id": "irr_pct",
+   "label": "IRR",
+   "unit": "%"
+  },
+  {
+   "id": "ebitda_growth_value",
+   "label": "Equity value created by EBITDA growth",
+   "unit": "$m"
+  },
+  {
+   "id": "delev_share_pct",
+   "label": "Share of value created from deleveraging",
+   "unit": "%"
+  }
+ ],
+ "text_prompt": "In 5\u20138 sentences, answer \"Why can a buyout at a flat multiple still return 2\u20133x equity?\" using your Harbor numbers. Walk through the equity bridge (entry equity \u2192 EBITDA growth + multiple change + deleveraging \u2192 exit equity). Explain why the EV only grows modestly while the equity multiplies, and say why the IRR is lower than MOIC\u22121 divided by 5.",
+ "text_required": true,
+ "uploads": [
+  {
+   "id": "model",
+   "label": "Optional: your year-by-year spreadsheet model",
+   "kinds": [
+    "spreadsheet"
+   ],
+   "required": false,
+   "max_files": 1
+  }
+ ]
+}

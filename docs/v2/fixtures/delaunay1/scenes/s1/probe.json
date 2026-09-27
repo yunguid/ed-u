@@ -1,0 +1,57 @@
+{
+ "ok": true,
+ "error": null,
+ "issues": [],
+ "beats": [
+  {
+   "id": "s1b1",
+   "start": 0.0,
+   "end": 8.179,
+   "audio": 8.159,
+   "overrun": 0.0
+  },
+  {
+   "id": "s1b2",
+   "start": 8.179,
+   "end": 15.67,
+   "audio": 7.467,
+   "overrun": 0.0
+  },
+  {
+   "id": "s1b3",
+   "start": 15.67,
+   "end": 25.909,
+   "audio": 10.219,
+   "overrun": 0.0
+  },
+  {
+   "id": "s1b4",
+   "start": 25.909,
+   "end": 33.958,
+   "audio": 8.024,
+   "overrun": 0.0
+  },
+  {
+   "id": "s1b5",
+   "start": 33.958,
+   "end": 42.46,
+   "audio": 8.494,
+   "overrun": 0.0
+  },
+  {
+   "id": "s1b6",
+   "start": 42.46,
+   "end": 53.23,
+   "audio": 10.749,
+   "overrun": 0.0
+  },
+  {
+   "id": "s1b7",
+   "start": 53.23,
+   "end": 58.455,
+   "audio": 5.204,
+   "overrun": 0.0
+  }
+ ],
+ "duration": 58.455
+}

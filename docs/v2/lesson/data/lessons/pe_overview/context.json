@@ -1,0 +1,13 @@
+{"node": {"id": 100, "title": "Private equity", "kind": "overview", "difficulty": "basics",
+  "path": [],
+  "summary": "Private equity firms raise money from investors, buy companies, try to make them more valuable, and sell them a few years later.",
+  "learning_goals": ["Name the main stages of a private equity investment and how they connect", "Say which part of the process answers which question"]},
+ "learner_note": "private equity",
+ "builds_on": [],
+ "siblings": [{"title": "Venture capital"}, {"title": "Public stock markets"}],
+ "children": [
+  {"title": "How a private equity fund is structured", "summary": "General partners, limited partners, fees and carried interest."},
+  {"title": "What a leveraged buyout is", "summary": "Buying a company mostly with debt the company repays."},
+  {"title": "Finding and pricing a deal", "summary": "Sourcing, due diligence, valuation multiples."},
+  {"title": "Creating value after the buyout", "summary": "Growth, margins, debt paydown, add-on acquisitions."},
+  {"title": "Exits and returns: IRR and multiple of money", "summary": "Selling the company and measuring the result."}]}

@@ -1,0 +1,8 @@
+{"node": {"id": 101, "title": "What a leveraged buyout is", "kind": "concept", "difficulty": "basics",
+  "path": ["Private equity", "How a buyout works"],
+  "summary": "A leveraged buyout buys a company mostly with borrowed money that the company itself must repay, so the buyer's equity can multiply if the company grows and pays down debt.",
+  "learning_goals": ["Explain how a buyout is funded with debt and equity", "Explain why debt paydown and growth magnify the equity return", "Recognize the risk that leverage adds"]},
+ "learner_note": "private equity",
+ "builds_on": [{"title": "Debt versus equity", "summary": "Lenders get fixed repayments; owners get what is left.", "state": "not_learned"}],
+ "siblings": [{"title": "How a private equity fund is structured"}, {"title": "Creating value after the buyout"}, {"title": "Exits and returns: IRR and multiple of money"}],
+ "children": []}

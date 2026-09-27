@@ -1,0 +1,57 @@
+{
+ "verdicts": [
+  {
+   "id": "decision_rule",
+   "verdict": "met",
+   "source": "f1",
+   "evidence_quote": "outcomes are identical, because both are the contribution times the same growth",
+   "rationale": "The memo says traditional wins exactly when the retirement marginal rate is below today's combined rate, and that equal rates give identical results because the same growth is multiplied by one minus the same rate."
+  },
+  {
+   "id": "equal_cost",
+   "verdict": "met",
+   "source": "f1",
+   "evidence_quote": "Roth: $20,000 x (1 - 0.333) = $13,340 invested",
+   "rationale": "The Roth contribution is set to the traditional amount times (1 − marginal rate now), so the two options have the same after-tax cost."
+  },
+  {
+   "id": "non_rate_factors",
+   "verdict": "met",
+   "source": "f1",
+   "evidence_quote": "Tax diversification: holding both pre-tax and Roth money lets me pick which buck",
+   "rationale": "The uploaded memo covers four non-rate factors (tax diversification, tax-law risk, where you live, RMDs) and gives a reason for each."
+  },
+  {
+   "id": "recommendation",
+   "verdict": "met",
+   "source": "f1",
+   "evidence_quote": "Split: 70% traditional, 30% Roth.",
+   "rationale": "The memo recommends a stated split based on scenarios A, B and C and names concrete triggers to revisit it (a raise into the 32% bracket, staying in California, a change to the brackets)."
+  },
+  {
+   "id": "roth_always_better",
+   "verdict": "not_met",
+   "source": "",
+   "evidence_quote": "",
+   "rationale": "The memo weighs today's tax rate against the retirement rate and mostly favours traditional."
+  },
+  {
+   "id": "effective_rate_used",
+   "verdict": "not_met",
+   "source": "",
+   "evidence_quote": "",
+   "rationale": "The memo works out the effective rate but explicitly sets it aside and uses the marginal rate."
+  },
+  {
+   "id": "fica_saved",
+   "verdict": "not_met",
+   "source": "",
+   "evidence_quote": "",
+   "rationale": "The memo never claims that traditional contributions save FICA tax."
+  }
+ ],
+ "submission_notes": [],
+ "addressed_to_grader": false,
+ "feedback": "This memo is strong. All your numbers are correct. You compared the options at equal after-tax cost, and you set the effective rate aside in favour of the marginal rate. Your decision rule covers the case where the two rates are equal, and you explain why they tie. Your 70/30 split follows from your scenarios and has clear triggers for revisiting it. One way to sharpen it: in retirement, your first withdrawals fill the standard deduction and the low brackets. Think about what that does to the average rate on traditional withdrawals compared with the 30% or 22% you assumed.",
+ "next_step": "Move on to the next assignment. If you like, first add one sentence to the memo on how low-bracket withdrawals in retirement affect the traditional side."
+}

@@ -1,0 +1,65 @@
+[
+ {
+  "attempt": 1,
+  "stage": "codegen",
+  "error_category": null,
+  "error_tail": "",
+  "issues": []
+ },
+ {
+  "attempt": 1,
+  "stage": "probe",
+  "error_category": "layout",
+  "error_tail": "The dry run found these problems; fix every must_fix:\n- [nice_to_have] s4b1 off_frame: t=3.72s: Line spans x[-1.95, 1.95] y[-3.90, 3.90], 0.40 beyond the safe area x[-6.61, 6.61] y[-3.50, 3.50]. Shrink it (fit_width/to_region) or move it inside.\n- [nice_to_have] s4b4 off_frame: t=28.78s: BackgroundRectangle spans x[-6.63, -0.59] y[-3.25, -2.65], 0.02 beyond the safe area x[-6.61, 6.61] y[-3.50, 3.50]. Shrink it (fit_width/to_region) or move it inside.\n- [must_fix] s4b6 off_frame: t=41.70s: Polygon spans x[-7.00, 1.95] y[-3.90, 3.90], 0.40 beyond the safe area x[-6.61, 6.61] y[-3.50, 3.50]. Shrink it (fit_width/to_region) or move it inside.",
+  "issues": [
+   {
+    "kind": "off_frame",
+    "beat_id": "s4b1",
+    "objects": [
+     "Line"
+    ],
+    "detail": "t=3.72s: Line spans x[-1.95, 1.95] y[-3.90, 3.90], 0.40 beyond the safe area x[-6.61, 6.61] y[-3.50, 3.50]. Shrink it (fit_width/to_region) or move it inside.",
+    "severity": "nice_to_have"
+   },
+   {
+    "kind": "off_frame",
+    "beat_id": "s4b4",
+    "objects": [
+     "BackgroundRectangle"
+    ],
+    "detail": "t=28.78s: BackgroundRectangle spans x[-6.63, -0.59] y[-3.25, -2.65], 0.02 beyond the safe area x[-6.61, 6.61] y[-3.50, 3.50]. Shrink it (fit_width/to_region) or move it inside.",
+    "severity": "nice_to_have"
+   },
+   {
+    "kind": "off_frame",
+    "beat_id": "s4b6",
+    "objects": [
+     "Polygon"
+    ],
+    "detail": "t=41.70s: Polygon spans x[-7.00, 1.95] y[-3.90, 3.90], 0.40 beyond the safe area x[-6.61, 6.61] y[-3.50, 3.50]. Shrink it (fit_width/to_region) or move it inside.",
+    "severity": "must_fix"
+   }
+  ]
+ },
+ {
+  "attempt": 2,
+  "stage": "render",
+  "error_category": null,
+  "error_tail": "",
+  "issues": []
+ },
+ {
+  "attempt": 2,
+  "stage": "frame_qa",
+  "error_category": null,
+  "error_tail": "",
+  "issues": [
+   {
+    "beat_id": "s4b11",
+    "severity": "nice_to_have",
+    "problem": "The dark box behind the 'Next: Voronoi diagrams' title hides the top of the teal bisector, so a short teal stub pokes out above the box at the top edge. That stub looks like a stray glyph. The new white station at (3, -2) also has no label, unlike A and B, so it is harder to link each dashed line to its pair of stations.",
+    "fix": "Move the title band higher or shrink its box so the teal line doesn't show above it, or clip the teal line to end below the band. Add a small white label (e.g. 'C') next to the dot at (3, -2)."
+   }
+  ]
+ }
+]

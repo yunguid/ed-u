@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ed-u voice probe (safe to close)</title>
+<style>body{font:15px system-ui;background:#0e1117;color:#ece7e2;padding:24px}pre{white-space:pre-wrap}</style>
+</head>
+<body>
+<h1>ed-u voice probe</h1>
+<p>Checks which audio formats this browser can record. It plays no sound. Safe to close.</p>
+<pre id="out">running</pre>
+<script type="module">
+const q = new URLSearchParams(location.search)
+const sleep = ms => new Promise(r => setTimeout(r, ms))
+const TYPES = ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus', 'audio/mp4', 'audio/mp4;codecs=mp4a.40.2',
+  'audio/mp4;codecs=opus', 'audio/aac', 'audio/wav', 'audio/mpeg']
+// The order the tutor asks for: opus in webm (Chrome, Firefox), then AAC in mp4 (Safari).
+const PREFERRED = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus']
+
+function record(stream, mimeType, ms) {
+  return new Promise((resolve, reject) => {
+    const rec = new MediaRecorder(stream, mimeType ? { mimeType } : undefined)
+    const chunks = []
+    const t = { mimeBeforeStart: rec.mimeType }
+    rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data) }
+    rec.onerror = e => reject(e.error)
+    rec.onstop = () => {
+      t.stopToBlobMs = Math.round(performance.now() - t.stopAt)
+      const blob = new Blob(chunks, { type: rec.mimeType })
+      resolve({ blob, info: { ...t, mimeAfterStart: rec.mimeType, blobType: blob.type, bytes: blob.size } })
+    }
+    rec.start()
+    setTimeout(() => { t.stopAt = performance.now(); rec.stop() }, ms)
+  })
+}
+
+const res = {
+  browser: q.get('browser') || 'unknown', ua: navigator.userAgent, secureContext: isSecureContext,
+  hasMediaRecorder: typeof MediaRecorder !== 'undefined', hasGetUserMedia: !!navigator.mediaDevices?.getUserMedia,
+  supported: {},
+}
+try {
+  for (const t of TYPES) res.supported[t] = MediaRecorder.isTypeSupported(t)
+  res.picked = PREFERRED.find(t => MediaRecorder.isTypeSupported(t)) ?? ''
+  // Default container with no mimeType, from a silent synthetic stream (no microphone, no sound out).
+  const ac = new AudioContext()
+  const dest = ac.createMediaStreamDestination()
+  const osc = ac.createOscillator()
+  osc.connect(dest)
+  osc.start()
+  res.audioContextState = ac.state
+  res.synthetic = (await record(dest.stream, '', 400)).info
+  if (q.get('mic')) {
+    const t0 = performance.now()
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } })
+    res.getUserMediaMs = Math.round(performance.now() - t0)
+    res.trackSettings = stream.getAudioTracks()[0].getSettings()
+    const { blob, info } = await record(stream, res.picked, Number(q.get('ms') || 6000))
+    stream.getTracks().forEach(t => t.stop())
+    res.mic = info
+    const t1 = performance.now()
+    const r = await fetch('/api/transcribe', { method: 'POST', headers: { 'content-type': blob.type }, body: blob })
+    res.transcribe = await r.json()
+    res.transcribeRoundTripMs = Math.round(performance.now() - t1)
+    await fetch(`/api/upload?name=${res.browser}_mic`, { method: 'POST', headers: { 'content-type': blob.type }, body: blob })
+  }
+} catch (e) {
+  res.error = String(e)
+}
+document.getElementById('out').textContent = JSON.stringify(res, null, 1)
+await fetch('/api/probe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(res) })
+document.title = 'probe done'
+</script>
+</body>
+</html>
