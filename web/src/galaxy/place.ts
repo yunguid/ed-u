@@ -131,7 +131,15 @@ export function grow(g: Graph, ours: Map<number, Placed>, shown: Positions): Gro
   }
 
   const kids = new Map<number, GraphNode[]>()
-  for (const n of g.nodes) if (n.parent_id !== null) kids.set(n.parent_id, [...(kids.get(n.parent_id) ?? []), n])
+  for (const n of g.nodes)
+    if (n.parent_id !== null) {
+      let arr = kids.get(n.parent_id)
+      if (!arr) {
+        arr = []
+        kids.set(n.parent_id, arr)
+      }
+      arr.push(n)
+    }
   /** An umbrella's children are former subjects that keep their stored hue: the largest one's colour carries over. */
   const inherited = (s: GraphNode): number | null => {
     let best: GraphNode | null = null
@@ -179,7 +187,15 @@ export function ghostSpot(lib: Library, pos: Positions, anchorId: number | null,
   const GHOST = -1
   const subject = parent.id === CORE ? GHOST : parent.subject
   const kids = new Map<number, LNode[]>()
-  for (const n of lib.nodes) if (n.parent !== null) kids.set(n.parent, [...(kids.get(n.parent) ?? []), n])
+  for (const n of lib.nodes)
+    if (n.parent !== null) {
+      let arr = kids.get(n.parent)
+      if (!arr) {
+        arr = []
+        kids.set(n.parent, arr)
+      }
+      arr.push(n)
+    }
   const adopt = new Set(umbrellaChildIds)
   const moved = new Map<number, LNode>()
   const move = (n: LNode) => {

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { formatElapsed, stageLabel, type LessonRef } from './api'
 import { buildRows, rowStatus, type StepStatus, type TimedLessonEvent } from './timelineRows'
 
@@ -24,7 +24,7 @@ function StatusMark({ status }: { status: StepStatus }) {
 }
 
 export function Timeline({ events, lesson }: { events: TimedLessonEvent[]; lesson: LessonRef }) {
-  const rows = buildRows(events, lesson.status)
+  const rows = useMemo(() => buildRows(events, lesson.status), [events, lesson.status])
   const running = rows.some(r => rowStatus(r) === 'running')
   const [now, setNow] = useState(() => Date.now())
   useEffect(() => {
@@ -58,14 +58,14 @@ export function Timeline({ events, lesson }: { events: TimedLessonEvent[]; lesso
             <div className="tl-row__head">
               <StatusMark status={status} />
               <span className="tl-row__label">{row.label}</span>
-              <span className="tl-row__time">{formatElapsed(end - start)}</span>
+              <span className="tl-row__time">{formatElapsed(Math.max(0, end - start))}</span>
             </div>
             {row.scene && (
               <ol className="tl-steps">
                 {row.steps.map((s, i) => (
                   <li key={i} className={`tl-step is-${s.status}`} title={s.message || undefined}>
                     {s.label}
-                    {s.end !== null && <span className="tl-step__time">{formatElapsed(s.end - s.start)}</span>}
+                    {s.end !== null && <span className="tl-step__time">{formatElapsed(Math.max(0, s.end - s.start))}</span>}
                   </li>
                 ))}
               </ol>

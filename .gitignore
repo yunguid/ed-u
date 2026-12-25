@@ -6,6 +6,7 @@ __pycache__/
 web/node_modules/
 web/dist/
 .DS_Store
+src/edu/render/media/
 # v2 design inputs: keep code, prompts and JSON in git; large media stays local
 docs/v2/**/*.mp4
 docs/v2/**/*.wav

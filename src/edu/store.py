@@ -40,6 +40,7 @@ TIER_BY_DIFFICULTY = {1: "basics", 2: "basics", 3: "intermediate", 4: "advanced"
 ACTIVE_LESSON = ("queued", "running")
 GATE_MCQ_ACCURACY = 0.75
 NODE_COLUMNS = "id, parent_id, ord, title, summary, difficulty, expandable, x, y, hue"
+NODE_COLUMN_NAMES = tuple(c.strip() for c in NODE_COLUMNS.split(","))
 
 
 class NotFound(LookupError):
@@ -177,33 +178,43 @@ def ancestor_ids(conn: sqlite3.Connection, node_id: int) -> list[int]:
     ]
 
 
-def node_view(conn: sqlite3.Connection, user_id: int, node_id: int) -> dict:
-    """One node exactly as it appears in snapshot(), without loading the library."""
-    row = conn.execute(f"SELECT {NODE_COLUMNS} FROM nodes WHERE id = ? AND user_id = ?", (node_id, user_id)).fetchone()
-    if row is None:
-        raise NotFound(f"node {node_id} not found")
-    stage = stages(conn, user_id)
+def _build_node_view(
+    conn: sqlite3.Connection, user_id: int, row: sqlite3.Row, stage: dict[int, int], ancestors: list[int]
+) -> dict:
+    node_id = row["id"]
     under = [stage.get(i, 0) for i in subtree_ids(conn, node_id)]
     return {
-        **dict(row),
+        **{k: row[k] for k in NODE_COLUMN_NAMES},
         "expandable": bool(row["expandable"]),
-        "depth": len(ancestor_ids(conn, node_id)),
+        "depth": len(ancestors),
         "stage": STAGES[stage.get(node_id, 0)],
         "lesson": _lesson_refs(conn, user_id, node_id).get(node_id),
         "rollup": {"total": len(under), **{name: sum(s >= k for s in under) for k, name in enumerate(STAGES) if k}},
     }
 
 
+def node_view(conn: sqlite3.Connection, user_id: int, node_id: int) -> dict:
+    """One node exactly as it appears in snapshot(), without loading the library."""
+    row = conn.execute(f"SELECT {NODE_COLUMNS} FROM nodes WHERE id = ? AND user_id = ?", (node_id, user_id)).fetchone()
+    if row is None:
+        raise NotFound(f"node {node_id} not found")
+    return _build_node_view(conn, user_id, row, stages(conn, user_id), ancestor_ids(conn, node_id))
+
+
 def node_detail(conn: sqlite3.Connection, user_id: int, node_id: int) -> dict:
     """GET /api/nodes/{id}: node_view plus learner_context, path (root first), children (in order), links with
     both titles, all lessons (newest first), practice sets (newest first) with this user's result, and the
     placement that created the node."""
-    view = node_view(conn, user_id, node_id)
     node = _node(conn, user_id, node_id)
     stage = stages(conn, user_id)
-    up = ancestor_ids(conn, node_id)[::-1]
-    titles = {r["id"]: r["title"] for r in conn.execute(
-        f"SELECT id, title FROM nodes WHERE id IN ({','.join('?' * len(up))})", up)}
+    ancestors = ancestor_ids(conn, node_id)
+    view = _build_node_view(conn, user_id, node, stage, ancestors)
+    up = ancestors[::-1]
+    titles = (
+        {r["id"]: r["title"] for r in conn.execute(
+            f"SELECT id, title FROM nodes WHERE id IN ({','.join('?' * len(up))})", up)}
+        if up else {}
+    )
     children = [
         {"id": r["id"], "title": r["title"], "stage": STAGES[stage.get(r["id"], 0)], "summary": r["summary"]}
         for r in conn.execute(
@@ -241,9 +252,12 @@ def node_detail(conn: sqlite3.Connection, user_id: int, node_id: int) -> dict:
             (user_id, node_id),
         )
     ]
-    placement = conn.execute(
-        "SELECT id, text FROM placements WHERE id = ? AND user_id = ?", (node["placement_id"], user_id)
-    ).fetchone()
+    placement = (
+        None if node["placement_id"] is None
+        else conn.execute(
+            "SELECT id, text FROM placements WHERE id = ? AND user_id = ?", (node["placement_id"], user_id)
+        ).fetchone()
+    )
     return {
         **view,
         "learner_context": node["learner_context"],
@@ -359,19 +373,31 @@ def patch_node(conn: sqlite3.Connection, user_id: int, node_id: int, changes: di
 
 
 def _move(conn, user_id, node_id, new_parent_id, ord=None) -> tuple[int | None, int]:
-    """Re-parent a node (and so its whole subtree) and clear the subtree's positions; returns the old parent and
-    ord."""
+    """Re-parent a node (and so its whole subtree), prune any links that now connect the moved subtree with a new
+    ancestor, and clear the subtree's positions; returns the old parent and ord."""
     old = _node(conn, user_id, node_id)
+    new_ancestors: list[int] = []
     if new_parent_id is not None:
         _node(conn, user_id, new_parent_id)
-        if new_parent_id == node_id or node_id in ancestor_ids(conn, new_parent_id):
+        parent_ancestors = ancestor_ids(conn, new_parent_id)
+        if new_parent_id == node_id or node_id in parent_ancestors:
             raise Conflict(f"cannot move node {node_id} into its own subtree")
+        new_ancestors = [new_parent_id, *parent_ancestors]
     if ord is None:
         ord = conn.execute(
             "SELECT COALESCE(MAX(ord) + 1, 0) FROM nodes WHERE user_id = ? AND parent_id IS ?", (user_id, new_parent_id)
         ).fetchone()[0]
     conn.execute("UPDATE nodes SET parent_id = ?, ord = ? WHERE id = ?", (new_parent_id, ord, node_id))
-    _clear_positions(conn, node_id)
+    sub = subtree_ids(conn, node_id)
+    if new_ancestors:
+        sub_marks = ",".join("?" * len(sub))
+        anc_marks = ",".join("?" * len(new_ancestors))
+        conn.execute(
+            f"DELETE FROM links WHERE (src_id IN ({sub_marks}) AND dst_id IN ({anc_marks}))"
+            f" OR (dst_id IN ({sub_marks}) AND src_id IN ({anc_marks}))",
+            (*sub, *new_ancestors, *sub, *new_ancestors),
+        )
+    conn.executemany("UPDATE nodes SET x = NULL, y = NULL WHERE id = ?", [(i,) for i in sub])
     return old["parent_id"], old["ord"]
 
 
@@ -382,15 +408,17 @@ def _clear_positions(conn, node_id) -> None:
 
 def delete_subtree(conn: sqlite3.Connection, user_id: int, node_id: int) -> dict:
     """Delete a node and everything under it (cascade). Conflict while a lesson in the subtree is queued/running."""
-    _node(conn, user_id, node_id)
-    ids = subtree_ids(conn, node_id)
-    marks = ",".join("?" * len(ids))
-    busy = conn.execute(
-        f"SELECT id FROM lessons WHERE node_id IN ({marks}) AND status IN (?, ?) LIMIT 1", (*ids, *ACTIVE_LESSON)
-    ).fetchone()
-    if busy:
-        raise Conflict(f"lesson {busy[0]} in this subtree is being generated")
     with conn:
+        if not conn.in_transaction:
+            conn.execute("BEGIN IMMEDIATE")
+        _node(conn, user_id, node_id)
+        ids = subtree_ids(conn, node_id)
+        marks = ",".join("?" * len(ids))
+        busy = conn.execute(
+            f"SELECT id FROM lessons WHERE node_id IN ({marks}) AND status IN (?, ?) LIMIT 1", (*ids, *ACTIVE_LESSON)
+        ).fetchone()
+        if busy:
+            raise Conflict(f"lesson {busy[0]} in this subtree is being generated")
         conn.execute("DELETE FROM nodes WHERE id = ?", (node_id,))
     return {"deleted": len(ids)}
 
@@ -561,11 +589,13 @@ def apply_ops(conn: sqlite3.Connection, user_id: int, placement_id: int, ops: li
 def undo_placement(conn: sqlite3.Connection, user_id: int, placement_id: int) -> None:
     """Reverse an applied placement. Conflict when later work depends on it: a created node has a lesson or practice
     set in its subtree, another placement or the learner put nodes under it, or a moved node was moved again."""
-    row = conn.execute("SELECT * FROM placements WHERE id = ? AND user_id = ?", (placement_id, user_id)).fetchone()
-    if row is None:
-        raise NotFound(f"placement {placement_id} not found")
-    created, moves = _undo_ops(conn, row)
     with conn:
+        if not conn.in_transaction:
+            conn.execute("BEGIN IMMEDIATE")
+        row = conn.execute("SELECT * FROM placements WHERE id = ? AND user_id = ?", (placement_id, user_id)).fetchone()
+        if row is None:
+            raise NotFound(f"placement {placement_id} not found")
+        created, moves = _undo_ops(conn, row)
         for o in reversed(moves):
             conn.execute("UPDATE nodes SET parent_id = ?, ord = ? WHERE id = ?", (o["from"], o["from_ord"], o["id"]))
             _clear_positions(conn, o["id"])
@@ -583,22 +613,49 @@ def _undo_ops(conn: sqlite3.Connection, row: sqlite3.Row) -> tuple[list[int], li
     ops = json.loads(row["ops"])
     created = [o["id"] for o in ops if o["op"] == "create"]
     moves = [o for o in ops if o["op"] == "move"]
-    for o in moves:
-        now = conn.execute("SELECT parent_id FROM nodes WHERE id = ?", (o["id"],)).fetchone()
-        if now is None or now[0] != o["to"]:
-            raise Conflict(f"node {o['id']} was moved or deleted since placement {placement_id}")
-    returning = {o["id"]: set(subtree_ids(conn, o["id"])) for o in moves}  # each goes back where it came from
+    move_ids = {o["id"] for o in moves}
+    if moves:
+        check_ids = list(move_ids | {o["from"] for o in moves if o["from"] is not None})
+        marks = ",".join("?" * len(check_ids))
+        parents = {
+            r["id"]: r["parent_id"]
+            for r in conn.execute(f"SELECT id, parent_id FROM nodes WHERE id IN ({marks})", check_ids)
+        }
+        for o in moves:
+            if o["id"] not in parents or parents[o["id"]] != o["to"]:
+                raise Conflict(f"node {o['id']} was moved or deleted since placement {placement_id}")
+            if o["from"] is not None:
+                if o["from"] not in parents:
+                    raise Conflict(f"original parent {o['from']} of node {o['id']} was deleted since placement {placement_id}")
+                if o["from"] == o["id"] or o["id"] in ancestor_ids(conn, o["from"]):
+                    raise Conflict(f"original parent {o['from']} of node {o['id']} moved inside its subtree")
     still_there = {r[0] for r in conn.execute("SELECT id FROM nodes WHERE placement_id = ?", (placement_id,))}
-    for nid in set(created) & still_there:
-        # What deleting nid removes once the moves are reversed: its subtree minus the moved subtrees below it (a
-        # node created inside an adopted subject keeps everything under it, so all of that is checked).
-        subtree = set(subtree_ids(conn, nid))
-        for d in subtree.difference(*(r for m, r in returning.items() if m in subtree)):
-            if d not in created:
-                raise Conflict(f"node {d} was added under node {nid} after placement {placement_id}")
-            if conn.execute("SELECT 1 FROM lessons WHERE node_id = :d UNION ALL"
-                            " SELECT 1 FROM practice_sets WHERE node_id = :d", {"d": d}).fetchone():
-                raise Conflict(f"node {d} has lessons or practice; delete it explicitly instead")
+    alive_created = [nid for nid in created if nid in still_there and nid not in move_ids]
+    if alive_created:
+        # Traverse every created node's subtree once, stopping at other created nodes (which have their own seed)
+        # and at moved subtrees (which return where they came from).
+        stop_ids = list(set(alive_created) | move_ids)
+        alive_marks = ",".join("?" * len(alive_created))
+        stop_marks = ",".join("?" * len(stop_ids))
+        created_marks = ",".join("?" * len(created))
+        added = conn.execute(
+            f"WITH RECURSIVE sub(root_id, id) AS ("
+            f"  SELECT id, id FROM nodes WHERE id IN ({alive_marks})"
+            f"  UNION ALL"
+            f"  SELECT sub.root_id, n.id FROM nodes n JOIN sub ON n.parent_id = sub.id"
+            f"  WHERE n.id NOT IN ({stop_marks})"
+            f") SELECT root_id, id FROM sub WHERE id NOT IN ({created_marks}) LIMIT 1",
+            (*alive_created, *stop_ids, *created),
+        ).fetchone()
+        if added is not None:
+            raise Conflict(f"node {added['id']} was added under node {added['root_id']} after placement {placement_id}")
+        busy = conn.execute(
+            f"SELECT node_id FROM lessons WHERE node_id IN ({alive_marks})"
+            f" UNION ALL SELECT node_id FROM practice_sets WHERE node_id IN ({alive_marks}) LIMIT 1",
+            (*alive_created, *alive_created),
+        ).fetchone()
+        if busy is not None:
+            raise Conflict(f"node {busy[0]} has lessons or practice; delete it explicitly instead")
     return created, moves
 
 
@@ -847,23 +904,29 @@ def decide_assignment_gate(conn: sqlite3.Connection, user_id: int, attempt_id: i
 def reveal(conn: sqlite3.Connection, user_id: int, item_id: int, what: str) -> dict:
     """Open the next hint ({n, hint}; NotFound when none are left) or the reference solution
     ({reference_solution}; Conflict before the learner's first graded attempt) of an assignment item."""
+    if what not in ("hint", "solution"):
+        raise Conflict(f"unknown reveal kind {what!r}")
     item = _item(conn, user_id, item_id)
     if item["kind"] != "assignment":
         raise Conflict(f"item {item_id} is not an assignment")
     spec = json.loads(item["answer_key"])
     if what == "hint":
-        n = conn.execute(
-            "SELECT COUNT(*) FROM reveals WHERE item_id = ? AND user_id = ? AND what = 'hint'", (item_id, user_id)
-        ).fetchone()[0]
-        if n >= len(spec["hints"]):
-            raise NotFound(f"item {item_id} has no more hints")
         with conn:
+            if not conn.in_transaction:
+                conn.execute("BEGIN IMMEDIATE")
+            n = conn.execute(
+                "SELECT COUNT(*) FROM reveals WHERE item_id = ? AND user_id = ? AND what = 'hint'", (item_id, user_id)
+            ).fetchone()[0]
+            if n >= len(spec["hints"]):
+                raise NotFound(f"item {item_id} has no more hints")
             conn.execute("INSERT INTO reveals (user_id, item_id, what, n, created_at) VALUES (?, ?, 'hint', ?, ?)",
                          (user_id, item_id, n, time.time()))
         return {"n": n, "hint": spec["hints"][n]}
-    if _first_graded(conn, user_id, item_id) is None:
-        raise Conflict("the solution opens after your first graded attempt")
     with conn:
+        if not conn.in_transaction:
+            conn.execute("BEGIN IMMEDIATE")
+        if _first_graded(conn, user_id, item_id) is None:
+            raise Conflict("the solution opens after your first graded attempt")
         conn.execute("INSERT OR IGNORE INTO reveals (user_id, item_id, what, n, created_at)"
                      " VALUES (?, ?, 'solution', 0, ?)", (user_id, item_id, time.time()))
     return {"reference_solution": spec["reference_solution"]}

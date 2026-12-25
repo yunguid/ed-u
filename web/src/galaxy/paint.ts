@@ -1,6 +1,14 @@
 // Canvas2D painters: starfield, subject nebulae, star sprites, edges, highlights, the ghost and the pulses.
 import type { XY } from './layout.ts'
-import { BRIGHT, C, FONT_SANS, hexRgb, rgba, spawnState, starPx, textW, WHITE_CORE, type Model, type Rect, type RNode, type Spawn, type Zoom } from './scene.ts'
+import { BRIGHT, C, FONT_SANS, hexRgb, rgba, spawnState, starPx, textW, WHITE_CORE, type Model, type Rect, type Spawn, type Zoom } from './scene.ts'
+
+const CORE_SPOKE_STROKE = rgba(C.text, 0.1)
+const SUBJECT_LINK_STROKE = rgba(C.text, 0.13)
+const LINK_STROKE = rgba(C.text, 0.14)
+const STUB_STROKE = rgba(C.text, 0.22)
+const HOVER_LINK_STROKE = rgba(C.text, 0.75)
+const GHOST_EDGE_STROKE = rgba(C.text, 0.55)
+const GHOST_HALO = 'rgba(10, 11, 14, 0.85)'
 
 const spriteCache = new Map<string, HTMLCanvasElement>()
 function sprite(key: string, size: number, draw: (g: CanvasRenderingContext2D, s: number) => void): HTMLCanvasElement {
@@ -113,19 +121,12 @@ export function drawGraph(
   const dim = hl !== null
 
   // tree edges, one path per subject colour; spokes from the core dashed
-  const bySubject = new Map<string, [RNode, RNode][]>()
-  for (const e of m.treeEdges) {
-    if (e[0].depth === 0) continue
-    const arr = bySubject.get(e[1].color)
-    if (arr) arr.push(e)
-    else bySubject.set(e[1].color, [e])
-  }
   ctx.lineWidth = 1
   ctx.globalAlpha = dim ? 0.35 : 1
-  for (const [color, es] of bySubject) {
-    ctx.strokeStyle = rgba(color, 0.26)
+  for (const group of m.treeEdgesByColor) {
+    ctx.strokeStyle = group.stroke
     ctx.beginPath()
-    for (const [a, b] of es) {
+    for (const [a, b] of group.edges) {
       const pa = pos.get(a.id)!
       const pb = pos.get(b.id)!
       if (!inView(pa, W, H, 400) && !inView(pb, W, H, 400)) continue
@@ -136,15 +137,14 @@ export function drawGraph(
   }
   ctx.globalAlpha = dim ? 0.3 : 1
   ctx.setLineDash([2, 6])
-  ctx.strokeStyle = rgba(C.text, 0.1)
+  ctx.strokeStyle = CORE_SPOKE_STROKE
   ctx.beginPath()
-  for (const [a, b] of m.treeEdges)
-    if (a.depth === 0) {
-      const pa = pos.get(a.id)!
-      const pb = pos.get(b.id)!
-      ctx.moveTo(pa.x, pa.y)
-      ctx.lineTo(pb.x, pb.y)
-    }
+  for (const [a, b] of m.coreEdges) {
+    const pa = pos.get(a.id)!
+    const pb = pos.get(b.id)!
+    ctx.moveTo(pa.x, pa.y)
+    ctx.lineTo(pb.x, pb.y)
+  }
   ctx.stroke()
   ctx.setLineDash([])
 
@@ -158,11 +158,11 @@ export function drawGraph(
     ctx.quadraticCurveTo(mx - dy * 0.2, my + dx * 0.2, pb.x, pb.y)
   }
   // Far: one arc per subject pair, width by count. Closer: individual links with both ends on screen, and a short
-  // fading stub toward the other end when only one end is (links that merely cross the view are noise).
+  // translucent stub toward the other end when only one end is (links that merely cross the view are noise).
   const agg = 1 - z.links
   if (agg > 0.01) {
     ctx.globalAlpha = agg * (dim ? 0.3 : 1)
-    ctx.strokeStyle = rgba(C.text, 0.13)
+    ctx.strokeStyle = SUBJECT_LINK_STROKE
     for (const l of m.subjectLinks) {
       ctx.lineWidth = Math.min(5, 0.8 + Math.log2(l.count) * 0.9)
       ctx.beginPath()
@@ -173,7 +173,7 @@ export function drawGraph(
   if (z.links > 0.01) {
     ctx.lineWidth = 1
     ctx.globalAlpha = z.links * (dim ? 0.25 : 1)
-    ctx.strokeStyle = rgba(C.text, 0.14)
+    ctx.strokeStyle = LINK_STROKE
     ctx.beginPath()
     const stubs: [XY, XY][] = []
     for (const [a, b] of m.links) {
@@ -186,20 +186,17 @@ export function drawGraph(
       else if (vb) stubs.push([pb, pa])
     }
     ctx.stroke()
-    for (const [p, q] of stubs) {
-      const dx = q.x - p.x
-      const dy = q.y - p.y
-      const L = Math.hypot(dx, dy) || 1
-      const len = Math.min(56, L)
-      const ex = p.x + (dx / L) * len
-      const ey = p.y + (dy / L) * len
-      const g = ctx.createLinearGradient(p.x, p.y, ex, ey)
-      g.addColorStop(0, rgba(C.text, 0.32))
-      g.addColorStop(1, rgba(C.text, 0))
-      ctx.strokeStyle = g
+    if (stubs.length) {
+      ctx.strokeStyle = STUB_STROKE
       ctx.beginPath()
-      ctx.moveTo(p.x, p.y)
-      ctx.lineTo(ex, ey)
+      for (const [p, q] of stubs) {
+        const dx = q.x - p.x
+        const dy = q.y - p.y
+        const L = Math.hypot(dx, dy) || 1
+        const len = Math.min(56, L)
+        ctx.moveTo(p.x, p.y)
+        ctx.lineTo(p.x + (dx / L) * len, p.y + (dy / L) * len)
+      }
       ctx.stroke()
     }
   }
@@ -219,11 +216,14 @@ export function drawGraph(
       ctx.lineTo(pb.x, pb.y)
     }
     ctx.stroke()
-    ctx.lineWidth = 1.5
-    ctx.strokeStyle = rgba(C.text, 0.75)
-    ctx.beginPath()
-    for (const [a, b] of m.links) if (a.id === hl.focus || b.id === hl.focus) arc(pos.get(a.id)!, pos.get(b.id)!)
-    ctx.stroke()
+    const focusLinks = m.linksByNode.get(hl.focus)
+    if (focusLinks?.length) {
+      ctx.lineWidth = 1.5
+      ctx.strokeStyle = HOVER_LINK_STROKE
+      ctx.beginPath()
+      for (const [a, b] of focusLinks) arc(pos.get(a.id)!, pos.get(b.id)!)
+      ctx.stroke()
+    }
   }
 
   // stars (additive glow). Subjects, areas and the core are anchors and always bright; topics and deeper shine by stage.
@@ -310,7 +310,7 @@ export function drawGhost(ctx: CanvasRenderingContext2D, g: GhostSpot, toScreen:
   const breathe = since < GHOST_BREATHE_MS ? 0.5 - 0.5 * Math.cos(since / 420) : 1
   ctx.setLineDash([4, 5])
   ctx.lineWidth = 1.2
-  ctx.strokeStyle = rgba(C.text, 0.55)
+  ctx.strokeStyle = GHOST_EDGE_STROKE
   ctx.beginPath()
   for (const q of [...(g.from ? [g.from] : []), ...g.to]) {
     const s = toScreen(q)
@@ -333,9 +333,10 @@ export function drawGhost(ctx: CanvasRenderingContext2D, g: GhostSpot, toScreen:
   ctx.font = GHOST_FONT
   ctx.textBaseline = 'middle'
   ctx.textAlign = 'left'
+  ctx.lineJoin = 'round'
+  ctx.lineWidth = 3
+  ctx.strokeStyle = GHOST_HALO
+  ctx.strokeText(g.title, p.x + r + 8, p.y)
   ctx.fillStyle = C.text
-  ctx.shadowColor = 'rgba(0,0,0,0.9)'
-  ctx.shadowBlur = 6
   ctx.fillText(g.title, p.x + r + 8, p.y)
-  ctx.shadowBlur = 0
 }

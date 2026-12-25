@@ -24,10 +24,11 @@ export function Scrubber({
   const ref = useRef<HTMLDivElement>(null)
   const dragFrom = useRef<number | null>(null)
   const [hover, setHover] = useState<number | null>(null)
-  const pct = (t: number) => `${(Math.min(Math.max(t / duration, 0), 1) * 100).toFixed(3)}%`
+  const pct = (t: number) => `${(duration > 0 ? Math.min(Math.max(t / duration, 0), 1) * 100 : 0).toFixed(3)}%`
 
   const timeAt = (e: PointerEvent) => {
     const box = ref.current!.getBoundingClientRect()
+    if (box.width <= 0 || duration <= 0) return 0
     return Math.min(Math.max((e.clientX - box.left) / box.width, 0), 1) * duration
   }
 
@@ -41,9 +42,22 @@ export function Scrubber({
       tabIndex={0}
       aria-label="Seek"
       aria-valuemin={0}
-      aria-valuemax={Math.round(duration)}
-      aria-valuenow={Math.round(time)}
+      aria-valuemax={Math.round(Math.max(0, duration))}
+      aria-valuenow={Math.round(Math.max(0, time))}
       aria-valuetext={`${formatClock(time)} of ${formatClock(duration)}`}
+      onKeyDown={e => {
+        if (duration <= 0) return
+        let next: number | null = null
+        if (e.key === 'ArrowLeft') next = time - 5
+        else if (e.key === 'ArrowRight') next = time + 5
+        else if (e.key === 'PageDown') next = time - 30
+        else if (e.key === 'PageUp') next = time + 30
+        else if (e.key === 'Home') next = 0
+        else if (e.key === 'End') next = duration
+        if (next === null) return
+        e.preventDefault()
+        onSeek(Math.min(Math.max(next, 0), duration), time)
+      }}
       onPointerDown={e => {
         ref.current!.setPointerCapture(e.pointerId)
         dragFrom.current = time
@@ -57,6 +71,9 @@ export function Scrubber({
       onPointerUp={e => {
         if (dragFrom.current === null) return
         onSeek(timeAt(e), dragFrom.current)
+        dragFrom.current = null
+      }}
+      onPointerCancel={() => {
         dragFrom.current = null
       }}
       onPointerLeave={() => setHover(null)}
@@ -76,7 +93,7 @@ export function Scrubber({
       ))}
       <span className="scrub__thumb" style={{ left: pct(time) }} />
       {hover !== null && hoverScene && (
-        <div className="scrub__tip" style={{ left: pct(hover) }}>
+        <div className="scrub__tip" style={{ left: `clamp(6%, ${pct(hover)}, 94%)` }}>
           <span className="scrub__tip-time">{formatClock(hover)}</span>
           {hoverScene.title}
         </div>

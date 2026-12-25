@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import {
   api,
   errorMessage,
@@ -13,11 +13,12 @@ import {
   type Tier,
 } from '../api'
 import { expandNode } from '../placement/api'
-import { TaskPanel } from '../practice/TaskPanel'
 import { practice } from '../practice/api'
 import '../styles/drawer.css'
 import { Timeline } from '../Timeline'
 import { timed, type TimedLessonEvent } from '../timelineRows'
+
+const TaskPanel = lazy(() => import('../practice/TaskPanel').then(m => ({ default: m.TaskPanel })))
 
 const STAGES: Stage[] = ['new', 'started', 'learned', 'practiced', 'mastered']
 const TIER_LABEL: Record<Tier, string> = { basics: 'Basics', intermediate: 'Intermediate', advanced: 'Advanced' }
@@ -41,13 +42,14 @@ function useAction() {
   return { busy, error, run }
 }
 
-function StageGlyph({ stage, size = 12 }: { stage: Stage; size?: number }) {
+function StageGlyph({ stage, size = 16 }: { stage: Stage; size?: number }) {
   const rank = STAGES.indexOf(stage)
   return (
-    <svg className={`sglyph sglyph--${stage}`} width={size} height={size} viewBox="0 0 12 12" aria-hidden="true">
-      <circle className="sglyph__ring" cx="6" cy="6" r="5" />
-      {rank >= 1 && <path className="sglyph__fill" d={rank === 1 ? 'M6 1a5 5 0 0 1 0 10Z' : 'M6 1a5 5 0 1 1 0 10a5 5 0 1 1 0-10Z'} />}
-      {rank === 4 && <circle className="sglyph__core" cx="6" cy="6" r="2" />}
+    <svg className={`drawer-sglyph drawer-sglyph--${stage}`} width={size} height={size} viewBox="0 0 18 18" aria-hidden="true">
+      {rank >= 3 && <circle className="drawer-sglyph__outer" cx="9" cy="9" r="7.8" />}
+      <circle className="drawer-sglyph__ring" cx="9" cy="9" r="5" />
+      {rank === 1 && <path className="drawer-sglyph__fill" d="M9 4a5 5 0 0 1 0 10Z" />}
+      {rank >= 2 && <circle className="drawer-sglyph__fill" cx="9" cy="9" r="5" />}
     </svg>
   )
 }
@@ -338,8 +340,17 @@ export function NodePanel(p: {
   const [loadError, setLoadError] = useState<string | null>(null)
   const [openSet, setOpenSet] = useState<string | null>(null)
   const [confirming, setConfirming] = useState(false)
+  const focusSeq = useRef(0)
+  const loadSeq = useRef(0)
+  const mounted = useRef(true)
   const del = useAction()
   const taskOpen = openSet !== null && node !== null
+  useEffect(() => {
+    mounted.current = true
+    return () => {
+      mounted.current = false
+    }
+  }, [])
   useEffect(() => {
     if (!taskOpen) return
     onTaskOpen(true)
@@ -347,23 +358,32 @@ export function NodePanel(p: {
   }, [taskOpen, onTaskOpen])
 
   const load = useCallback(() => {
+    const seq = ++loadSeq.current
     api.node(nodeId).then(
       n => {
+        if (!mounted.current || seq !== loadSeq.current) return
         setNode(n)
         setLoadError(null)
       },
-      e => setLoadError(errorMessage(e)),
+      e => {
+        if (!mounted.current || seq !== loadSeq.current) return
+        setLoadError(errorMessage(e))
+      },
     )
   }, [nodeId])
   useEffect(load, [load, graph])
 
   const go = (id: number) => {
     onSelect(id)
-    onFocus({ ids: [id], pulse: true, seq: Date.now() })
+    onFocus({ ids: [id], pulse: true, seq: ++focusSeq.current })
   }
 
   if (openSet !== null && node)
-    return <TaskPanel setId={openSet} backLabel={node.title} onClose={() => setOpenSet(null)} onChanged={load} />
+    return (
+      <Suspense fallback={<div className="task-sheet task-sheet--loading" />}>
+        <TaskPanel setId={openSet} backLabel={node.title} onClose={() => setOpenSet(null)} onChanged={load} />
+      </Suspense>
+    )
 
   const buildsOn = node?.links.filter(l => l.kind === 'builds_on' && l.src_id === nodeId) ?? []
   const builtOnBy = node?.links.filter(l => l.kind === 'builds_on' && l.dst_id === nodeId) ?? []
@@ -389,7 +409,7 @@ export function NodePanel(p: {
         <h2 className="drawer__title">{node?.title ?? graph.nodes.find(n => n.id === nodeId)?.title}</h2>
         {node && (
           <p className={`drawer__state drawer__state--${node.stage}`}>
-            <StageGlyph stage={node.stage} size={13} />
+            <StageGlyph stage={node.stage} size={17} />
             {LEARNING_STAGE_LABEL[node.stage]}
             {node.rollup.total > 1 && (
               <span className="drawer__rollup">

@@ -23,14 +23,18 @@ FFMPEG = "ffmpeg"
 FFPROBE = "ffprobe"
 AUDIO_ARGS = ["-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2"]
 AAC_PRIMING_SAMPLES = 1024
+SUBPROCESS_TIMEOUT = 600
 
 
 class MediaError(Exception):
     """An ffmpeg/ffprobe step failed or its output is unusable."""
 
 
-def _run(cmd: list[str]) -> str:
-    proc = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, text=True)
+def _run(cmd: list[str], timeout: float = SUBPROCESS_TIMEOUT) -> str:
+    try:
+        proc = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        raise MediaError(f"{Path(cmd[0]).name} timed out after {timeout:g}s") from None
     if proc.returncode != 0:
         tail = "\n".join(proc.stderr.strip().splitlines()[-10:])
         raise MediaError(f"{Path(cmd[0]).name} exited {proc.returncode}: {tail}")
@@ -201,13 +205,22 @@ def sentence_cues(start: float, end: float, spoken: list[dict], sentences: list[
             for chunk in chunks[:-1]:
                 done += len(chunk)
                 guess = span["start"] + (span["end"] - span["start"]) * done / total
-                away = {b: max(a - guess, guess - b, 0.0) for a, b in gaps if b > at[-1]}
+                away = {b: max(a - guess, guess - b, 0.0) for a, b in gaps if at[-1] < b < span["end"]}
                 near = min(away, key=away.get, default=None)
-                at.append(near if near is not None and away[near] <= SNAP_S else guess)
+                snapped = near if near is not None and away[near] <= SNAP_S else guess
+                at.append(min(max(snapped, at[-1]), span["end"]))
         cues += [[start + a, None, chunk] for a, chunk in zip(at, chunks)]
+    if not cues:
+        return []
+    hi = max(start, end)
+    for cue in cues:
+        cue[0] = min(max(cue[0], start), hi)
+    for i in range(1, len(cues)):
+        if cues[i][0] < cues[i - 1][0]:
+            cues[i][0] = cues[i - 1][0]
     for cue, following in zip(cues, cues[1:]):
         cue[1] = following[0]
-    cues[-1][1] = end
+    cues[-1][1] = hi
     return [tuple(c) for c in cues]
 
 

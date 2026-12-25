@@ -106,6 +106,12 @@ async def preview(upload_id: str, conn: Conn, user: User) -> FileResponse:
     row = conn.execute("SELECT kind, mime FROM uploads WHERE id = ? AND user_id = ?", (upload_id, user)).fetchone()
     if row is None or row["kind"] != "image":
         raise HTTPException(404, "no preview for this upload")
-    record = json.loads((config.UPLOADS_DIR / upload_id / "ingest.json").read_text())
-    return FileResponse(config.UPLOADS_DIR / upload_id / record["file"], media_type=row["mime"],
+    try:
+        record = json.loads((config.UPLOADS_DIR / upload_id / "ingest.json").read_text())
+    except FileNotFoundError:
+        raise HTTPException(404, "not found") from None
+    image_path = config.UPLOADS_DIR / upload_id / record["file"]
+    if not image_path.is_file():
+        raise HTTPException(404, "not found")
+    return FileResponse(image_path, media_type=row["mime"],
                         headers={"X-Content-Type-Options": "nosniff", "Cache-Control": "private, max-age=3600"})

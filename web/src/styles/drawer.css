@@ -8,7 +8,7 @@
   display: flex;
   flex-direction: column;
   width: 420px;
-  max-width: 100%;
+  max-width: min(100%, 100vw);
   background: var(--surface);
   border-left: 1px solid var(--line);
   animation: drawer-in 0.28s var(--ease);
@@ -319,7 +319,7 @@
 .node-list__item {
   position: relative;
   display: grid;
-  grid-template-columns: 12px 1fr auto;
+  grid-template-columns: 16px 1fr auto;
   align-items: center;
   gap: 10px;
   width: 100%;
@@ -460,43 +460,49 @@
   color: var(--text-3);
 }
 
-.sglyph {
+.drawer-sglyph {
   flex: none;
 }
 
-.sglyph__ring {
+.drawer-sglyph__ring,
+.drawer-sglyph__outer {
   fill: none;
   stroke: var(--gray-d);
+}
+
+.drawer-sglyph__ring {
   stroke-width: 1.5;
 }
 
-.sglyph__fill {
-  fill: var(--blue);
+.drawer-sglyph__outer {
+  stroke-width: 1.2;
 }
 
-.sglyph__core {
-  fill: var(--surface);
-}
-
-.sglyph--started .sglyph__ring {
-  stroke: var(--blue);
-}
-
-.sglyph--learned .sglyph__ring,
-.sglyph--learned .sglyph__fill {
-  stroke: var(--green);
-  fill: var(--green);
-}
-
-.sglyph--practiced .sglyph__ring,
-.sglyph--practiced .sglyph__fill {
+.drawer-sglyph--started .drawer-sglyph__ring {
   stroke: var(--teal);
+}
+
+.drawer-sglyph--started .drawer-sglyph__fill {
   fill: var(--teal);
 }
 
-.sglyph--mastered .sglyph__ring,
-.sglyph--mastered .sglyph__fill {
+.drawer-sglyph--learned .drawer-sglyph__ring,
+.drawer-sglyph--practiced .drawer-sglyph__ring,
+.drawer-sglyph--practiced .drawer-sglyph__outer {
+  stroke: var(--green);
+}
+
+.drawer-sglyph--learned .drawer-sglyph__fill,
+.drawer-sglyph--practiced .drawer-sglyph__fill {
+  fill: var(--green);
+}
+
+.drawer-sglyph--mastered .drawer-sglyph__ring,
+.drawer-sglyph--mastered .drawer-sglyph__outer {
   stroke: var(--yellow);
+}
+
+.drawer-sglyph--mastered .drawer-sglyph__fill {
   fill: var(--yellow);
 }
 
@@ -524,6 +530,7 @@
   margin-bottom: 12px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  overflow: hidden;
 }
 
 .ladder-stages li {
@@ -666,6 +673,7 @@
   display: flex;
   flex-direction: column;
   width: min(760px, 100%);
+  max-width: 100vw;
   background: var(--surface);
   border-left: 1px solid var(--line);
   animation: drawer-in 0.28s var(--ease);
@@ -1338,6 +1346,43 @@
   gap: 12px;
   padding: 7px 0;
   border-bottom: 1px solid var(--line);
+}
+
+@media (max-width: 767px) {
+  .drawer,
+  .task-sheet {
+    width: 100%;
+    max-width: 100vw;
+    border-left: 0;
+  }
+
+  .drawer__head,
+  .drawer__body,
+  .task-sheet__head,
+  .task-sheet__body {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ladder-stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: hidden;
+  }
+
+  .ladder-stages li {
+    min-width: 0;
+    padding: 8px 10px;
+  }
+
+  .ladder-stages li:nth-child(odd) {
+    border-left: 0;
+  }
+
+  .ladder-stages li:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

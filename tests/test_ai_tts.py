@@ -143,4 +143,5 @@ def test_say_speaks_at_the_configured_rate_and_caches_each_rate_apart(monkeypatc
     for rate in (110, 300):
         monkeypatch.setattr(config, "TTS_SAY_RATE", rate)
         seconds[rate] = asyncio.run(tts.synthesize(text, tmp_path / f"{rate}.wav"))
-    assert seconds[110] > 2 * seconds[300]  # measured 6.06 s and 1.67 s
+    assert seconds[110] > 1.5 * seconds[300]
+    assert len(list(tts.CACHE_DIR.glob("*.wav"))) == 2

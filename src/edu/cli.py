@@ -12,11 +12,12 @@
 import argparse
 import asyncio
 import contextlib
+import fcntl
 import json
 import logging
 import sys
 
-from edu import db, placement, store
+from edu import config, db, placement, store
 from edu.jobs import LIVE, JobManager, JobsLocked
 
 GRACEFUL_SHUTDOWN_S = 3  # open SSE streams never close on their own, so Ctrl+C would otherwise wait forever
@@ -39,7 +40,17 @@ def main(argv: list[str] | None = None) -> None:
 
         from edu.server import create_app
 
-        uvicorn.run(create_app(), host="127.0.0.1", port=args.port, timeout_graceful_shutdown=GRACEFUL_SHUTDOWN_S)
+        try:
+            lock_path = config.DATA_DIR / "jobs.lock"
+            if lock_path.exists():
+                with lock_path.open("a+") as lock_file:
+                    try:
+                        fcntl.flock(lock_file, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    except BlockingIOError:
+                        raise JobsLocked(f"another edu process is already running jobs on {config.DATA_DIR}") from None
+            uvicorn.run(create_app(), host="127.0.0.1", port=args.port, timeout_graceful_shutdown=GRACEFUL_SHUTDOWN_S)
+        except JobsLocked as exc:
+            sys.exit(f"edu: {exc}")
         return
     try:
         if args.command == "lesson":

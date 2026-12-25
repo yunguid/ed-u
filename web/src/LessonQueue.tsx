@@ -8,18 +8,19 @@ export function LessonQueue({ onSelect }: { onSelect: (nodeId: number) => void }
   const rootRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    let active = true
     let timer = 0
     let seq = 0
     const load = async () => {
       const n = ++seq
       try {
         const next = await api.activeLessons()
-        if (n === seq) setRows(next)
+        if (active && n === seq) setRows(next)
       } catch (e) {
-        console.error('ed-u: could not load /api/lessons/active', e)
+        if (active) console.error('ed-u: could not load /api/lessons/active', e)
       }
     }
-    load()
+    void load()
     // Lesson events arrive in bursts (one per scene step), so a burst refetches once.
     const unsubscribe = onEvent(e => {
       if ((e.type === 'connection' && e.open) || (e.type === 'job' && e.kind === 'lesson') || e.type === 'lesson') {
@@ -28,6 +29,7 @@ export function LessonQueue({ onSelect }: { onSelect: (nodeId: number) => void }
       }
     })
     return () => {
+      active = false
       clearTimeout(timer)
       unsubscribe()
     }

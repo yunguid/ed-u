@@ -45,7 +45,7 @@ def _tail(exc: BaseException) -> str:
     message = str(exc)
     if "converting .dvi files to SVG" in message:
         tail.append(DVI_HINT)
-    log = re.search(r"log file: (\S+\.log)", message)
+    log = re.search(r"log file: ([^\r\n]+\.log)", message)
     if log and Path(log.group(1)).is_file():
         log_lines = Path(log.group(1)).read_text(errors="replace").splitlines()
         for i, line in enumerate(log_lines):
@@ -108,8 +108,18 @@ class Probe:
         self.targets: dict[int, tuple] = {}
         self.scene = None
         self.bug: Exception | None = None
+        self._last_state: tuple | None = None
         cfg = manim.config
         self.safe = (-cfg.frame_width / 2 + 0.5, -cfg.frame_height / 2 + 0.5, cfg.frame_width / 2 - 0.5, cfg.frame_height / 2 - 0.5)
+
+    @staticmethod
+    def _is_frozen(scene) -> bool:
+        fn = getattr(scene, "is_current_animation_frozen_frame", None)
+        if not callable(fn):
+            return False
+        if hasattr(scene, "animations") and not scene.animations:
+            return False
+        return bool(fn())
 
     def install(self) -> None:
         import numpy as np
@@ -121,7 +131,7 @@ class Probe:
         def play(scene, *args, **kwargs):
             original_play(scene, *args, **kwargs)
             dt = 1 / m.config.frame_rate
-            if scene.is_current_animation_frozen_frame():
+            if probe._is_frozen(scene):
                 frames = int(scene.duration / dt)
             else:
                 frames = len(np.arange(0, scene.duration, dt))
@@ -246,6 +256,10 @@ class Probe:
     def check(self, scene) -> None:
         beat_id = getattr(scene, "_open_beat", None)
         epoch = getattr(scene, "_next_beat", 0)
+        state = (epoch, tuple(id(m) for m in scene.mobjects))
+        if self._is_frozen(scene) and state == self._last_state:
+            return
+        self._last_state = state
         t = scene.time
         sx0, sy0, sx1, sy1 = self.safe
 

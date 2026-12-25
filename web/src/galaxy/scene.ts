@@ -1,5 +1,5 @@
 // Render model: palette, stage styling, semantic-zoom rules, the label placer, and Canvas2D drawing of labels and cards.
-import { LEARNING_STAGE_LABEL, type Graph, type Stage } from '../api.ts'
+import { LEARNING_STAGE_LABEL, type Graph, type GraphNode, type Stage } from '../api.ts'
 import { CORE, RAD, type Positions, type XY } from './layout.ts'
 import { subjectOf } from './place.ts'
 
@@ -37,12 +37,22 @@ const SUBJECT_TRACK = 0.04
 
 /** A drawn node. depth is the galaxy depth (0 core, 1 subject, 2 area, 3 topic, 4+ concept); color is its subject's. */
 export type RNode = { id: number; title: string; parent: number | null; depth: number; subject: number; stage: Stage; x: number; y: number; kids: number[]; color: string }
+export type TreeEdge = [RNode, RNode]
+export type TreeEdgeGroup = { color: string; stroke: string; edges: TreeEdge[] }
 export type Model = {
   nodes: RNode[]
   byId: Map<number, RNode>
   subjects: { id: number; cx: number; cy: number; r: number; color: string }[]
-  treeEdges: [RNode, RNode][]
+  treeEdges: TreeEdge[]
+  /** Spokes from the virtual core to top-level subjects (drawn dashed). */
+  coreEdges: TreeEdge[]
+  /** Non-core tree edges pre-grouped by subject colour with their cached stroke string. */
+  treeEdgesByColor: TreeEdgeGroup[]
   links: [RNode, RNode][]
+  /** Adjacent linked node ids per node, so hover highlight avoids scanning all links each frame. */
+  linkNeighbors: Map<number, number[]>
+  /** Links incident on each node in original [src, dst] order so hover arcs match the base link curvature. */
+  linksByNode: Map<number, [RNode, RNode][]>
   /** Links between subjects aggregated per subject pair: what the far zoom draws instead of individual links. */
   subjectLinks: { a: RNode; b: RNode; count: number }[]
 }
@@ -57,14 +67,54 @@ export function buildModel(g: Graph, pos: Positions, subjectHue: Map<number, num
     byId.set(n.id, { id: n.id, title: n.title, parent: n.parent_id ?? CORE, depth: n.depth + 1, subject: s, stage: n.stage, ...pos.get(n.id)!, kids: [], color })
   }
   const nodes = [...byId.values()]
-  const treeEdges: [RNode, RNode][] = []
+  const treeEdges: TreeEdge[] = []
+  const coreEdges: TreeEdge[] = []
+  const byColor = new Map<string, TreeEdge[]>()
   for (const n of nodes)
     if (n.parent !== null) {
       const p = byId.get(n.parent)!
       p.kids.push(n.id)
-      treeEdges.push([p, n])
+      const edge: TreeEdge = [p, n]
+      treeEdges.push(edge)
+      if (p.depth === 0) {
+        coreEdges.push(edge)
+      } else {
+        let group = byColor.get(n.color)
+        if (!group) {
+          group = []
+          byColor.set(n.color, group)
+        }
+        group.push(edge)
+      }
     }
+  const treeEdgesByColor: TreeEdgeGroup[] = []
+  for (const [color, edges] of byColor) treeEdgesByColor.push({ color, stroke: rgba(color, 0.26), edges })
+
   const links = g.links.map(l => [byId.get(l.src_id)!, byId.get(l.dst_id)!] as [RNode, RNode])
+  const neighborSets = new Map<number, Set<number>>()
+  const linksByNode = new Map<number, [RNode, RNode][]>()
+  const recordLink = (id: number, other: number, edge: [RNode, RNode]) => {
+    let set = neighborSets.get(id)
+    if (!set) {
+      set = new Set()
+      neighborSets.set(id, set)
+    }
+    set.add(other)
+    let list = linksByNode.get(id)
+    if (!list) {
+      list = []
+      linksByNode.set(id, list)
+    }
+    list.push(edge)
+  }
+  for (const edge of links) {
+    const [a, b] = edge
+    recordLink(a.id, b.id, edge)
+    if (b.id !== a.id) recordLink(b.id, a.id, edge)
+  }
+  const linkNeighbors = new Map<number, number[]>()
+  for (const [id, set] of neighborSets) linkNeighbors.set(id, [...set])
+
   const radius = new Map<number, number>()
   for (const n of nodes)
     if (n.depth > 1) {
@@ -81,7 +131,25 @@ export function buildModel(g: Graph, pos: Positions, subjectHue: Map<number, num
     if (e) e.count++
     else agg.set(k, { a: byId.get(a)!, b: byId.get(b)!, count: 1 })
   }
-  return { nodes, byId, subjects, treeEdges, links, subjectLinks: [...agg.values()] }
+  return { nodes, byId, subjects, treeEdges, coreEdges, treeEdgesByColor, links, linkNeighbors, linksByNode, subjectLinks: [...agg.values()] }
+}
+
+/**
+ * Search nodes by title and summary, ranked: title prefix -> title word-start -> title substring -> summary match;
+ * ties break by shallower depth, then shorter title. Returns all matches so callers can show a total count.
+ */
+export function matchNodes(nodes: readonly GraphNode[], query: string): GraphNode[] {
+  const q = query.trim().toLowerCase()
+  if (!q) return []
+  const scored: { n: GraphNode; s: number }[] = []
+  for (const n of nodes) {
+    const t = n.title.toLowerCase()
+    const sum = (n.summary ?? '').toLowerCase()
+    const s = t.startsWith(q) ? 0 : t.includes(' ' + q) ? 1 : t.includes(q) ? 2 : sum.includes(q) ? 3 : -1
+    if (s >= 0) scored.push({ n, s })
+  }
+  scored.sort((a, b) => a.s - b.s || a.n.depth - b.n.depth || a.n.title.length - b.n.title.length)
+  return scored.map(x => x.n)
 }
 
 /** The node and its ancestors up to the core. */
@@ -159,13 +227,21 @@ export class LabelGrid {
   }
 }
 
+export const MAX_TEXT_CACHE = 4096
 const widthCache = new Map<string, number>()
-/** Forget measured widths (after the web fonts load, the fallback font's widths are wrong). */
-export const clearTextWidths = () => widthCache.clear()
+const ellipsizeCache = new Map<string, string>()
+
+/** Forget measured widths and truncated strings (after the web fonts load, the fallback font's widths are wrong). */
+export const clearTextWidths = () => {
+  widthCache.clear()
+  ellipsizeCache.clear()
+}
+
 export function textW(ctx: CanvasRenderingContext2D, font: string, text: string): number {
   const key = font + '\u0000' + text
   let w = widthCache.get(key)
   if (w === undefined) {
+    if (widthCache.size >= MAX_TEXT_CACHE) widthCache.clear()
     ctx.font = font
     w = ctx.measureText(text).width
     widthCache.set(key, w)
@@ -288,16 +364,58 @@ export function placeLabels(ctx: CanvasRenderingContext2D, m: Model, toScreen: (
   return out
 }
 
-function ellipsize(ctx: CanvasRenderingContext2D, font: string, text: string, max: number): string {
-  if (textW(ctx, font, text) <= max) return text
-  let lo = 0
-  let hi = text.length
-  while (lo < hi) {
-    const mid = (lo + hi + 1) >> 1
-    if (textW(ctx, font, text.slice(0, mid) + '…') <= max) lo = mid
-    else hi = mid - 1
+export function ellipsize(ctx: CanvasRenderingContext2D, font: string, text: string, max: number): string {
+  const key = `${font}\u0000${max}\u0000${text}`
+  const cached = ellipsizeCache.get(key)
+  if (cached !== undefined) return cached
+  if (ellipsizeCache.size >= MAX_TEXT_CACHE) ellipsizeCache.clear()
+  let out: string
+  if (textW(ctx, font, text) <= max) {
+    out = text
+  } else {
+    let lo = 0
+    let hi = text.length
+    while (lo < hi) {
+      const mid = (lo + hi + 1) >> 1
+      if (textW(ctx, font, text.slice(0, mid) + '…') <= max) lo = mid
+      else hi = mid - 1
+    }
+    out = text.slice(0, lo) + '…'
   }
-  return text.slice(0, lo) + '…'
+  ellipsizeCache.set(key, out)
+  return out
+}
+
+const LABEL_HALO = 'rgba(10, 11, 14, 0.85)'
+const cardStrokeCache = new Map<string, string>()
+const subjectColorCache = new Map<string, string>()
+const areaColorCache = new Map<string, string>()
+
+function cardStroke(color: string): string {
+  let s = cardStrokeCache.get(color)
+  if (!s) {
+    s = rgba(color, 0.3)
+    cardStrokeCache.set(color, s)
+  }
+  return s
+}
+
+function subjectColor(color: string): string {
+  let s = subjectColorCache.get(color)
+  if (!s) {
+    s = mix(color, C.text, 0.35)
+    subjectColorCache.set(color, s)
+  }
+  return s
+}
+
+function areaColor(color: string): string {
+  let s = areaColorCache.get(color)
+  if (!s) {
+    s = mix(color, C.text, 0.6)
+    areaColorCache.set(color, s)
+  }
+  return s
 }
 
 /** Stage glyph (the legend draws the same in CSS): new hollow grey; started half teal; learned solid green;
@@ -344,7 +462,7 @@ export function drawLabels(ctx: CanvasRenderingContext2D, placed: Label[], hi: S
       ctx.roundRect(p.x + 0.5, p.y + 0.5, p.w - 1, p.h - 1, CARD_RADIUS)
       ctx.fill()
       ctx.lineWidth = sel ? 1.5 : 1
-      ctx.strokeStyle = sel || on ? C.brass : rgba(p.n.color, 0.3)
+      ctx.strokeStyle = sel || on ? C.brass : cardStroke(p.n.color)
       ctx.stroke()
       drawGlyph(ctx, p.x + 15, p.y + 14, 5, p.n.stage)
       ctx.font = p.font
@@ -357,11 +475,12 @@ export function drawLabels(ctx: CanvasRenderingContext2D, placed: Label[], hi: S
     }
     ctx.font = p.font
     ctx.letterSpacing = `${p.track}px`
-    ctx.fillStyle = on ? C.brass : p.kind === 'subject' ? mix(p.n.color, C.text, 0.35) : p.kind === 'area' ? mix(p.n.color, C.text, 0.6) : p.kind === 'topic' ? C.text : C.text2
-    ctx.shadowColor = rgba(C.chrome, 0.9)
-    ctx.shadowBlur = p.kind === 'subject' ? 8 : 4
+    ctx.lineJoin = 'round'
+    ctx.lineWidth = 3
+    ctx.strokeStyle = LABEL_HALO
+    ctx.strokeText(p.n.title, p.x, p.y + p.h / 2)
+    ctx.fillStyle = on ? C.brass : p.kind === 'subject' ? subjectColor(p.n.color) : p.kind === 'area' ? areaColor(p.n.color) : p.kind === 'topic' ? C.text : C.text2
     ctx.fillText(p.n.title, p.x, p.y + p.h / 2)
-    ctx.shadowBlur = 0
     ctx.letterSpacing = '0px'
   }
   ctx.globalAlpha = 1

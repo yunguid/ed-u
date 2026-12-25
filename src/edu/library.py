@@ -29,9 +29,20 @@ STOP = {
 NodeId = int | str  # str: a key of a node that a placement has not created yet
 
 
-@functools.cache  # a library's vocabulary is small; stemming every token of every node dominated BM25
+@functools.lru_cache(maxsize=4096)  # a library's vocabulary is small; stemming every token of every node dominated BM25
 def _stem(tok: str) -> str:
-    for suf, rep in (("ies", "y"), ("sses", "ss"), ("ing", ""), ("ed", ""), ("es", "e"), ("s", "")):
+    for suf, rep in (
+        ("ies", "y"),
+        ("sses", "ss"),
+        ("ches", "ch"),
+        ("shes", "sh"),
+        ("xes", "x"),
+        ("zes", "z"),
+        ("ing", ""),
+        ("ed", ""),
+        ("es", "e"),
+        ("s", ""),
+    ):
         if tok.endswith(suf) and len(tok) - len(suf) >= 3 and not tok.endswith("ss"):
             return tok[: len(tok) - len(suf)] + rep
     return tok
@@ -131,8 +142,11 @@ class Library:
 
     def ancestors(self, nid: NodeId) -> list[NodeId]:
         """Parent first, root last."""
-        out, cur = [], self.nodes[nid].parent
-        while cur is not None:
+        out: list[NodeId] = []
+        seen: set[NodeId] = {nid}
+        cur = self.nodes[nid].parent
+        while cur is not None and cur not in seen and cur in self.nodes:
+            seen.add(cur)
             out.append(cur)
             cur = self.nodes[cur].parent
         return out
@@ -201,26 +215,44 @@ class BM25:
         # title x3 + ancestor path + summary: a node is described by where it sits, not only its words
         self.docs = {nid: tokens(n.title) * 3 + tokens(" ".join(lib.path(nid)[:-1])) + tokens(n.summary)
                      for nid, n in lib.nodes.items()}
+        self.doc_len = {nid: len(d) for nid, d in self.docs.items()}
+        self._order = {nid: i for i, nid in enumerate(self.docs)}
         self.n_docs = len(self.docs) or 1
-        self.avgdl = sum(map(len, self.docs.values())) / self.n_docs if self.docs else 1
-        df = Counter(t for d in self.docs.values() for t in set(d))
-        self.idf = {t: math.log(1 + (self.n_docs - f + 0.5) / (f + 0.5)) for t, f in df.items()}
-        self.tf = {nid: Counter(d) for nid, d in self.docs.items()}
+        self.avgdl = (sum(self.doc_len.values()) / self.n_docs) or 1.0
+        postings: dict[str, list[tuple[NodeId, int]]] = defaultdict(list)
+        self.tf: dict[NodeId, Counter[str]] = {}
+        for nid, d in self.docs.items():
+            counts = Counter(d)
+            self.tf[nid] = counts
+            for term, f in counts.items():
+                postings[term].append((nid, f))
+        self.postings: dict[str, list[tuple[NodeId, int]]] = dict(postings)
+        self.idf = {
+            t: math.log(1 + (self.n_docs - len(plist) + 0.5) / (len(plist) + 0.5))
+            for t, plist in self.postings.items()
+        }
         self.k1, self.b = k1, b
 
     def scores(self, query: str) -> dict[NodeId, float]:
         q = content_tokens(query)
-        out = {}
-        for nid, tf in self.tf.items():
-            dl = len(self.docs[nid])
-            s = 0.0
-            for t in q:
-                if t in tf:
-                    f = tf[t]
-                    s += self.idf[t] * f * (self.k1 + 1) / (f + self.k1 * (1 - self.b + self.b * dl / self.avgdl))
-            if s > 0:
-                out[nid] = s
-        return out
+        if not q or self.avgdl <= 0:
+            return {}
+        raw: dict[NodeId, float] = {}
+        k1, b, avgdl = self.k1, self.b, self.avgdl
+        doc_len = self.doc_len
+        for t in q:
+            plist = self.postings.get(t)
+            if not plist:
+                continue
+            idf = self.idf[t]
+            for nid, f in plist:
+                dl = doc_len[nid]
+                s = idf * f * (k1 + 1) / (f + k1 * (1 - b + b * dl / avgdl))
+                if s > 0:
+                    raw[nid] = raw.get(nid, 0.0) + s
+        if len(raw) <= 1:
+            return raw
+        return dict(sorted(raw.items(), key=lambda item: self._order[item[0]]))
 
 
 def check_tree(lib: Library) -> list[str]:

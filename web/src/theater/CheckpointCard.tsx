@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { errorMessage, type Checkpoint, type CheckpointResult } from '../api'
 import { TexText } from '../TexText'
 
@@ -28,20 +28,6 @@ export function CheckpointCard({
   const open = result === null && !busy
   const count = checkpoint.options.length
 
-  // The number keys pick an option while the card is open; typing in a text field (the tutor's box) keeps its digits.
-  useEffect(() => {
-    if (!open) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.metaKey || e.ctrlKey || e.altKey || (e.target as HTMLElement).closest('input, textarea, select')) return
-      const n = Number(e.key)
-      if (!Number.isInteger(n) || n < 1 || n > count) return
-      e.preventDefault()
-      setChoice(n - 1)
-    }
-    document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
-  }, [open, count])
-
   const submit = async () => {
     if (choice === null) return
     setBusy(true)
@@ -54,6 +40,31 @@ export function CheckpointCard({
       setBusy(false)
     }
   }
+  const submitRef = useRef(submit)
+  useEffect(() => {
+    submitRef.current = submit
+  })
+
+  // The number keys pick an option and Enter submits while the card is open; typing in a text field keeps its keys.
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement
+      if (e.metaKey || e.ctrlKey || e.altKey || target.closest('input, textarea, select')) return
+      if (e.key === 'Enter' && choice !== null) {
+        if (target.closest('button, a, summary') && !target.closest('.cp-card')) return
+        e.preventDefault()
+        void submitRef.current()
+        return
+      }
+      const n = Number(e.key)
+      if (!Number.isInteger(n) || n < 1 || n > count) return
+      e.preventDefault()
+      setChoice(n - 1)
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [open, count, choice])
 
   return (
     <div className={`card cp-card cp-card--${checkpoint.kind}`} role="dialog" aria-labelledby={headingId}>

@@ -105,6 +105,7 @@ def check_zip(path: Path) -> zipfile.ZipFile:
 
 def xlsx_to_text(path: Path) -> tuple[str, dict]:
     import openpyxl  # new dependency, only needed here
+    from openpyxl.worksheet.formula import ArrayFormula
 
     check_zip(path).close()
     with warnings.catch_warnings():
@@ -123,19 +124,28 @@ def xlsx_to_text(path: Path) -> tuple[str, dict]:
         for row in ws.iter_rows():
             parts = []
             for c in row:
-                if c.value is None:
+                val = c.value
+                if val is None:
                     continue
+                if isinstance(val, ArrayFormula):
+                    formula = (val.text or "").strip()
+                    if formula:
+                        val = formula if formula.startswith("=") else f"={formula}"
+                    else:
+                        val = wv[c.coordinate].value
+                        if val is None:
+                            continue
                 cells += 1
                 if cells > SHEET_MAX_CELLS:
                     raise UploadRejected(f"The workbook has more than {SHEET_MAX_CELLS} filled cells.")
-                if isinstance(c.value, str) and c.value.startswith("="):
+                if isinstance(val, str) and val.startswith("="):
                     formulas += 1
                     cached = wv[c.coordinate].value
                     if cached is None:
                         missing_cache += 1
-                    parts.append(f"{c.coordinate}: {c.value} -> {cached if cached is not None else '(no cached value)'}")
+                    parts.append(f"{c.coordinate}: {val} -> {cached if cached is not None else '(no cached value)'}")
                 else:
-                    parts.append(f"{c.coordinate}: {c.value!r}" if isinstance(c.value, str) else f"{c.coordinate}: {c.value}")
+                    parts.append(f"{c.coordinate}: {val!r}" if isinstance(val, str) else f"{c.coordinate}: {val}")
             if parts:
                 lines.append(" | ".join(parts))
     text = "\n".join(lines)
@@ -205,8 +215,11 @@ def normalize_image(src: Path, out_dir: Path, file_id: str) -> tuple[Path, dict]
 
 def heif_to_jpeg(src: Path, tmp: Path) -> Path:
     out = tmp / "heif.jpg"
-    r = subprocess.run(["/usr/bin/sips", "-s", "format", "jpeg", str(src), "--out", str(out)],
-                       capture_output=True, timeout=30)
+    try:
+        r = subprocess.run(["/usr/bin/sips", "-s", "format", "jpeg", str(src), "--out", str(out)],
+                           check=False, capture_output=True, timeout=30)
+    except subprocess.TimeoutExpired:
+        raise UploadRejected("The HEIC photo took too long to convert.") from None
     if r.returncode != 0 or not out.exists():
         raise UploadRejected("The HEIC photo could not be converted.")
     return out
@@ -228,8 +241,11 @@ function run(argv) {
 def pdf_info(src: Path, tmp: Path) -> dict:
     script = tmp / "pdfinfo.js"
     script.write_text(_PDFKIT_JS)
-    r = subprocess.run(["/usr/bin/osascript", "-l", "JavaScript", str(script), str(src)],
-                       capture_output=True, timeout=30, text=True)
+    try:
+        r = subprocess.run(["/usr/bin/osascript", "-l", "JavaScript", str(script), str(src)],
+                           check=False, capture_output=True, timeout=30, text=True)
+    except subprocess.TimeoutExpired:
+        raise UploadRejected("The PDF took too long to inspect.") from None
     try:
         info = json.loads(r.stdout)
     except json.JSONDecodeError:
@@ -248,7 +264,9 @@ def pdf_info(src: Path, tmp: Path) -> dict:
 def normalize_file(src: Path, display_name: str, out_dir: Path, file_id: str) -> dict:
     """Runs inside the sandboxed worker. Returns the normalized record (paths relative to out_dir)."""
     size = src.stat().st_size
-    kind = sniff(src.read_bytes()[:4096], display_name)
+    with src.open("rb") as f:
+        head = f.read(4096)
+    kind = sniff(head, display_name)
     with tempfile.TemporaryDirectory(dir=out_dir) as t:
         tmp = Path(t)
         if kind in ("image", "heif"):
@@ -282,10 +300,14 @@ def normalize_file(src: Path, display_name: str, out_dir: Path, file_id: str) ->
             if size > RAW_LIMITS["text"]:
                 raise UploadRejected(f"Text files can be at most {RAW_LIMITS['text'] // MB} MB.")
             raw = src.read_bytes()
+            if b"\x00" in raw:
+                raise UploadRejected("The text file contains NUL bytes and cannot be read as plain text.")
             try:
                 text = raw.decode("utf-8-sig")
             except UnicodeDecodeError:
                 raise UploadRejected("The text file is not UTF-8.") from None
+            if "\x00" in text:
+                raise UploadRejected("The text file contains NUL bytes and cannot be read as plain text.")
             meta, kind_out = {}, "text"
         if len(text) > TEXT_MAX_CHARS:
             raise UploadRejected(f"The text is longer than {TEXT_MAX_CHARS} characters.")
@@ -300,19 +322,64 @@ SANDBOX = """(version 1)
 (deny network*)
 (deny file-write*)
 (allow file-write* (subpath "{out_dir}") (subpath "/private/var/folders") (literal "/dev/null"))
-(deny file-read* (subpath "{home}/.ssh") (subpath "{home}/.config") (subpath "{home}/.aws") (regex #"\\.env$"))
+(deny file-read*
+    (subpath "{home}/.ssh")
+    (subpath "{home}/.config")
+    (subpath "{home}/.aws")
+    (subpath "{home}/.claude")
+    (subpath "{home}/.netrc")
+    (subpath "{home}/.gnupg")
+    (subpath "{home}/.kube")
+    (subpath "{home}/Library/Keychains")
+    (regex #"(^|/)\\.env($|\\.)")
+)
 (deny process-exec*)
 (allow process-exec* (literal "{python}") (literal "{python_real}") (literal "/usr/bin/sips") (literal "/usr/bin/osascript"))
 """
 
 
+def _check_sbpl_path(label: str, value: str) -> str:
+    if any(ch in value for ch in ('"', "\\", "\n", "\r", "\x00")):
+        raise ValueError(f"unsafe SBPL path for {label}: {value!r}")
+    return value
+
+
+def _sandbox_profile(out_dir: Path, src: Path, data_dir: Path) -> str:
+    out_s = _check_sbpl_path("out_dir", str(out_dir))
+    home_s = _check_sbpl_path("home", str(Path.home().resolve()))
+    python_s = _check_sbpl_path("python", sys.executable)
+    python_real_s = _check_sbpl_path("python_real", os.path.realpath(sys.executable))
+    data_s = _check_sbpl_path("data_dir", str(data_dir))
+    src_s = _check_sbpl_path("src", str(src))
+    base = SANDBOX.format(out_dir=out_s, home=home_s, python=python_s, python_real=python_real_s)
+    # Allow stat() (file-read-metadata) on ancestor directories between data_dir and out_dir/src so macOS tools
+    # (sips, PDFKit) can resolve paths inside DATA_DIR/uploads/<id>/ without permitting listing or reading DATA_DIR.
+    ancestors: list[str] = []
+    for target in (out_dir, src):
+        if target != data_dir and target.is_relative_to(data_dir):
+            cur = target.parent
+            while cur != data_dir and cur.is_relative_to(data_dir):
+                ancestors.append(_check_sbpl_path("data_ancestor", str(cur)))
+                cur = cur.parent
+            ancestors.append(data_s)
+    rules = [base, f'(deny file-read* (subpath "{data_s}"))\n']
+    if ancestors:
+        unique = " ".join(f'(literal "{a}")' for a in dict.fromkeys(ancestors))
+        rules.append(f"(allow file-read-metadata {unique})\n")
+    rules.append(f'(allow file-read* (subpath "{out_s}") (literal "{src_s}"))\n')
+    return "".join(rules)
+
+
 def ingest(src: Path, display_name: str, out_dir: Path, file_id: str) -> dict:
     """Normalize `src` into out_dir in a sandboxed, time-limited worker. Raises UploadRejected (Unsupported for a
     kind that is never accepted), or RuntimeError when the worker crashed without a verdict."""
+    from edu import config
+
+    src = src.resolve()
     out_dir = out_dir.resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
     python = sys.executable
-    profile = SANDBOX.format(out_dir=out_dir, home=Path.home(), python=python, python_real=os.path.realpath(python))
+    profile = _sandbox_profile(out_dir, src, config.DATA_DIR.resolve())
     cmd = ["/usr/bin/sandbox-exec", "-p", profile, python, "-m", "edu.ingest", str(src), display_name, str(out_dir),
            file_id]
     env = {"PATH": "/usr/bin:/bin", "PYTHONPATH": str(Path(__file__).resolve().parents[1]),

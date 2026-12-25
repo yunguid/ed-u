@@ -1,5 +1,6 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { api, ApiError, onEvent, type Focus, type Ghost, type Graph, type LessonId } from './api'
+import { ErrorBoundary } from './components/ErrorBoundary'
 import { GalaxyView } from './galaxy/GalaxyView'
 import { LessonQueue } from './LessonQueue'
 import { NodePanel } from './node/NodePanel'
@@ -11,6 +12,20 @@ const Theater = lazy(() => import('./theater/Theater').then(m => ({ default: m.T
  * the galaxy keeps its content, and the selected node, clear of them. */
 const PANEL_WIDTH = 420
 const TASK_SHEET_WIDTH = 760
+const COMPACT_MEDIA = '(max-width: 767px)'
+
+function subscribeCompactViewport(onStoreChange: () => void): () => void {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return () => {}
+  const mq = window.matchMedia(COMPACT_MEDIA)
+  mq.addEventListener('change', onStoreChange)
+  return () => mq.removeEventListener('change', onStoreChange)
+}
+
+function getCompactViewport(): boolean {
+  return typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+    ? window.matchMedia(COMPACT_MEDIA).matches
+    : false
+}
 
 export default function App() {
   const [graph, setGraph] = useState<Graph | null>(null)
@@ -21,6 +36,7 @@ export default function App() {
   const [theater, setTheater] = useState<LessonId | null>(null)
   const [taskOpen, setTaskOpen] = useState(false)
   const [live, setLive] = useState(true)
+  const compact = useSyncExternalStore(subscribeCompactViewport, getCompactViewport, () => false)
   const fetchSeq = useRef(0)
   const refreshTimer = useRef(0)
   /** The control that opened the Theater (the node panel's Watch lesson); the focus goes back to it on close. */
@@ -49,18 +65,20 @@ export default function App() {
   // placement is undone and when an Apply/Project answer is graded (neither runs a job: Undo and "Other places" after
   // a branch was added; a graded attempt can move the node's stage); a node delete refetches from the panel. The
   // stream opening covers anything missed while it was down.
-  useEffect(
-    () =>
-      onEvent(e => {
-        if (e.type === 'connection') {
-          setLive(e.open)
-          if (e.open) scheduleRefresh()
-        } else if (e.type === 'job' && (e.status === 'done' || e.status === 'error')) scheduleRefresh()
-        else if ((e.type === 'placement' && e.status === 'undone') || (e.type === 'attempt' && e.status === 'graded'))
-          scheduleRefresh()
-      }),
-    [scheduleRefresh],
-  )
+  useEffect(() => {
+    const unsubscribe = onEvent(e => {
+      if (e.type === 'connection') {
+        setLive(e.open)
+        if (e.open) scheduleRefresh()
+      } else if (e.type === 'job' && (e.status === 'done' || e.status === 'error')) scheduleRefresh()
+      else if ((e.type === 'placement' && e.status === 'undone') || (e.type === 'attempt' && e.status === 'graded'))
+        scheduleRefresh()
+    })
+    return () => {
+      unsubscribe()
+      clearTimeout(refreshTimer.current)
+    }
+  }, [scheduleRefresh])
 
   const selected = graph?.nodes.some(n => n.id === selectedId) ? selectedId : null
 
@@ -70,13 +88,19 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    if (theater !== null || selected === null) return
+    if (theater !== null || selected === null || taskOpen) return
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && !(e.target as HTMLElement).closest('input, textarea')) setSelectedId(null)
     }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
-  }, [theater, selected])
+  }, [theater, selected, taskOpen])
+
+  const closeTheater = useCallback(() => {
+    setTheater(null)
+    refresh()
+    theaterOpener.current?.focus()
+  }, [refresh])
 
   return (
     <div className="app">
@@ -88,52 +112,49 @@ export default function App() {
           <LessonQueue onSelect={setSelectedId} />
         </div>
       </header>
-      <main className="canvas">
-        {graphError && (
-          <div className="banner" role="alert">
-            <span>
-              {graphError}
-              {graph ? ' The library shown may be out of date.' : ''}
-            </span>
-            <button className="btn btn--quiet btn--small" onClick={refresh}>
-              Retry
-            </button>
-          </div>
-        )}
-        {graph && (
-          <GalaxyView
-            graph={graph}
-            selectedId={selected}
-            onSelect={setSelectedId}
-            focus={focus}
-            ghost={ghost}
-            rightPad={selected === null ? 0 : taskOpen ? TASK_SHEET_WIDTH : PANEL_WIDTH}
-          />
-        )}
-        {graph && selected !== null && (
-          <NodePanel
-            key={selected}
-            nodeId={selected}
-            graph={graph}
-            onSelect={setSelectedId}
-            onFocus={setFocus}
-            onOpenLesson={openLesson}
-            onTaskOpen={setTaskOpen}
-            onDeleted={refresh}
-          />
-        )}
-      </main>
+      <ErrorBoundary label="Canvas error" onReset={refresh}>
+        <main className="canvas">
+          {graphError && (
+            <div className="banner" role="alert">
+              <span>
+                {graphError}
+                {graph ? ' The library shown may be out of date.' : ''}
+              </span>
+              <button className="btn btn--quiet btn--small" onClick={refresh}>
+                Retry
+              </button>
+            </div>
+          )}
+          {graph && (
+            <GalaxyView
+              graph={graph}
+              selectedId={selected}
+              onSelect={setSelectedId}
+              focus={focus}
+              ghost={ghost}
+              rightPad={compact || selected === null ? 0 : taskOpen ? TASK_SHEET_WIDTH : PANEL_WIDTH}
+            />
+          )}
+          {graph && selected !== null && (
+            <NodePanel
+              key={selected}
+              nodeId={selected}
+              graph={graph}
+              onSelect={setSelectedId}
+              onFocus={setFocus}
+              onOpenLesson={openLesson}
+              onTaskOpen={setTaskOpen}
+              onDeleted={refresh}
+            />
+          )}
+        </main>
+      </ErrorBoundary>
       {theater !== null && (
-        <Suspense fallback={<div className="theater theater--message" />}>
-          <Theater
-            lessonId={theater}
-            onClose={() => {
-              setTheater(null)
-              refresh()
-              theaterOpener.current?.focus()
-            }}
-          />
-        </Suspense>
+        <ErrorBoundary key={theater} label="Lesson error" overlay onDismiss={closeTheater}>
+          <Suspense fallback={<div className="theater theater--message" />}>
+            <Theater lessonId={theater} onClose={closeTheater} />
+          </Suspense>
+        </ErrorBoundary>
       )}
     </div>
   )

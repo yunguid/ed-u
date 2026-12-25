@@ -187,14 +187,6 @@ button:disabled {
   text-overflow: ellipsis;
 }
 
-.job.is-error {
-  border-color: color-mix(in srgb, var(--red) 55%, transparent);
-}
-
-.job.is-error .job__label {
-  color: var(--red);
-}
-
 .queue {
   position: relative;
 }
@@ -214,6 +206,7 @@ button.job[aria-expanded='true'] {
   top: calc(100% + 10px);
   right: 0;
   width: 360px;
+  max-width: calc(100vw - 24px);
   max-height: 60vh;
   overflow-y: auto;
   padding: 6px;
@@ -291,6 +284,48 @@ button.job[aria-expanded='true'] {
   border-radius: var(--radius);
   box-shadow: var(--shadow-float);
   font-size: 13px;
+}
+
+.error-boundary {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 24px;
+  background: var(--chrome);
+}
+
+.error-boundary--overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+}
+
+.error-boundary__card {
+  display: grid;
+  gap: 12px;
+  width: min(440px, 100%);
+  padding: 20px 22px;
+  background: var(--surface-2);
+  border: 1px solid color-mix(in srgb, var(--red) 55%, transparent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-slab);
+}
+
+.error-boundary__card .eyebrow {
+  color: var(--red);
+}
+
+.error-boundary__msg {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
+.error-boundary__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
 }
 
 /* Controls: Quikirr Insights pills in Vangelis colours; a control draws a border or a fill, never both. */
@@ -544,40 +579,6 @@ button.job[aria-expanded='true'] {
   }
 }
 
-/* State glyphs */
-.glyph {
-  flex: none;
-}
-
-.glyph__ring {
-  fill: none;
-  stroke-width: 1.75;
-}
-
-.glyph--not_ready .glyph__ring {
-  stroke: var(--gray-d);
-}
-
-.glyph--ready .glyph__ring {
-  stroke: var(--blue);
-}
-
-.glyph--in_progress .glyph__ring {
-  stroke: var(--teal);
-}
-
-.glyph--in_progress .glyph__fill {
-  fill: var(--teal);
-}
-
-.glyph--learned .glyph__ring {
-  stroke: var(--green);
-}
-
-.glyph--learned .glyph__fill {
-  fill: var(--green);
-}
-
 /* Topic form: the composer shell (Quikirr Insights): a 12px shell, the field, then the mic and send circles */
 .topic-form {
   display: flex;
@@ -799,31 +800,6 @@ button.job[aria-expanded='true'] {
   justify-content: center;
 }
 
-.empty__pending {
-  display: grid;
-  gap: 8px;
-  margin-top: 22px;
-  font-size: 14px;
-}
-
-.empty__pending li {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-}
-
-.empty__pending li.is-error {
-  color: var(--red);
-}
-
-.empty__pending-msg {
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  color: var(--text-3);
-}
-
 .empty__quote {
   max-width: 480px;
   margin-top: auto;
@@ -865,5 +841,48 @@ button.job[aria-expanded='true'] {
 
   .job.is-running::before {
     animation: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .topbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px;
+  }
+
+  .brand {
+    flex: none;
+    font-size: 16px;
+  }
+
+  .topbar .composer {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .topbar__status {
+    flex: none;
+    margin-left: auto;
+    gap: 8px;
+  }
+
+  .topbar__status:empty {
+    display: none;
+  }
+
+  .topic-form__row {
+    padding: 4px 4px 4px 10px;
+    gap: 4px;
+  }
+
+  .job {
+    padding: 0 10px;
+    gap: 6px;
+  }
+
+  .job__msg {
+    display: none;
   }
 }

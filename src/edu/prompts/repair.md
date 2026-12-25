@@ -20,6 +20,7 @@ reviewer saw in the rendered frames.
   An intended overlap (a label on its shape, a plot on its axes) can stay.
 - Stale objects: fade out or dim the previous beat's objects before the new focal object appears, or use
   `clear_stage`.
-- Overruns: shorten the run_times inside that beat so they add up to at most `d`, written as fractions of `d`.
+- Overruns: shorten the run_times after each `self.sentence(n)` call so they add up to at most `0.85 * s`,
+  written as fractions of `s` (where `s = self.sentence(n)` is the seconds until the next sentence or beat end).
 - Frame review problems: change what the picture shows so it matches the narration and reads clearly.
 - Use `notes` to say in one or two sentences what you changed and why.

@@ -12,22 +12,54 @@ BANNED_MODULES = {"os", "sys", "subprocess", "shutil", "pathlib", "config", "uti
 BANNED_FILE_IO = {"load", "loadtxt", "genfromtxt", "fromfile", "fromregex", "save", "savez", "savez_compressed",
                   "savetxt", "tofile", "memmap", "DataSource"}
 REMOVED_APIS = {
-    "ShowCreation": "Create", "TexMobject": "MathTex", "TextMobject": "Tex or Text", "GraphScene": "Axes",
-    "FadeInFrom": "FadeIn(m, shift=...)", "FadeInFromDown": "FadeIn(m, shift=UP)", "ParametricSurface": "Surface",
-    "CONFIG": "constructor arguments", "get_graph": "axes.plot",
+    "ShowCreation": "Create",
+    "ShowCreationThenDestruction": "ShowPassingFlash",
+    "TexMobject": "MathTex",
+    "TextMobject": "Tex or Text",
+    "OldTex": "Tex or MathTex",
+    "OldTexText": "Tex or Text",
+    "TexText": "Tex or Text",
+    "GraphScene": "Axes",
+    "setup_axes": "Axes(...)",
+    "FadeInFrom": "FadeIn(m, shift=...)",
+    "FadeInFromDown": "FadeIn(m, shift=UP)",
+    "FadeOutAndShift": "FadeOut(m, shift=DOWN)",
+    "ParametricSurface": "Surface",
+    "CONFIG": "constructor arguments",
+    "get_graph": "axes.plot",
+    "ApplyMethod": "mobject.animate",
+    "ThreeDScene": "EdScene (2D scenes only)",
+    "MovingCameraScene": "EdScene (move or scale objects instead)",
+    "FRAME_WIDTH": "SAFE_WIDTH",
+    "FRAME_HEIGHT": "SAFE_HEIGHT",
+    "InteractiveScene": "EdScene",
+    "PiCreature": "simple geometric shapes (not available in ManimCE)",
 }
-RESERVED_METHODS = {"setup", "tear_down", "render", "beat", "sentence", "play", "wait", "add_sound", "clear_stage"}
+RESERVED_METHODS = {
+    "setup", "tear_down", "render", "beat", "sentence", "play", "wait", "add_sound", "clear_stage",
+    "_beats", "_hold",
+}
 
 
-def _banned(name: str) -> str | None:
+def _banned(name: str, *, is_attr: bool = False) -> str | None:
     if name in BANNED_BUILTINS:
         return f"`{name}` is not allowed (no dynamic code, attribute or file access)"
     if name in BANNED_MODULES:
         return f"`{name}` is not allowed (no system, config or manim-internals access)"
-    if name in BANNED_FILE_IO:
+    if is_attr and name in BANNED_FILE_IO:
         return f"`{name}` is not allowed (no file I/O)"
     if name in REMOVED_APIS:
         return f"`{name}` does not exist in ManimCE 0.21; use {REMOVED_APIS[name]}"
+    return None
+
+
+def _const_number(node: ast.AST) -> float | None:
+    if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)) and not isinstance(node.value, bool):
+        return float(node.value)
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):
+        value = _const_number(node.operand)
+        if value is not None:
+            return -value if isinstance(node.op, ast.USub) else value
     return None
 
 
@@ -53,25 +85,38 @@ def check(code: str, scene_class: str, beat_ids: list[str]) -> list[str]:
         elif isinstance(node, ast.Attribute):
             if node.attr.startswith("__") and node.attr.endswith("__"):
                 problems.append(f"{line}: dunder attribute `.{node.attr}` is not allowed")
-            elif reason := _banned(node.attr):
+            elif reason := _banned(node.attr, is_attr=True):
                 problems.append(f"{line}: {reason}")
         elif isinstance(node, ast.Name):
             if node.id.startswith("__") and node.id.endswith("__"):
                 problems.append(f"{line}: dunder name `{node.id}` is not allowed")
+            elif node.id == "BLACK":
+                problems.append(f"{line}: `BLACK` is not allowed (invisible on the black stage); use a visible color or GREY_D/GREY_E")
             elif reason := _banned(node.id):
                 problems.append(f"{line}: {reason}")
         elif isinstance(node, ast.ClassDef):
             classes.append(node)
         elif isinstance(node, ast.With):
             with_beat_calls.update(id(item.context_expr) for item in node.items)
-        elif (
-            isinstance(node, ast.Call)
-            and isinstance(node.func, ast.Attribute)
-            and node.func.attr == "beat"
-            and isinstance(node.func.value, ast.Name)
-            and node.func.value.id == "self"
-        ):
-            beat_calls.append(node)
+        elif isinstance(node, ast.Call):
+            if (
+                isinstance(node.func, ast.Attribute)
+                and isinstance(node.func.value, ast.Name)
+                and node.func.value.id == "self"
+            ):
+                if node.func.attr == "beat":
+                    beat_calls.append(node)
+                elif node.func.attr == "wait":
+                    dur_node = node.args[0] if node.args else next((kw.value for kw in node.keywords if kw.arg == "duration"), None)
+                    if dur_node is not None:
+                        dur = _const_number(dur_node)
+                        if dur is not None and dur <= 0:
+                            problems.append(f"{line}: `self.wait({ast.unparse(dur_node)})` is not allowed; omit non-positive waits")
+            for kw in node.keywords:
+                if kw.arg == "run_time":
+                    rt = _const_number(kw.value)
+                    if rt is not None and rt <= 0:
+                        problems.append(f"{line}: `run_time={ast.unparse(kw.value)}` is not allowed; omit non-positive run_time")
 
     if not has_edscene:
         problems.append("the code must import the house API with `from edscene import *`")
@@ -87,6 +132,8 @@ def check(code: str, scene_class: str, beat_ids: list[str]) -> list[str]:
         methods = {f.name: f for f in cls.body if isinstance(f, (ast.FunctionDef, ast.AsyncFunctionDef))}
         if "construct" not in methods:
             problems.append(f"line {cls.lineno}: `{scene_class}` has no construct() method")
+        elif isinstance(methods["construct"], ast.AsyncFunctionDef):
+            problems.append(f"line {methods['construct'].lineno}: `construct` must be a regular `def`, not `async def`")
         for name in sorted(RESERVED_METHODS & methods.keys()):
             problems.append(f"line {methods[name].lineno}: do not override `{name}`; EdScene provides it")
 

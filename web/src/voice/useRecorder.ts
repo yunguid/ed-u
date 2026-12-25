@@ -49,7 +49,7 @@ export function useRecorder(onRecorded: (audio: Blob) => void) {
     clearInterval(s.timer)
     if (s.recorder.state !== 'inactive') s.recorder.stop()
     s.stream?.getTracks().forEach(t => t.stop())
-    s.audio?.close()
+    void s.audio?.close().catch(() => {})
     setListening(false)
     setHandsFree(false)
     setLevel(0)
@@ -61,10 +61,24 @@ export function useRecorder(onRecorded: (audio: Blob) => void) {
     setError(null)
     setElapsedMs(0)
     setListening(true)
+    if (typeof MediaRecorder === 'undefined') {
+      console.error('ed-u: MediaRecorder is not available in this browser')
+      setError('This browser does not support audio recording. Type instead.')
+      session.current = null
+      setListening(false)
+      return false
+    }
     const mimeType = MIME_TYPES.find(t => MediaRecorder.isTypeSupported(t))
     if (!mimeType) {
       console.error('ed-u: this browser records neither audio/webm;codecs=opus nor audio/mp4')
       setError('This browser cannot record audio in a format ed-u reads. Type instead.')
+      session.current = null
+      setListening(false)
+      return false
+    }
+    if (!navigator.mediaDevices?.getUserMedia) {
+      console.error('ed-u: navigator.mediaDevices.getUserMedia is unavailable')
+      setError('Microphone access is unavailable in this browser or context (requires HTTPS or localhost). Type instead.')
       session.current = null
       setListening(false)
       return false
@@ -95,6 +109,7 @@ export function useRecorder(onRecorded: (audio: Blob) => void) {
     }
     recorder.start()
     const audio = new AudioContext()
+    if (audio.state === 'suspended') void audio.resume().catch(() => {})
     const analyser = audio.createAnalyser()
     analyser.fftSize = 1024
     audio.createMediaStreamSource(stream).connect(analyser)

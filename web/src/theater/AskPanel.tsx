@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { formatClock } from '../api'
-import { TexText } from '../TexText'
+import { Markdown } from '../practice/Markdown'
 import { MicIcon } from '../voice/MicButton'
 import type { Ask } from './useAsk'
 
@@ -11,7 +11,7 @@ function Thinking({ since }: { since: number }) {
     const t = setInterval(() => setNow(Date.now()), 250)
     return () => clearInterval(t)
   }, [])
-  const seconds = Math.floor((now - since) / 1000)
+  const seconds = Math.max(0, Math.floor((now - since) / 1000))
   return (
     <div className="qa__thinking" role="status">
       <span className="shimmer">Thinking</span>
@@ -32,14 +32,28 @@ const SendIcon = () => (
 
 /** The Questions tab: this lesson's questions and the tutor's answers. */
 export function AskThread({ ask }: { ask: Ask }) {
+  const rootRef = useRef<HTMLDivElement>(null)
   const end = useRef<HTMLDivElement>(null)
+  const stickToBottom = useRef(true)
   const last = ask.thread.at(-1)
+
   useEffect(() => {
-    end.current?.scrollIntoView({ block: 'end' })
+    const scroller = rootRef.current?.parentElement
+    if (!scroller) return
+    const onScroll = () => {
+      const gap = scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight
+      stickToBottom.current = gap <= 48
+    }
+    scroller.addEventListener('scroll', onScroll, { passive: true })
+    return () => scroller.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    if (stickToBottom.current) end.current?.scrollIntoView({ block: 'end' })
   }, [ask.thread.length, last?.answer, last?.status])
 
   return (
-    <div className="qa-thread" aria-live="polite">
+    <div ref={rootRef} className="qa-thread" aria-live="polite">
       {ask.historyError && <p className="form-error">Earlier questions could not be loaded: {ask.historyError}</p>}
       {ask.thread.length === 0 && (
         <p className="qa-thread__empty">
@@ -57,11 +71,7 @@ export function AskThread({ ask }: { ask: Ask }) {
           </p>
           {q.status === 'unheard' && <p className="qa__note">I didn't catch that. Hold the mic a little longer, or type it.</p>}
           {q.status === 'thinking' && <Thinking since={q.startedAt} />}
-          {q.answer && (
-            <p className="qa__a">
-              <TexText text={q.answer} />
-            </p>
-          )}
+          {q.answer && <Markdown className="qa__a" text={q.answer} />}
           {q.status === 'error' && <p className="form-error">{q.error}</p>}
           {q.status === 'done' && q.seeTime !== null && (
             <div className="qa__actions">

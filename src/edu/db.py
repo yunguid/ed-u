@@ -44,6 +44,7 @@ CREATE TABLE IF NOT EXISTS placements (
     updated_at REAL NOT NULL
 ) STRICT;
 CREATE INDEX IF NOT EXISTS placements_user ON placements(user_id, id);
+CREATE INDEX IF NOT EXISTS placements_status ON placements(status);
 
 -- The library: a forest (parent_id NULL = subject). Containment only; "builds on" lives in links.
 CREATE TABLE IF NOT EXISTS nodes (
@@ -66,6 +67,7 @@ CREATE TABLE IF NOT EXISTS nodes (
     CHECK (parent_id <> id)
 ) STRICT;
 CREATE INDEX IF NOT EXISTS nodes_children ON nodes(user_id, parent_id, ord);
+CREATE INDEX IF NOT EXISTS nodes_placement ON nodes(placement_id);
 
 -- Soft links. builds_on: src builds on dst (acyclic). related: symmetric, stored once with src_id < dst_id.
 CREATE TABLE IF NOT EXISTS links (
@@ -82,6 +84,7 @@ CREATE TABLE IF NOT EXISTS links (
 CREATE UNIQUE INDEX IF NOT EXISTS links_pair ON links(min(src_id, dst_id), max(src_id, dst_id));
 CREATE INDEX IF NOT EXISTS links_src ON links(src_id);
 CREATE INDEX IF NOT EXISTS links_dst ON links(dst_id);
+CREATE INDEX IF NOT EXISTS links_placement ON links(placement_id);
 
 CREATE TABLE IF NOT EXISTS lessons (
     id         TEXT PRIMARY KEY,                     -- 12 hex; files in data/lessons/<id>/
@@ -95,6 +98,7 @@ CREATE TABLE IF NOT EXISTS lessons (
     updated_at REAL NOT NULL
 ) STRICT;
 CREATE INDEX IF NOT EXISTS lessons_node ON lessons(node_id, created_at);
+CREATE INDEX IF NOT EXISTS lessons_active ON lessons(status) WHERE status IN ('queued', 'running');
 
 -- basics = a lesson's checks + explain question; advanced = Apply task; assignment = Project task.
 CREATE TABLE IF NOT EXISTS practice_sets (
@@ -128,6 +132,7 @@ CREATE TABLE IF NOT EXISTS uploads (
     name       TEXT NOT NULL DEFAULT '',             -- the client's filename: display text only
     created_at REAL NOT NULL
 ) STRICT;
+CREATE INDEX IF NOT EXISTS uploads_user ON uploads(user_id);
 
 -- Every answer is kept. The basics gate reads each item's earliest graded attempt (MIN(id));
 -- the Apply/Project gate reads the first passing attempt that is not assisted.
@@ -147,6 +152,7 @@ CREATE TABLE IF NOT EXISTS attempts (
     CHECK ((status = 'graded') = (score IS NOT NULL AND passed IS NOT NULL))
 ) STRICT;
 CREATE INDEX IF NOT EXISTS attempts_item ON attempts(item_id, user_id, id);
+CREATE INDEX IF NOT EXISTS attempts_status ON attempts(status);
 
 CREATE TABLE IF NOT EXISTS set_results (
     user_id    INTEGER NOT NULL REFERENCES users(id),
@@ -156,6 +162,7 @@ CREATE TABLE IF NOT EXISTS set_results (
     decided_at REAL NOT NULL,
     PRIMARY KEY (set_id, user_id)
 ) STRICT;
+CREATE INDEX IF NOT EXISTS set_results_user_passed ON set_results(user_id, passed, set_id);
 
 CREATE TABLE IF NOT EXISTS reveals (                 -- hints and solutions opened on an assignment item
     user_id    INTEGER NOT NULL REFERENCES users(id),
@@ -181,10 +188,21 @@ CREATE INDEX IF NOT EXISTS tutor_qa_lesson ON tutor_qa(lesson_id, user_id, id);
 """
 
 
+_INDEXES: tuple[tuple[str, str], ...] = (
+    ("placements_status", "CREATE INDEX IF NOT EXISTS placements_status ON placements(status)"),
+    ("nodes_placement", "CREATE INDEX IF NOT EXISTS nodes_placement ON nodes(placement_id)"),
+    ("links_placement", "CREATE INDEX IF NOT EXISTS links_placement ON links(placement_id)"),
+    ("lessons_active", "CREATE INDEX IF NOT EXISTS lessons_active ON lessons(status) WHERE status IN ('queued', 'running')"),
+    ("uploads_user", "CREATE INDEX IF NOT EXISTS uploads_user ON uploads(user_id)"),
+    ("attempts_status", "CREATE INDEX IF NOT EXISTS attempts_status ON attempts(status)"),
+    ("set_results_user_passed", "CREATE INDEX IF NOT EXISTS set_results_user_passed ON set_results(user_id, passed, set_id)"),
+)
+
+
 def connect(path: Path | None = None) -> sqlite3.Connection:
     """Open `path` (default config.DB_PATH), creating the data dir, the schema and the local user if needed.
 
-    Use `with conn:` for transactions. Raises RuntimeError, without writing to the file, for a v1 database.
+    Use `with conn:` for transactions. Raises RuntimeError, without writing to the file, for a v1 or newer database.
     """
     path = config.DB_PATH if path is None else path
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -197,9 +215,16 @@ def connect(path: Path | None = None) -> sqlite3.Connection:
             f"{path} is a v1 ed-u database, which v2 cannot read. v1 data is test-only: move the data directory "
             f"aside (mv {path.parent} {path.parent}.v1) and v2 starts a fresh database."
         )
+    if version > SCHEMA_VERSION:
+        conn.close()
+        raise RuntimeError(
+            f"{path} has schema version {version}, newer than supported version {SCHEMA_VERSION}."
+        )
     conn.execute("PRAGMA foreign_keys = ON")
     conn.execute("PRAGMA busy_timeout = 5000")
-    conn.execute("PRAGMA journal_mode = WAL")
+    conn.execute("PRAGMA synchronous = NORMAL")
+    if str(conn.execute("PRAGMA journal_mode").fetchone()[0]).lower() != "wal":
+        conn.execute("PRAGMA journal_mode = WAL")
     if version != SCHEMA_VERSION:
         with conn:
             conn.executescript(SCHEMA)
@@ -207,4 +232,11 @@ def connect(path: Path | None = None) -> sqlite3.Connection:
             conn.execute(
                 "INSERT OR IGNORE INTO users (id, handle, created_at) VALUES (?, 'local', ?)", (LOCAL_USER, time.time())
             )
+    else:
+        existing = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type = 'index'")}
+        missing = [ddl for name, ddl in _INDEXES if name not in existing]
+        if missing:
+            with conn:
+                for ddl in missing:
+                    conn.execute(ddl)
     return conn

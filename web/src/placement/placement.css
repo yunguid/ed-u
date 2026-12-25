@@ -340,3 +340,14 @@
   z-index: 10;
   height: auto;
 }
+
+@media (max-width: 767px) {
+  .pcard {
+    top: 68px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100vh - 80px);
+  }
+}

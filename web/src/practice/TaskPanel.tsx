@@ -343,7 +343,10 @@ function Task({ set, item, onChanged }: { set: PracticeSet; item: SetItem; onCha
               e.preventDefault()
               setDragging(true)
             }}
-            onDragLeave={() => setDragging(false)}
+            onDragLeave={e => {
+              if (e.currentTarget.contains(e.relatedTarget as Node | null)) return
+              setDragging(false)
+            }}
             onDrop={onDrop}
           >
             <ul className="drop__slots">
@@ -506,17 +509,41 @@ function Task({ set, item, onChanged }: { set: PracticeSet; item: SetItem; onCha
 export function TaskPanel({ setId, backLabel, onClose, onChanged }: { setId: string; backLabel: string; onClose(): void; onChanged(): void }) {
   const [set, setSet] = useState<PracticeSet | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const loadSeq = useRef(0)
+  const mounted = useRef(true)
+
+  useEffect(() => {
+    mounted.current = true
+    return () => {
+      mounted.current = false
+    }
+  }, [])
 
   const refresh = useCallback(() => {
+    const seq = ++loadSeq.current
     practice.set(setId).then(
       s => {
+        if (!mounted.current || seq !== loadSeq.current) return
         setSet(s)
         setError(null)
       },
-      e => setError(errorMessage(e)),
+      e => {
+        if (!mounted.current || seq !== loadSeq.current) return
+        setError(errorMessage(e))
+      },
     )
   }, [setId])
   useEffect(refresh, [refresh])
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      if (document.querySelector('[aria-modal="true"]')) return
+      if ((e.target as HTMLElement).closest('input, textarea, select')) return
+      onClose()
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [onClose])
   useEffect(
     () =>
       onEvent(e => {

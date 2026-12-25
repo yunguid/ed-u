@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { api, LEARNING_STAGE_LABEL, type Focus, type Ghost, type Graph, type GraphNode, type Stage } from '../api.ts'
 import '../styles/galaxy.css'
 import { CanvasGalaxy, type View } from './CanvasGalaxy.ts'
 import { CORE, type Library, type Positions, type XY } from './layout.ts'
 import { answered, ghostSpot, grow, sent, settle, type Growth, type Placed } from './place.ts'
-import { buildModel } from './scene.ts'
+import { buildModel, matchNodes } from './scene.ts'
 
 /** Camera flight to new nodes, a focus or a ghost (ms). */
 const FLY_MS = 700
@@ -21,6 +21,7 @@ const PAN_KEYS: Record<string, [number, number]> = {
   ArrowUp: [0, -1], w: [0, -1], ArrowDown: [0, 1], s: [0, 1], ArrowLeft: [-1, 0], a: [-1, 0], ArrowRight: [1, 0], d: [1, 0],
 }
 const STAGES: Stage[] = ['new', 'started', 'learned', 'practiced', 'mastered']
+const MAX_SEARCH_RESULTS = 8
 const IS_MAC = navigator.userAgent.includes('Mac')
 
 /** What the benchmarks and screenshot scripts drive (web/bench); not used by the app. */
@@ -54,7 +55,9 @@ export function GalaxyView(p: {
 }) {
   const hostRef = useRef<HTMLDivElement>(null)
   const legendRef = useRef<HTMLDivElement>(null)
+  const searchBtnRef = useRef<HTMLButtonElement>(null)
   const galaxyRef = useRef<CanvasGalaxy | null>(null)
+  const preSearchView = useRef<View | null>(null)
   /** Positions this tab placed that the graph does not show yet (POST in flight, or answered after the graph was read). */
   const ours = useRef(new Map<number, Placed>())
   /** The graph `ours` was last settled against (a redraw after an answer reuses it). */
@@ -168,13 +171,18 @@ export function GalaxyView(p: {
     if (p.selectedId !== null) g.ensureVisible(p.selectedId, 400)
   }, [p.selectedId, p.rightPad])
 
+  const openSearch = useCallback(() => {
+    if (!preSearchView.current) preSearchView.current = galaxyRef.current?.getView() ?? null
+    setSearching(true)
+  }, [])
+
   useEffect(() => {
     const onKey = (e: globalThis.KeyboardEvent) => {
       // not behind a modal (the lesson Theater): the search would take its keys while hidden under it
       if (document.querySelector('[aria-modal="true"]')) return
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
-        setSearching(true)
+        openSearch()
         return
       }
       // Camera keys: arrows/WASD pan, +/- zoom, 0 fits the library, [ and ] fly between subjects. Not while typing.
@@ -185,9 +193,9 @@ export function GalaxyView(p: {
       const key = e.key.length === 1 ? e.key.toLowerCase() : e.key
       const pan = PAN_KEYS[key]
       if (pan) g.nudge(pan[0] * PAN_STEP, pan[1] * PAN_STEP, 1)
-      else if (key === '+' || key === '=') g.nudge(0, 0, ZOOM_STEP)
-      else if (key === '-' || key === '_') g.nudge(0, 0, 1 / ZOOM_STEP)
-      else if (key === '0') g.frame([...pos.values()], FLY_MS, FOCUS_MAX_K)
+      else if (key === '+' || key === '=') g.zoomBy(ZOOM_STEP)
+      else if (key === '-' || key === '_') g.zoomBy(1 / ZOOM_STEP)
+      else if (key === '0') g.fitAll(FLY_MS, FOCUS_MAX_K)
       else if (key === '[' || key === ']') {
         // around the core clockwise, so ] and [ step to a neighbouring galaxy
         const core = pos.get(CORE) ?? { x: 0, y: 0 }
@@ -205,20 +213,37 @@ export function GalaxyView(p: {
     }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
-  }, [])
+  }, [openSearch])
 
   const byId = useMemo(() => new Map(p.graph.nodes.map(n => [n.id, n])), [p.graph])
-  const hover = (id: number | null) => galaxyRef.current!.setHover(id)
+  const hover = (id: number | null) => galaxyRef.current?.setHover(id)
   const preview = (id: number | null) => {
     hover(id)
-    if (id !== null) galaxyRef.current!.frame(contextPoints(grown.current!.lib, shown.current, [id]), FLY_MS, FOCUS_MAX_K)
+    if (id !== null && grown.current) galaxyRef.current?.frame(contextPoints(grown.current.lib, shown.current, [id]), FLY_MS, FOCUS_MAX_K)
+  }
+
+  const cancelSearch = () => {
+    const prev = preSearchView.current
+    preSearchView.current = null
+    hover(null)
+    setSearching(false)
+    const g = galaxyRef.current
+    if (prev && g) {
+      const cur = g.getView()
+      if (prev.cx !== cur.cx || prev.cy !== cur.cy || prev.k !== cur.k) g.setView(prev, FLY_MS)
+    }
+    searchBtnRef.current?.focus()
   }
 
   return (
     <div className="galaxy">
       <div ref={hostRef} className="galaxy__host" />
       {/* clear of the node panel and the task sheet over the canvas's right side (it wraps on a narrow canvas) */}
-      <div ref={legendRef} className="galaxy__legend" style={{ maxWidth: `calc(100% - ${32 + p.rightPad}px)` }}>
+      <div
+        ref={legendRef}
+        className="galaxy__legend"
+        style={p.rightPad > 0 ? { maxWidth: `calc(100% - ${32 + p.rightPad}px)` } : undefined}
+      >
         {STAGES.map(s => (
           <span key={s} className="galaxy__legend-item">
             <span className={`sglyph sglyph--${s}`} aria-hidden="true" />
@@ -239,9 +264,40 @@ export function GalaxyView(p: {
             <kbd>]</kbd> subjects
           </span>
         )}
-        <button className="galaxy__search-btn" onClick={() => setSearching(true)}>
-          Search <kbd>{IS_MAC ? '⌘K' : 'Ctrl K'}</kbd>
-        </button>
+        <div className="galaxy__controls">
+          <div className="galaxy__zoom" role="group" aria-label="Zoom controls">
+            <button
+              type="button"
+              className="galaxy__zoom-btn"
+              aria-label="Zoom in"
+              title="Zoom in (+)"
+              onClick={() => galaxyRef.current?.zoomBy(ZOOM_STEP)}
+            >
+              +
+            </button>
+            <button
+              type="button"
+              className="galaxy__zoom-btn"
+              aria-label="Zoom out"
+              title="Zoom out (−)"
+              onClick={() => galaxyRef.current?.zoomBy(1 / ZOOM_STEP)}
+            >
+              −
+            </button>
+            <button
+              type="button"
+              className="galaxy__zoom-btn galaxy__zoom-btn--fit"
+              aria-label="Fit entire library"
+              title="Fit entire library (0)"
+              onClick={() => galaxyRef.current?.fitAll(FLY_MS, FOCUS_MAX_K)}
+            >
+              Fit
+            </button>
+          </div>
+          <button ref={searchBtnRef} type="button" className="galaxy__search-btn" onClick={openSearch}>
+            Search <kbd>{IS_MAC ? '⌘K' : 'Ctrl K'}</kbd>
+          </button>
+        </div>
       </div>
       {searching && (
         <Search
@@ -249,11 +305,14 @@ export function GalaxyView(p: {
           byId={byId}
           onPreview={preview}
           onChoose={id => {
+            preSearchView.current = null
             hover(null)
             setSearching(false)
             p.onSelect(id)
           }}
-          onClose={() => {
+          onCancel={cancelSearch}
+          onBlurClose={() => {
+            preSearchView.current = null
             hover(null)
             setSearching(false)
           }}
@@ -298,38 +357,35 @@ function describePlaced(g: Graph, placed: number[]): string {
   return `${placed.length} ${placed.length === 1 ? 'node' : 'nodes'} placed in the galaxy: ${where.join(', ')}${more}.`
 }
 
-/** Title matches: prefix first, then word start, then anywhere; shallower and shorter titles first. */
-function matches(g: Graph, query: string): GraphNode[] {
-  const q = query.trim().toLowerCase()
-  if (!q) return []
-  const scored: { n: GraphNode; s: number }[] = []
-  for (const n of g.nodes) {
-    const t = n.title.toLowerCase()
-    const s = t.startsWith(q) ? 0 : t.includes(' ' + q) ? 1 : t.includes(q) ? 2 : -1
-    if (s >= 0) scored.push({ n, s })
-  }
-  scored.sort((a, b) => a.s - b.s || a.n.depth - b.n.depth || a.n.title.length - b.n.title.length)
-  return scored.slice(0, 8).map(x => x.n)
-}
-
 function Search(p: {
   graph: Graph
   byId: Map<number, GraphNode>
   onPreview(id: number | null): void
   onChoose(id: number): void
-  onClose(): void
+  onCancel(): void
+  onBlurClose(): void
 }) {
   const [q, setQ] = useState('')
   const [active, setActive] = useState(0)
-  const results = useMemo(() => matches(p.graph, q), [p.graph, q])
+  const closingRef = useRef(false)
+  const allResults = useMemo(() => matchNodes(p.graph.nodes, q), [p.graph.nodes, q])
+  const results = useMemo(() => allResults.slice(0, MAX_SEARCH_RESULTS), [allResults])
   const pick = (i: number, list = results) => {
     setActive(i)
     p.onPreview(list[i]?.id ?? null)
   }
   const onKey = (e: KeyboardEvent) => {
-    if (e.key === 'Escape') p.onClose()
-    else if (e.key === 'Enter' && results[active]) p.onChoose(results[active].id)
-    else if (e.key === 'ArrowDown' && results.length) pick((active + 1) % results.length)
+    if (e.key === 'Escape') {
+      e.preventDefault()
+      e.stopPropagation()
+      closingRef.current = true
+      p.onCancel()
+      return
+    }
+    if (e.key === 'Enter' && results[active]) {
+      closingRef.current = true
+      p.onChoose(results[active].id)
+    } else if (e.key === 'ArrowDown' && results.length) pick((active + 1) % results.length)
     else if (e.key === 'ArrowUp' && results.length) pick((active - 1 + results.length) % results.length)
     else return
     e.preventDefault()
@@ -351,11 +407,14 @@ function Search(p: {
         aria-controls="galaxy-search-results"
         aria-activedescendant={results[active] ? `galaxy-result-${results[active].id}` : undefined}
         onChange={e => {
-          setQ(e.target.value)
-          pick(0, matches(p.graph, e.target.value))
+          const next = e.target.value
+          setQ(next)
+          pick(0, matchNodes(p.graph.nodes, next).slice(0, MAX_SEARCH_RESULTS))
         }}
         onKeyDown={onKey}
-        onBlur={p.onClose}
+        onBlur={() => {
+          if (!closingRef.current) p.onBlurClose()
+        }}
       />
       {results.length > 0 && (
         <ul id="galaxy-search-results" className="galaxy__results" role="listbox">
@@ -369,6 +428,7 @@ function Search(p: {
               onMouseEnter={() => pick(i)}
               onMouseDown={e => {
                 e.preventDefault()
+                closingRef.current = true
                 p.onChoose(n.id)
               }}
             >
@@ -377,6 +437,11 @@ function Search(p: {
             </li>
           ))}
         </ul>
+      )}
+      {allResults.length > MAX_SEARCH_RESULTS && (
+        <p className="galaxy__more">
+          Showing {MAX_SEARCH_RESULTS} of {allResults.length} matches
+        </p>
       )}
       {q.trim() && !results.length && <p className="galaxy__noresult">Nothing in the library matches.</p>}
     </div>

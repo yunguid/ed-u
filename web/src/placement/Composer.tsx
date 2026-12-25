@@ -58,7 +58,7 @@ function RecentAdditions({
         {rows.map(r => {
           const pending = PENDING.includes(r.status)
           const d = r.decision
-          const found = (d?.chosen != null ? d.alternatives[d.chosen].action : d?.action) === 'exists'
+          const found = (d?.chosen != null ? d.alternatives[d.chosen]?.action : d?.action) === 'exists'
           return (
             <li key={r.id} className="recent__row">
               <button

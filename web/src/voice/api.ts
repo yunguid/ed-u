@@ -29,9 +29,14 @@ async function failure(res: Response): Promise<ApiError> {
 }
 
 /** Posts a recording; with a lesson id the transcriber gets that lesson's vocabulary. */
-export async function transcribe(audio: Blob, lessonId?: LessonId): Promise<Transcript> {
+export async function transcribe(audio: Blob, lessonId?: LessonId, signal?: AbortSignal): Promise<Transcript> {
   const query = lessonId ? `?lesson_id=${encodeURIComponent(lessonId)}` : ''
-  const res = await fetch(`/api/transcriptions${query}`, { method: 'POST', headers: { 'Content-Type': audio.type }, body: audio })
+  const res = await fetch(`/api/transcriptions${query}`, {
+    method: 'POST',
+    headers: { 'Content-Type': audio.type },
+    body: audio,
+    signal,
+  })
   if (!res.ok) throw await failure(res)
   return res.json()
 }
@@ -53,26 +58,38 @@ export async function askTutor(
   lessonId: LessonId,
   body: { t: number; question: string; via: Via },
   onDelta: (text: string) => void,
+  signal?: AbortSignal,
 ): Promise<AskDone> {
   const res = await fetch(`/api/lessons/${lessonId}/ask`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
+    signal,
   })
   if (!res.ok || !res.body) throw await failure(res)
   const reader = res.body.pipeThrough(new TextDecoderStream()).getReader()
+  const onAbort = () => {
+    void reader.cancel(signal?.reason).catch(() => {})
+  }
+  signal?.addEventListener('abort', onAbort, { once: true })
   let buffer = ''
-  for (;;) {
-    const { value, done } = await reader.read()
-    if (done) break
-    const parsed = sseData(buffer + value)
-    buffer = parsed.rest
-    for (const data of parsed.events) {
-      const e = JSON.parse(data) as AskEvent
-      if (e.type === 'delta') onDelta(e.text)
-      else if (e.type === 'done') return e
-      else throw new Error(e.message)
+  try {
+    for (;;) {
+      if (signal?.aborted) throw signal.reason ?? new DOMException('Aborted', 'AbortError')
+      const { value, done } = await reader.read()
+      if (signal?.aborted) throw signal.reason ?? new DOMException('Aborted', 'AbortError')
+      if (done) break
+      const parsed = sseData(buffer + value)
+      buffer = parsed.rest
+      for (const data of parsed.events) {
+        const e = JSON.parse(data) as AskEvent
+        if (e.type === 'delta') onDelta(e.text)
+        else if (e.type === 'done') return e
+        else throw new Error(e.message)
+      }
     }
+  } finally {
+    signal?.removeEventListener('abort', onAbort)
   }
   throw new Error('The answer stopped before it finished. Try again.')
 }

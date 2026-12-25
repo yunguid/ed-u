@@ -127,7 +127,7 @@ export function PlacementCard({ active, onClose, onOpen }: { active: Active; onC
       </p>
       <header className="pcard__head">
         <span className={`pcard__status${inFlight ? ' shimmer' : ''}`}>{statusText}</span>
-        {inFlight && <span className="pcard__time num">{formatElapsed(now - active.startedAt)}</span>}
+        {inFlight && <span className="pcard__time num">{formatElapsed(Math.max(0, now - active.startedAt))}</span>}
         <button className="icon-btn icon-btn--small pcard__close" aria-label="Close" onClick={onClose}>
           <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
             <path d="M2 2l8 8M10 2l-8 8" />
@@ -142,9 +142,16 @@ export function PlacementCard({ active, onClose, onOpen }: { active: Active; onC
         </div>
       )}
       {card?.rationale && (
-        <p className={`pcard__why${whyOpen ? ' is-open' : ''}`} title={whyOpen ? undefined : 'Show the whole reason'} onClick={() => setWhyOpen(o => !o)}>
+        <button
+          type="button"
+          className={`pcard__why${whyOpen ? ' is-open' : ''}`}
+          style={{ padding: 0, border: 0, background: 'none', textAlign: 'left' }}
+          aria-expanded={whyOpen}
+          title={whyOpen ? undefined : 'Show the whole reason'}
+          onClick={() => setWhyOpen(o => !o)}
+        >
           {card.rationale}
-        </p>
+        </button>
       )}
       {card && card.chosen === null && card.raw_action === 'exists' && card.action === 'deepen' && (
         <p className="pcard__notes">It is already in your library but has little beneath it, so this adds more depth there.</p>

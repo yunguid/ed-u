@@ -110,7 +110,17 @@ export function TopicForm({ onSubmit, large = false, menu }: { onSubmit(text: st
       ) : (
         (open || error) && (
           // mousedown would move focus out of the input and close the menu before a click lands
-          <div className="composer__menu" onMouseDown={e => e.preventDefault()}>
+          <div
+            className="composer__menu"
+            onMouseDown={e => e.preventDefault()}
+            onClick={e => {
+              const item = (e.target as HTMLElement).closest<HTMLButtonElement>('.recent__item')
+              if (item && !item.disabled) {
+                setOpen(false)
+                inputRef.current?.blur()
+              }
+            }}
+          >
             {errorLine}
             {!text && examples}
             {menu}

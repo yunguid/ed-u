@@ -27,6 +27,7 @@ Contracts other modules rely on:
 import base64
 import json
 import math
+import os
 import re
 import time
 import unicodedata
@@ -138,8 +139,14 @@ def validate_spec(spec: AssignmentSpec) -> list[str]:
             numeric.evaluate(f.expected_expr, env)
         except numeric.ExprError as e:
             problems.append(f"numeric field {f.id}: {e}")
-        if not (0 <= f.rel_tol <= 0.1) or f.abs_tol < 0 or (f.rel_tol == 0 and f.abs_tol == 0):
-            problems.append(f"numeric field {f.id}: rel_tol must be in [0, 0.1], abs_tol >= 0, not both 0")
+        if (not math.isfinite(f.rel_tol) or not math.isfinite(f.abs_tol)
+                or not (0 <= f.rel_tol <= 0.1) or f.abs_tol < 0 or (f.rel_tol == 0 and f.abs_tol == 0)):
+            problems.append(f"numeric field {f.id}: rel_tol must be in [0, 0.1], abs_tol finite and >= 0, not both 0")
+    for u in spec.uploads:
+        if not u.kinds:
+            problems.append(f"upload slot {u.id}: kinds must not be empty")
+        if u.max_files < 1:
+            problems.append(f"upload slot {u.id}: max_files must be >= 1")
     for label, ids in (("criterion/numeric field", [c.id for c in spec.rubric] + [f.id for f in spec.numeric_fields]),
                        ("upload slot", [u.id for u in spec.uploads])):
         dup = sorted({i for i in ids if ids.count(i) > 1})
@@ -183,33 +190,51 @@ def learner_view(spec: AssignmentSpec) -> dict:
 
 def learner_solution(spec: AssignmentSpec) -> str:
     """The reference solution as the learner sees it. The model names computed values instead of working them out;
-    each data or step name that has an underscore, bare or in backticks, becomes its code-computed value. One-word
-    names ("by", "years", "mx") are left as written, because they can be ordinary words. The value carries its unit,
-    so a unit the model wrote after the name ("shrinks by shrink_long mm") is dropped rather than printed twice."""
-    values = {name: v for name, v in reference_values(spec).items() if "_" in name}
+    every backticked data or step name, and every bare data or step name that has an underscore, becomes its
+    code-computed value. Bare one-word names ("by", "years", "mx") are left as written, because they can be
+    ordinary words. The value carries its unit, so a unit the model wrote after the name ("shrinks by shrink_long
+    mm") is dropped rather than printed twice."""
+    values = reference_values(spec)
     if not values:
         return spec.reference_solution
     units = {d.name: d.unit for d in spec.data} | {s.name: s.unit for s in spec.steps}
-    names = "|".join(sorted(map(re.escape, values), key=len, reverse=True))
+    all_names = "|".join(sorted(map(re.escape, values), key=len, reverse=True))
+    bare_keys = [name for name in values if "_" in name]
+    parts = [rf"`(?P<bt>{all_names})`"]
+    if bare_keys:
+        bare_names = "|".join(sorted(map(re.escape, bare_keys), key=len, reverse=True))
+        parts.append(rf"\b(?P<bare>{bare_names})\b")
+    name_pat = "(?:" + "|".join(parts) + ")"
     written = "|".join(sorted({re.escape(u) for u in units.values() if u}, key=len, reverse=True))
     unit_after = rf"(?P<unit> ?(?:{written})(?!\w))?" if written else "(?P<unit>)"
 
     def shown(m: re.Match) -> str:
         """As the task panel's formatValue shows a value: a fraction as a percent, else 6 significant digits with
-        thousands separators and the unit ("$" escaped for its markdown renderer), a multiple as "2.5x" and a
-        ratio as the bare number."""
-        name, after = m[1] or m[2], m["unit"] or ""
+        thousands separators (preserving scientific notation for small non-zero values) and the unit ("$" escaped
+        for its markdown renderer), a multiple as "2.5x", a percent as "21.4%", and a ratio as the bare number."""
+        name = m.group("bt") or m.groupdict().get("bare")
+        assert name is not None
+        after = m.group("unit") or ""
         if after.strip() == units[name]:
             after = ""
+        v = values[name]
         if units[name] == "fraction":
-            return f"{values[name] * 100:.6g}%{after}"
-        digits = f"{float(f'{values[name]:.6g}'):,.6f}".rstrip("0").rstrip(".")
+            return f"{v * 100:.6g}%{after}"
+        if v == 0:
+            digits = "0"
+        elif abs(v) < 1e-4 or abs(v) >= 1e15:
+            digits = f"{v:.6g}"
+        else:
+            rounded = float(f"{v:.6g}")
+            digits = f"{rounded:,.9f}".rstrip("0").rstrip(".")
         if units[name] == "x":
             return f"{digits}x{after}"
+        if units[name] == "%":
+            return f"{digits}%{after}"
         unit = "" if units[name] == "ratio" else units[name].replace("$", r"\$")
         return (f"{digits} {unit}" if unit else digits) + after
 
-    return re.sub(rf"(?:`({names})`|\b({names})\b){unit_after}", shown, spec.reference_solution)
+    return re.sub(rf"{name_pat}{unit_after}", shown, spec.reference_solution)
 
 
 # ---------------------------------------------------------------- generation
@@ -262,7 +287,11 @@ async def make_spec(context: dict, plan: dict, level: Level, stem: Path,
     lesson context (edu.store.lesson_context) and `plan` the lesson's plan.json."""
 
     def save(suffix: str, value: object) -> None:
-        Path(f"{stem}{suffix}").write_text(json.dumps(value, indent=1))
+        target = Path(f"{stem}{suffix}")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        tmp = target.with_name(f"{target.name}.tmp")
+        tmp.write_text(json.dumps(value, indent=1))
+        os.replace(tmp, target)
 
     prompt = _spec_prompt(context, plan, level)
     spec = await llm.structured(label="assignment", system=_SPEC_SYSTEM, prompt=prompt, schema=AssignmentSpec,

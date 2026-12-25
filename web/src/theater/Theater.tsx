@@ -200,7 +200,7 @@ function Player({ lessonId, manifest, earlier, onClose }: { lessonId: LessonId; 
 
   const ask = useAsk({
     lessonId,
-    video: () => videoRef.current!,
+    video: () => videoRef.current,
     blocked,
     resumePoint,
     onResume: t => {
@@ -269,8 +269,13 @@ function Player({ lessonId, manifest, earlier, onClose }: { lessonId: LessonId; 
         e.preventDefault()
         if (ask.resumeFrom !== null) ask.resume()
         else togglePlay()
-      } else if (e.key === 'ArrowLeft') seek(v.currentTime - 5, v.currentTime)
-      else if (e.key === 'ArrowRight') seek(v.currentTime + 5, v.currentTime)
+      } else if (e.key === 'ArrowLeft' && !target.closest('[role="slider"]')) {
+        e.preventDefault()
+        seek(v.currentTime - 5, v.currentTime)
+      } else if (e.key === 'ArrowRight' && !target.closest('[role="slider"]')) {
+        e.preventDefault()
+        seek(v.currentTime + 5, v.currentTime)
+      }
     }
   })
   useEffect(() => {
@@ -385,6 +390,8 @@ function Player({ lessonId, manifest, earlier, onClose }: { lessonId: LessonId; 
                 onSubmit={submitFinal}
                 onWatchAgain={() => {
                   const v = videoRef.current!
+                  setFinal(INITIAL_FINAL)
+                  setFinalOpen(false)
                   seek(0, v.currentTime)
                   play(v)
                 }}
@@ -445,7 +452,7 @@ function Player({ lessonId, manifest, earlier, onClose }: { lessonId: LessonId; 
       <aside className="rail">
         <div className="rail__head">
           <div className="rail__top">
-            <button className="btn btn--quiet btn--small" onClick={onClose}>
+            <button className="btn btn--quiet btn--small" disabled={final.phase === 'grading'} onClick={onClose}>
               Close lesson
             </button>
           </div>
@@ -526,37 +533,54 @@ function Player({ lessonId, manifest, earlier, onClose }: { lessonId: LessonId; 
 }
 
 export function Theater({ lessonId, onClose }: { lessonId: LessonId; onClose: () => void }) {
-  const [loaded, setLoaded] = useState<{ info: LessonInfo; earlier: Earlier } | null>(null)
-  const [error, setError] = useState<string | null>(null)
-  const info = loaded?.info
+  const [loaded, setLoaded] = useState<{ lessonId: LessonId; info: LessonInfo; earlier: Earlier } | null>(null)
+  const [error, setError] = useState<{ lessonId: LessonId; message: string } | null>(null)
+  const currentLoaded = loaded?.lessonId === lessonId ? loaded : null
+  const currentError = error?.lessonId === lessonId ? error.message : null
+  const info = currentLoaded?.info
+  const hasPlayer = Boolean(info?.manifest)
 
   useEffect(() => {
     let current = true
     api
       .lesson(lessonId)
-      .then(async i => ({ info: i, earlier: i.set_id ? earlierAnswers(await practice.set(i.set_id)) : { results: {}, passed: null } }))
+      .then(async i => ({
+        lessonId,
+        info: i,
+        earlier: i.set_id ? earlierAnswers(await practice.set(i.set_id)) : { results: {}, passed: null },
+      }))
       .then(
         l => current && setLoaded(l),
-        e => current && setError(errorMessage(e)),
+        e => current && setError({ lessonId, message: errorMessage(e) }),
       )
     return () => {
       current = false
     }
   }, [lessonId])
 
-  if (loaded?.info.manifest) return <Player lessonId={lessonId} manifest={loaded.info.manifest} earlier={loaded.earlier} onClose={onClose} />
+  useEffect(() => {
+    if (hasPlayer) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [hasPlayer, onClose])
+
+  if (currentLoaded?.info.manifest)
+    return <Player key={lessonId} lessonId={lessonId} manifest={currentLoaded.info.manifest} earlier={currentLoaded.earlier} onClose={onClose} />
   return (
     <div className="theater theater--message" role="dialog" aria-modal="true" aria-label="Lesson">
-      <p className={`theater__msg${error ? ' is-error' : ''}`}>
-        {error
-          ? `Could not load this lesson: ${error}`
+      <p className={`theater__msg${currentError ? ' is-error' : ''}`}>
+        {currentError
+          ? `Could not load this lesson: ${currentError}`
           : info
             ? `This lesson has no video yet (status: ${info.status}).`
             : 'Loading lesson'}
       </p>
       {/* the modal takes the focus from the button that opened it, as the player does */}
       <button className="btn btn--quiet" onClick={onClose} autoFocus>
-        Back to the graph
+        Back to galaxy
       </button>
     </div>
   )

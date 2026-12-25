@@ -140,6 +140,15 @@ async def narrate(beats: list[tuple[str, list[str]]], audio_dir: Path) -> tuple[
     """Write audio_dir/<beat_id>.wav (stereo) for every (beat_id, sentences) and return ({beat_id: {"duration",
     "sentences": [{"start", "end", "text"}]}}, pacing stats). Offsets are seconds from the start of the beat's wav;
     "end" is where the sentence's speech stops, before its pause."""
+    if not beats:
+        return {}, {
+            "words": 0,
+            "voice_wpm": 0.0,
+            "tempo": 1.0,
+            "speech_wpm": 0.0,
+            "narration_wpm": 0.0,
+            "narration_s": 0.0,
+        }
     slots = asyncio.Semaphore(TTS_PARALLEL)
 
     async def one(beat_id: str, k: int, text: str) -> np.ndarray:
@@ -151,8 +160,8 @@ async def narrate(beats: list[tuple[str, list[str]]], audio_dir: Path) -> tuple[
     clips = await asyncio.gather(*(one(b, k, s) for b, sentences in beats for k, s in enumerate(sentences, 1)))
     total_words = sum(words(s) for _, sentences in beats for s in sentences)
     speech_s = sum(len(c) for c in clips) / RATE
-    raw_wpm = 60 * total_words / speech_s
-    tempo = min(1.0, MAX_SPEECH_WPM / raw_wpm)
+    raw_wpm = (60 * total_words / speech_s) if speech_s > 0 else 0.0
+    tempo = min(1.0, MAX_SPEECH_WPM / raw_wpm) if raw_wpm > 0 else 1.0
     if tempo < MIN_TEMPO:
         log.error("the voice speaks %.0f wpm; slowing it to %.0f%% only reaches %.0f wpm (target %.0f)",
                   raw_wpm, 100 * MIN_TEMPO, raw_wpm * MIN_TEMPO, MAX_SPEECH_WPM)
@@ -161,8 +170,8 @@ async def narrate(beats: list[tuple[str, list[str]]], audio_dir: Path) -> tuple[
         clips = await asyncio.gather(*(asyncio.to_thread(_stretch, c, tempo) for c in clips))
 
     out, i = {}, 0
-    sentence_gap = np.zeros(int(round(SENTENCE_PAUSE_S * RATE)), dtype=np.int16)
-    beat_gap = np.zeros(int(round(BEAT_PAUSE_S * RATE)), dtype=np.int16)
+    sentence_gap = np.zeros(round(SENTENCE_PAUSE_S * RATE), dtype=np.int16)
+    beat_gap = np.zeros(round(BEAT_PAUSE_S * RATE), dtype=np.int16)
     for beat_id, sentences in beats:
         parts, cues, at = [], [], 0
         for k, text in enumerate(sentences):
@@ -174,15 +183,17 @@ async def narrate(beats: list[tuple[str, list[str]]], audio_dir: Path) -> tuple[
             at += len(clip) + len(gap)
         # stereo: manim encodes the scene's audio as stereo AAC, and upmixing a mono track there (swresample's
         # default) would play the narration 3 dB quieter than it was synthesized
-        _write(audio_dir / f"{beat_id}.wav", np.concatenate(parts), channels=2)
+        combined = np.concatenate(parts) if parts else np.zeros(0, dtype=np.int16)
+        _write(audio_dir / f"{beat_id}.wav", combined, channels=2)
         out[beat_id] = {"duration": at / RATE, "sentences": cues}
     audio_s = sum(b["duration"] for b in out.values())
+    final_speech_s = sum(len(c) for c in clips) / RATE
     stats = {
         "words": total_words,
         "voice_wpm": round(raw_wpm, 1),
         "tempo": round(tempo, 4),
-        "speech_wpm": round(60 * total_words / (sum(len(c) for c in clips) / RATE), 1),
-        "narration_wpm": round(60 * total_words / audio_s, 1),
+        "speech_wpm": round(60 * total_words / final_speech_s, 1) if final_speech_s > 0 else 0.0,
+        "narration_wpm": round(60 * total_words / audio_s, 1) if audio_s > 0 else 0.0,
         "narration_s": round(audio_s, 2),
     }
     return out, stats

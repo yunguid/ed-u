@@ -18,21 +18,48 @@ class ExprError(ValueError):
 
 def _irr(*flows: float) -> float:
     """Internal rate of return of cash flows at t = 0, 1, ...; bisection on (-0.9999, 10)."""
+    if not all(math.isfinite(f) for f in flows):
+        raise ExprError("irr cash flows must be finite")
     if not (any(f < 0 for f in flows) and any(f > 0 for f in flows)):
         raise ExprError("irr needs at least one negative and one positive cash flow")
+    # Strip trailing zero flows so the final term has exponent 0 when scaled by (1 + r)^N for r < 0.
+    end = len(flows)
+    while end > 0 and flows[end - 1] == 0.0:
+        end -= 1
+    trimmed = flows[:end]
+    scale = max(abs(f) for f in trimmed)
+    scaled = [f / scale for f in trimmed]
 
-    def npv(r: float) -> float:
-        return sum(f / (1 + r) ** t for t, f in enumerate(flows))
+    def npv_scaled(r: float) -> float:
+        """Sign-preserving scaled NPV via Horner's rule: never divides by 0 or overflows (1 + r)**t."""
+        x = 1.0 + r
+        acc = 0.0
+        if x >= 1.0:
+            u = 1.0 / x
+            for f in reversed(scaled):
+                acc = acc * u + f
+        else:
+            for f in scaled:
+                acc = acc * x + f
+        return acc
 
     lo, hi = -0.9999, 10.0
-    if npv(lo) * npv(hi) > 0:
+    v_lo, v_hi = npv_scaled(lo), npv_scaled(hi)
+    if v_lo == 0.0:
+        return lo
+    if v_hi == 0.0:
+        return hi
+    if (v_lo > 0.0) == (v_hi > 0.0):
         raise ExprError("irr has no root in (-99.99%, 1000%)")
     for _ in range(200):
         mid = (lo + hi) / 2
-        if npv(lo) * npv(mid) <= 0:
+        v_mid = npv_scaled(mid)
+        if v_mid == 0.0:
+            return mid
+        if (v_lo > 0.0) != (v_mid > 0.0):
             hi = mid
         else:
-            lo = mid
+            lo, v_lo = mid, v_mid
     return (lo + hi) / 2
 
 
@@ -105,17 +132,24 @@ def parse_number(raw: str) -> tuple[float | None, bool]:
     """Parse a learner's typed number. Returns (value, had_percent_sign).
 
     Accepts thousands separators, a leading currency sign, a trailing unit word or symbol ("2.7x", "21.4 %",
-    "$1,250m"), a unicode minus, and parentheses for negatives. Anything with two numbers is rejected (None).
+    "$1,250m"), a unicode minus, and parentheses for negatives ("(10)", "(10)%", "($1,250m)"). Anything with two
+    numbers is rejected (None).
     """
-    s = raw.strip().replace("−", "-").replace(",", "").replace(" ", " ")
-    negative = s.startswith("(") and s.endswith(")")
-    if negative:
-        s = s[1:-1]
-    found = _NUMBER.findall(s)
-    if len(found) != 1:
+    s = raw.strip().replace("−", "-").replace(",", "").replace("\xa0", " ")
+    matches = list(_NUMBER.finditer(s))
+    if len(matches) != 1:
         return None, False
-    value = float(found[0])
-    return (-value if negative else value), "%" in s
+    match = matches[0]
+    num_str = match.group(0)
+    value = float(num_str)
+    before = s[: match.start()]
+    after = s[match.end() :]
+    close_idx = after.find(")")
+    open_idx = after.find("(")
+    in_parens = before.rfind("(") > before.rfind(")") and close_idx != -1 and (open_idx == -1 or close_idx < open_idx)
+    if in_parens and not num_str.startswith(("+", "-")):
+        value = 0.0 if value == 0.0 else -value
+    return value, "%" in s
 
 
 def check_value(raw: str, expected: float, unit: str, rel_tol: float, abs_tol: float) -> dict:
@@ -128,5 +162,8 @@ def check_value(raw: str, expected: float, unit: str, rel_tol: float, abs_tol: f
     if not ok and unit == "%" and not had_percent and math.isclose(value * 100, expected, rel_tol=rel_tol, abs_tol=abs_tol):
         return {"status": "format", "value": value, "expected": expected,
                 "message": f"That looks like a fraction; this field is in percent (you may mean {value * 100:g})."}
+    if not ok and unit == "fraction" and had_percent and math.isclose(value / 100, expected, rel_tol=rel_tol, abs_tol=abs_tol):
+        return {"status": "format", "value": value, "expected": expected,
+                "message": f"That looks like a percent; this field expects a fraction (you may mean {value / 100:g})."}
     return {"status": "correct" if ok else "incorrect", "value": value, "expected": expected,
             "error_rel": (value - expected) / expected if expected else None, "message": ""}

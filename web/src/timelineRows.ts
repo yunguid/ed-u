@@ -58,11 +58,15 @@ function stageEvent(row: Row, ev: TimedLessonEvent) {
   if (ev.status === 'done' || ev.status === 'error') close(step, ev.status, ev.at)
 }
 
+function escapeRegExp(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+
 /** A stage-level error ends the run: a scene it names failed, and whatever else was still running stopped. */
 function endRun(rows: Iterable<Row>, failure: TimedLessonEvent) {
   for (const row of rows) {
     const id = row.key.slice('scene:'.length)
-    const named = row.scene && new RegExp(`\\bscene ${id}\\b`).test(failure.message)
+    const named = row.scene && new RegExp(`\\bscene ${escapeRegExp(id)}(?=$|\\s|[(),:;]|\\.(?=\\s|$))`).test(failure.message)
     close(row.steps.at(-1), named ? 'error' : 'stopped', failure.at)
   }
 }
